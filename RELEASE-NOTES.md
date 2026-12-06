@@ -2,6 +2,10 @@
 
 *English · [Français](NOTES-DE-VERSION.md)*
 
+## 7 December 2026 — entering readings during the test on iPhone
+
+Fix. On iPhone held upright, the minute row closed after the first digit typed: the value stayed truncated, the next tap could count a length by mistake, and the SpO2 alert below 80% did not fire. Entry now stays open while the timer runs, the alert is also checked when "OK" is tapped, and it is written in large type, at least the size of the encouragement phrase it replaces.
+
 ## 25 November 2026 — new look on iPhone
 
 On iPhone held upright, the screens have fewer boxes: values and lists are separated by thin rules, and the texts to read (instructions to the patient, phrase during the test, summary) sit on the background with a teal bar on the left. During the test, the minute table is a real table, the timer and the time left fit on one line, the corridor is drawn at the top of the "+1 length" button, which is larger than before, and "Undo 1" is discreet. At rest and after the end, the readings (SpO2, HR, SBP, DBP) are entered in a table that works like the minute table during the test: large figures, a dot when a value is missing, the row that is due opens on its own (rest; end, then 1 and 3 min with the timer), "OK" closes it, and a row can be tapped to correct it. The values at the end are now entered in the table of the Recovery tab. The tabs of this screen are underlined. The recovery timer stops at 3 minutes (a test reopened the next day no longer shows a duration of several days). The way the app works, the iPad and landscape are unchanged.

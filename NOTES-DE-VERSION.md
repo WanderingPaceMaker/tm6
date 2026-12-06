@@ -2,6 +2,10 @@
 
 *[English](RELEASE-NOTES.md) · Français*
 
+## 7 décembre 2026 — saisie des relevés pendant le test sur iPhone
+
+Correctif. Sur iPhone tenu en portrait, la ligne de la minute se refermait après le premier chiffre tapé : la valeur restait tronquée, le toucher suivant pouvait compter un aller par erreur, et l'alerte SpO2 sous 80 % ne se déclenchait pas. La saisie reste maintenant ouverte pendant que le chronomètre tourne, l'alerte est vérifiée aussi au toucher de « OK », et elle s'écrit en grand, au moins à la taille de la phrase d'encouragement qu'elle remplace.
+
 ## 25 novembre 2026 — nouveau dessin sur iPhone
 
 Sur iPhone tenu en portrait, les écrans ont moins de cadres : les valeurs et les listes sont séparées par des filets, et les textes à lire (consignes au patient, phrase pendant le test, synthèse) sont posés sur le fond avec un trait pétrole à gauche. Pendant le test, le tableau des minutes est un vrai tableau, le chronomètre et le temps restant tiennent sur une ligne, le couloir est dessiné dans le haut du bouton « +1 aller », plus grand qu'avant, et « Annuler 1 » est discret. Au repos et après l'arrêt, les relevés (SpO2, FC, PAS, PAD) se saisissent dans un tableau qui fonctionne comme celui des minutes pendant le test : chiffres en gros, point quand une valeur manque, ligne attendue ouverte d'elle-même (repos ; arrêt, puis 1 et 3 min au minuteur), « OK » pour la refermer, toucher une ligne pour la corriger. Les valeurs à l'arrêt se saisissent désormais dans le tableau de l'onglet Récupération. Les onglets de cet écran sont soulignés. Le minuteur de récupération s'arrête à 3 minutes (un test rouvert le lendemain n'affiche plus une durée de plusieurs jours). Le fonctionnement, l'iPad et le paysage ne changent pas.

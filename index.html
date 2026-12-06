@@ -708,6 +708,8 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .cols.test .lap{padding-top:64px}
   .cols.test .ctl{grid-template-columns:.9fr 1.3fr 1.3fr}
   .cols.test .b-undo{border-color:transparent;background:none;color:var(--muted);white-space:nowrap;padding-left:0;padding-right:0}
+  .alert{font-size:19px;font-weight:700;line-height:1.3;padding:8px 12px} /* consigne de sécurité au moins aussi grande que la phrase qu'elle remplace */
+  .spo2low .cols.test .lap{padding-top:14px} /* couloir masqué pendant l'alerte : sa place revient à l'alerte */
   /* Même principe sur les autres écrans (go d'Allan du 25 novembre 2026) : filets plutôt que cadres, texte à lire sur le fond
      avec un filet pétrole, ocre = relevé à faire maintenant ; les champs de saisie gardent leur bord (où toucher). */
   .lead{border-left:4px solid var(--accent);padding:1px 0 1px 12px;color:var(--fg)}
@@ -1529,7 +1531,7 @@ function finish(reason) {
 // Alerte SpO2 (ERS/ATS 2014) : sous 80 %, arrêter la marche ; reprise possible quand la SpO2 remonte à 85 % ou plus.
 function alertHtml() {
   document.body.className = document.body.className.replace(/ ?spo2low/g, '') + (S.alert ? ' spo2low' : '');
-  return S.alert ? '<div class="alert">' + LG('SpO2 à ' + S.alert.v + ' % : arrêter la marche. Reprise possible quand la SpO2 remonte à 85 % ou plus.', 'SpO2 ' + S.alert.v + '%: stop the walk. Walking may resume once SpO2 recovers to 85% or more.') + '</div>' : '';
+  return S.alert ? '<div class="alert" role="alert">' + LG('SpO2 à ' + S.alert.v + ' % : arrêter la marche. Reprise possible quand la SpO2 remonte à 85 % ou plus.', 'SpO2 ' + S.alert.v + '%: stop the walk. Walking may resume once SpO2 recovers to 85% or more.') + '</div>' : '';
 }
 function checkSpo2(k, val) {
   if (!S.running || !/^(mins\.\d\.s|nadir|pauses\.\d+\.spo2)$/.test(k)) return;
@@ -1540,7 +1542,9 @@ function checkSpo2(k, val) {
   if (S.sheet === 'pause') pauseHint();
 }
 // La carte de la minute suit le chronomètre, sauf si l'opérateur est en train d'y écrire.
-function minTyping() { var a = document.activeElement, b = $('promptBox'); return !!(a && b && a.tagName === 'INPUT' && b.contains(a)); }
+// Saisie en cours dans la carte de la minute (iPad, paysage) ou dans le tableau des minutes (iPhone portrait) : ne pas redessiner
+// le champ actif. Correctif du 7 décembre 2026 : le tableau n'était pas couvert, le clavier se fermait au premier chiffre.
+function minTyping() { var a = document.activeElement; if (!a || a.tagName !== 'INPUT') return false; var b = $('promptBox'), t = $('mtab'); return !!((b && b.contains(a)) || (t && t.contains(a))); }
 // Une minute choisie à la main reste ouverte 15 s (temps réel) même si une nouvelle minute commence.
 // iPhone en portrait : tableau des six minutes (SpO2, FC, allers de la minute), saisie dans la ligne touchée.
 if (window.matchMedia) { var mqPT = matchMedia('(max-width:699px) and (orientation:portrait)'); if (mqPT.addListener) mqPT.addListener(function () { if ((S.step === 'repos' || S.step === 'recup') && !ltyping()) go(S.step); }); }
@@ -1778,7 +1782,7 @@ document.addEventListener('click', function (e) {
     case 'stopOk': if (S.motif) finish(S.motif); break;
     case 'stepsBtn': document.body.className += ' showsteps'; break;
     case 'falseStart': if (S.running && S.t < 30) cancelStart(); break;
-    case 'minDone': var cur = S.minOpen; S.minOpen = null; S.minPick = 0; for (var m = 1; m <= 6; m++) if (m !== cur && S.mins[m] && S.mins[m].due && !(ok(S.mins[m].s) && ok(S.mins[m].f))) { S.minOpen = m; break; } renderTest(); break;
+    case 'minDone': var cur = S.minOpen; if (cur && S.mins[cur]) checkSpo2('mins.' + cur + '.s', S.mins[cur].s); S.minOpen = null; S.minPick = 0; for (var m = 1; m <= 6; m++) if (m !== cur && S.mins[m] && S.mins[m].due && !(ok(S.mins[m].s) && ok(S.mins[m].f))) { S.minOpen = m; break; } renderTest(); break;
     case 'gear': openSettings(); break;
     case 'cfgClose': closeSheet(); go(S.step); break;
     case 'demoBtn':
