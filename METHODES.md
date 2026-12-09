@@ -21,6 +21,8 @@ La distance est la somme des allers comptés et des mètres du dernier aller par
 
 > distance = longueur du couloir × nombre d'allers + mètres partiels
 
+Un couloir laissé vide ou réglé à 0 m est compté comme un couloir de 30 m.
+
 Un aller est un passage à un plot. Quand le patient ne part pas d'un plot (par exemple depuis une salle au milieu du couloir), on règle la distance *d* entre la ligne de départ et le premier plot atteint. Le premier aller vaut alors *d*, et les suivants la longueur du couloir :
 
 > distance = *d* + longueur du couloir × (nombre d'allers − 1) + mètres partiels
@@ -35,7 +37,7 @@ TM6 utilise les équations d'Enright et Sherrill, établies chez 117 hommes et 1
 >
 > femme : 2,11 × taille − 2,29 × poids − 5,78 × âge + 667
 
-La limite inférieure de la normale (LIN) est la valeur théorique moins 153 m chez l'homme et 139 m chez la femme. Le pourcentage de la théorique est la distance parcourue divisée par la valeur théorique. Sans sexe, âge, taille ou poids, aucune valeur théorique n'est affichée. Hors de 40 à 80 ans, le compte rendu signale que l'âge sort de la population de référence.
+La limite inférieure de la normale (LIN) est la valeur théorique moins 153 m chez l'homme et 139 m chez la femme. Le pourcentage de la théorique est la distance parcourue divisée par la valeur théorique. Sans sexe, âge, taille ou poids, aucune valeur théorique n'est affichée.
 
 - Source : Enright PL, Sherrill DL. Reference equations for the six-minute walk in healthy adults. *Am J Respir Crit Care Med* 1998;158:1384-7. doi:10.1164/ajrccm.158.5.9710086. Équations vérifiées dans le texte intégral (tableau 3).
 - Vérifié dans le texte intégral (tableau 3 et résultats) : « subtract 153 m for the LLN » chez l'homme, 139 m chez la femme ; la LIN y est définie comme le 5e percentile. L'article précise que ses équations valent pour le premier test d'un patient, et appelle à la prudence hors de 40 à 80 ans et chez les personnes non caucasiennes.
@@ -55,7 +57,7 @@ La **vitesse de chaque aller**, tracée sur la figure, est la longueur de l'alle
 
 ## SpO2
 
-- **SpO2 la plus basse (nadir)** : la plus basse de toutes les valeurs relevées pendant le test, c'est-à-dire les relevés de chaque minute, la valeur à l'arrêt, les valeurs prises pendant les pauses et le nadir lu sur l'oxymètre s'il a été saisi. La valeur de repos en est exclue. La norme de 2014 retient la SpO2 la plus basse enregistrée pendant le test et recommande une oxymétrie continue ; ici, la valeur est lue et saisie par l'opérateur. Elle peut donc manquer une désaturation brève entre deux relevés.
+- **SpO2 la plus basse (nadir)** : la plus basse de toutes les valeurs relevées pendant le test, c'est-à-dire les relevés de chaque minute pris avant l'arrêt du test, la valeur à l'arrêt, les valeurs prises pendant les pauses et le nadir lu sur l'oxymètre s'il a été saisi. La valeur de repos en est exclue. La norme de 2014 retient la SpO2 la plus basse enregistrée pendant le test et recommande une oxymétrie continue ; ici, la valeur est lue et saisie par l'opérateur. Elle peut donc manquer une désaturation brève entre deux relevés.
 - **Baisse de SpO2** : SpO2 de repos moins nadir, en points.
 - **Désaturation significative** (choix clinique) : baisse d'au moins 4 points entre le repos et le nadir, sans condition sur la valeur la plus basse atteinte. Ce seuil est proche de celui du protocole d'évaluation de l'oxygénothérapie ambulatoire de la BTS (2015 : baisse d'au moins 4 % jusqu'à moins de 90 %), sans en reprendre la borne de 90 %. Ce n'est pas le critère réglementaire français de prescription d'oxygène.
 - **Alerte** : une valeur saisie inférieure à 80 % déclenche l'alerte d'arrêt de la marche ; la reprise est possible quand la SpO2 remonte à 85 % ou plus (norme de 2014, section *Reasons for the assessor to stop an exercise test*).
@@ -63,7 +65,7 @@ La **vitesse de chaque aller**, tracée sur la figure, est la longueur de l'alle
 ## Fréquence cardiaque
 
 - **FC la plus haute** : la plus haute des valeurs relevées pendant le test (relevés de chaque minute, arrêt, pauses), sans la valeur de repos.
-- **FC de fin** : la valeur saisie à l'arrêt, ou à défaut le relevé de la dernière minute.
+- **FC de fin** : la valeur saisie à l'arrêt, ou, pour un test de 6 minutes complet et à défaut, le relevé de la 6e minute (même règle pour la SpO2 de fin). Quand le test va à son terme, la SpO2 et la FC saisies à l'arrêt remplissent aussi la 6e minute si elle est vide.
 - **FMT théorique** (choix clinique) : 220 moins l'âge. La FC la plus haute est exprimée en pourcentage de cette valeur. C'est une convention ; elle n'est pas tirée d'une source citée dans l'application. La synthèse décrit la FC sans la juger.
 
 ## Échelle de Borg

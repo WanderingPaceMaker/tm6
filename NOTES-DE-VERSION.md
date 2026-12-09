@@ -2,6 +2,14 @@
 
 *[English](RELEASE-NOTES.md) · Français*
 
+## 9 décembre 2026 — fiabilité, exactitude du compte rendu, saisie pendant la marche
+
+**Fiabilité.** Un second onglet ouvert sur l'application ne peut plus effacer le test en cours : un seul onglet enregistre, et un ancien onglet reprend le test le plus récent dès qu'on le touche. Revenir sur l'application après 6:00 (écran mis en veille, appel) fait partir le minuteur de récupération de la vraie fin du test. La vitesse de démonstration ne se change plus une fois le test commencé. Les sauvegardes d'une version précédente sont reprises au lieu d'être ignorées. Si l'appareil ne peut plus enregistrer (stockage plein ou bloqué), un message prévient que le test continue mais serait perdu à la fermeture. Les consignes et le rappel à l'opérateur modifiés dans les réglages sont conservés. Un caractère invisible collé dans l'en-tête ne rend plus le compte rendu Word illisible.
+
+**Compte rendu.** Le bilan, les synthèses, le compte rendu Word et les deux figures partent d'un même calcul, et donnent donc toujours les mêmes chiffres ; seuls comptent les relevés pris avant l'arrêt du test. En titration, la synthèse brève cite tous les débits successifs (« débit porté de 2 à 4 L/min, puis à 2 L/min »). L'encart Méthodes cite l'échelle de Borg modifiée de l'ATS 2002. Une durée s'écrit « 2 min 59 s » et non plus « 2 min 60 s ». Le pourcentage de la FMT théorique est rattaché au pic de FC sur lequel il est calculé (« pic à 125/min, 82 % de la FMT théorique »). Un relevé corrigé pendant un arrêt ne se déplace plus sur la figure. Quatre repères des indices exploratoires sont rectifiés d'après leurs sources.
+
+**Pendant la marche.** Un double toucher sur « Suivant » ne lance plus le chronomètre. « OK » ouvre la minute en cours, et non la plus ancienne restée vide. Sur iPhone, à 6:00, la phrase « Arrêtez-vous là où vous êtes » s'affiche, et la SpO2 et la FC saisies à l'arrêt remplissent la 6e minute si elle est vide. « Faux départ » disparaît après 30 secondes. Le bouton « +1 aller » ne bouge plus quand la phrase ou la ligne ouverte change de hauteur. Pendant la saisie d'un relevé sur iPhone, quand le clavier cache le grand bouton, une barre « +1 aller » se pose au-dessus du clavier : elle compte l'aller sans fermer le clavier.
+
 ## 7 décembre 2026 — saisie des relevés pendant le test sur iPhone
 
 Correctif. Sur iPhone tenu en portrait, la ligne de la minute se refermait après le premier chiffre tapé : la valeur restait tronquée, le toucher suivant pouvait compter un aller par erreur, et l'alerte SpO2 sous 80 % ne se déclenchait pas. La saisie reste maintenant ouverte pendant que le chronomètre tourne, l'alerte est vérifiée aussi au toucher de « OK », et elle s'écrit en grand, au moins à la taille de la phrase d'encouragement qu'elle remplace.

@@ -2,6 +2,14 @@
 
 *English · [Français](NOTES-DE-VERSION.md)*
 
+## 9 December 2026 — reliability, report accuracy, entry while walking
+
+**Reliability.** A second tab open on the app can no longer erase the test in progress: only one tab saves, and an old tab picks up the most recent test as soon as it is touched. Coming back to the app after 6:00 (screen locked, phone call) starts the recovery timer from the real end of the test. The demonstration speed can no longer be changed once the test has started. Saves from a previous version are picked up instead of being ignored. If the device can no longer save (storage full or blocked), a message warns that the test continues but would be lost if the page closed. The instructions and the assessor reminder edited in the settings are kept. An invisible character pasted into the header no longer makes the Word report unreadable.
+
+**Report.** The summary screen, the summaries, the Word report and both figures come from a single calculation, so they always give the same figures; only readings taken before the end of the test count. In a titration, the brief summary lists every successive flow ("flow changed from 2 to 4 L/min, then to 2 L/min"). The Methods box cites the modified Borg scale of the ATS 2002 statement. A duration reads "2 min 59 s" instead of "2 min 60 s". The percentage of predicted maximum HR is attached to the peak HR it is computed from ("peak 125/min, 82% of predicted maximum HR"). A reading corrected during a stop no longer moves on the figure. Four reference points of the exploratory indices are corrected from their sources.
+
+**While walking.** A double tap on "Next" no longer starts the timer. "OK" opens the current minute, not the oldest one left empty. On iPhone, at 6:00, the phrase "Please stop where you are." is shown, and the SpO2 and HR entered at the end fill the 6th minute if it is empty. "False start" disappears after 30 seconds. The "+1 length" button no longer moves when the phrase or the open row changes height. While entering a reading on iPhone, when the keyboard hides the large button, a "+1 length" bar sits above the keyboard: it counts the length without closing the keyboard.
+
 ## 7 December 2026 — entering readings during the test on iPhone
 
 Fix. On iPhone held upright, the minute row closed after the first digit typed: the value stayed truncated, the next tap could count a length by mistake, and the SpO2 alert below 80% did not fire. Entry now stays open while the timer runs, the alert is also checked when "OK" is tapped, and it is written in large type, at least the size of the encouragement phrase it replaces.

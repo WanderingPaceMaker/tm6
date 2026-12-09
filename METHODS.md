@@ -21,6 +21,8 @@ The distance is the sum of the lengths counted and the metres of the final parti
 
 > distance = corridor length × number of lengths + partial metres
 
+A corridor left empty or set to 0 m is counted as a 30 m corridor.
+
 A length is one passage at a cone. When the patient does not start at a cone (for example from a room halfway along the corridor), the distance *d* between the starting line and the first cone reached is set in the settings. The first length is then worth *d*, and the following ones the corridor length:
 
 > distance = *d* + corridor length × (number of lengths − 1) + partial metres
@@ -35,7 +37,7 @@ Until a cone is reached, partial metres are measured from the starting line and 
 >
 > women: 2.11 × height − 2.29 × weight − 5.78 × age + 667
 
-The lower limit of normal (LLN) is the predicted value minus 153 m in men and 139 m in women. The percentage of predicted is the distance walked divided by the predicted value. Without sex, age, height or weight, no predicted value is shown. Outside 40 to 80 years, the report notes that the age lies outside the reference population.
+The lower limit of normal (LLN) is the predicted value minus 153 m in men and 139 m in women. The percentage of predicted is the distance walked divided by the predicted value. Without sex, age, height or weight, no predicted value is shown.
 
 - Source: Enright PL, Sherrill DL. Reference equations for the six-minute walk in healthy adults. *Am J Respir Crit Care Med* 1998;158:1384-7. doi:10.1164/ajrccm.158.5.9710086. Equations checked in the full text (table 3).
 - Checked in the full text (table 3 and results): "subtract 153 m for the LLN" in men, 139 m in women; the LLN is defined there as the 5th percentile. The article states that its equations apply to a patient's first test, and calls for caution outside 40 to 80 years and in non-Caucasian people.
@@ -55,7 +57,7 @@ The **speed of each length**, plotted on the figure, is the length of that lengt
 
 ## SpO2
 
-- **Lowest SpO2 (nadir)**: the lowest of all values recorded during the test, that is, the reading of each minute, the value at the end of the test, the values taken during stops and the nadir read on the oximeter if entered. The resting value is excluded. The 2014 standard uses the lowest SpO2 recorded during the test and recommends continuous oximetry; here, the value is read and entered by the assessor, so a brief desaturation between two readings may be missed.
+- **Lowest SpO2 (nadir)**: the lowest of all values recorded during the test, that is, the reading of each minute taken before the end of the test, the value at the end of the test, the values taken during stops and the nadir read on the oximeter if entered. The resting value is excluded. The 2014 standard uses the lowest SpO2 recorded during the test and recommends continuous oximetry; here, the value is read and entered by the assessor, so a brief desaturation between two readings may be missed.
 - **Fall in SpO2**: resting SpO2 minus nadir, in points.
 - **Significant desaturation** (clinical choice): a fall of at least 4 points between rest and nadir, with no condition on the lowest value reached. This threshold is close to that of the BTS ambulatory oxygen assessment protocol (2015: a fall of at least 4% to below 90%), without its 90% limit. It is not the French regulatory criterion for oxygen prescription.
 - **Alert**: an entered value below 80% triggers the alert to stop walking; walking may resume once SpO2 recovers to 85% or more (2014 standard, section *Reasons for the assessor to stop an exercise test*).
@@ -63,7 +65,7 @@ The **speed of each length**, plotted on the figure, is the length of that lengt
 ## Heart rate
 
 - **Highest HR**: the highest of the values recorded during the test (reading of each minute, end of test, stops), excluding the resting value.
-- **End-test HR**: the value entered at the end of the test, or failing that the reading of the last minute.
+- **End-test HR**: the value entered at the end of the test, or, for a complete 6-minute test and failing that, the reading of the 6th minute (same rule for end-test SpO2). When the test runs to its end, the SpO2 and HR entered at the end also fill the 6th minute if it is empty.
 - **Predicted maximum HR** (clinical choice): 220 minus age. The highest HR is expressed as a percentage of this value. This is a convention; it is not taken from a source cited in the app. The summary describes HR without judging it.
 
 ## Borg scale

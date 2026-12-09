@@ -209,13 +209,11 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
 .b-pause.on{background:var(--warn);color:#fff}
 .b-stop{border:3px solid var(--alert);background:var(--surface);color:var(--alert)}
 
-/* Panneaux pleine largeur (pause, arrêt, minute) */
+/* Panneaux pleine largeur (arrêt, minute) */
 .sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:20;background:rgba(5,12,16,.45);display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
 .sheet .pane{width:100%;max-width:720px;margin:0 auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
 .pane h2{margin:0 0 4px;font-size:24px}
 .pane .sub{color:var(--muted);margin:0 0 14px}
-.pausebig{font:700 56px/1 var(--f-num);text-align:center;color:var(--warn);margin:4px 0 12px}
-.b-resume{width:100%;border:0;border-radius:var(--r);background:var(--warn);color:var(--surface);font-weight:700;font-size:22px;min-height:72px;margin-top:14px}
 .b-confirm{width:100%;border:0;border-radius:var(--r);background:var(--alert);color:#fff;font-weight:700;font-size:20px;min-height:64px;margin-top:14px}
 .b-cancel{width:100%;margin-top:10px}
 
@@ -432,9 +430,7 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .alert{padding:6px 10px;font-size:14px;line-height:1.3;margin:6px 0 8px}
   #alertBox:not(:empty) + .phrase{display:none}
   .spo2low .track{display:none}
-  .sheet .pausebig{font-size:44px;margin:0 0 6px}
   .sheet .o2run{margin-top:10px}
-  .sheet .b-resume{min-height:56px;margin-top:10px}
   .clock{margin-top:2px}
   .clock .t{font-size:56px}
   .clock .r{font-size:15px;margin-top:0}
@@ -596,8 +592,7 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .pane h2{font-size:19px}
   .pane .sub{margin:0 0 6px}
   .sheet .choice.c2{grid-template-columns:repeat(4,1fr)}
-  .pausebig{font-size:38px;margin:0 0 4px}
-  .b-resume,.b-confirm{min-height:46px;margin-top:6px;font-size:17px}
+  .b-confirm{min-height:46px;margin-top:6px;font-size:17px}
   .b-cancel{margin-top:6px}
   /* Échelle de Borg : question à gauche, échelle sur deux colonnes de six niveaux */
   .scale{left:0;display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.4fr);grid-gap:16px;padding:8px calc(12px + env(safe-area-inset-right,0px)) 8px calc(12px + env(safe-area-inset-left,0px));overflow:hidden}
@@ -641,7 +636,7 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .vals th,.ix > b{font-size:13px}
   .vals td,.ix .v{font-size:14px}
 }
-.stepsbtn,.phoneonly,.mtab{display:none}
+.stepsbtn,.phoneonly,.mtab,.kbbar,.endsay{display:none}
 @media (max-width:699px) and (orientation:portrait){
   /* Test sur iPhone : l'écran entier au test ; lire en haut, toucher en bas (pouce) ; couloir gardé (repère du tour en cours) */
   .phoneonly{display:block}
@@ -746,6 +741,18 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .lrow.on .f .box{padding:0 4px}
   .lrow.on .f input{font-size:22px;padding:8px 0;text-align:center}
   .lrow.on .mok{min-height:44px;padding:0}
+  /* Lot ergonomie (audit du 6 décembre 2026) : rien ne bouge pendant le test. Place de deux lignes réservée à la phrase,
+     ligne de minute de hauteur fixe, ouverte ou non. */
+  .cols.test .phrase{min-height:calc(2.6em + 4px)}
+  .mrow,.mrow.on{height:46px;min-height:0}
+  .mrow.on .f input{padding:0}
+  /* À 6:00, la phrase à dire au patient, comme pendant le test. */
+  .endsay{display:block;margin:4px 0 12px;padding:2px 0 2px 12px;border-left:4px solid var(--accent);color:var(--fg);font:400 19px/1.3 var(--f-body)}
+  /* « +1 aller » compact au-dessus du clavier pendant la saisie d'un relevé (hypothèse à valider en service). */
+  .kbopen .kbbar{display:block;position:fixed;left:0;right:0;z-index:30;padding:6px 16px 8px;background:var(--bg);border-top:1px solid var(--line)}
+  .kblap{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;width:100%;min-height:56px;padding:8px 18px;border:0;border-radius:16px;background:var(--tape);color:var(--tape-ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);font-weight:700;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .kblap .p{font-size:30px;line-height:1}
+  .kblap .d{font:700 17px var(--f-body)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -871,8 +878,14 @@ var MAIL_DEF = {
 S.cfg.mailSubject = MAIL_DEF[EN ? 'en' : 'fr'].mailSubject; S.cfg.mailBody = MAIL_DEF[EN ? 'en' : 'fr'].mailBody; S.lang = LANG;
 var CFG_KEY = 'tm6-config';
 function stored() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } }
+// Textes par défaut des consignes et du rappel opérateur (langue de la page) : seul un texte modifié est enregistré, et il
+// est alors repris tel quel, dans les deux langues (c'est le texte du service).
+var DEF_TXT = { consignes: S.consignes, opText: S.opText };
 (function () {
   var c = stored();
+  if (typeof c.consignes === 'string') S.consignes = c.consignes;
+  if (typeof c.opText === 'string') S.opText = c.opText;
+  if (typeof c.opGuide === 'boolean') S.opGuide = c.opGuide;
   for (var k in S.cfg) if (typeof c[k] === 'string' && c[k] !== MAIL_DEF[EN ? 'fr' : 'en'][k]) S.cfg[k] = c[k];
   if (ok(c.couloir)) S.couloir = String(c.couloir);
   if (typeof c.depart === 'string') S.depart = c.depart;
@@ -882,8 +895,15 @@ function stored() { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}
 // La clé de l'app d'origine absente ici (thème) est conservée telle quelle.
 function saveCfg() {
   var c = stored(); for (var k in S.cfg) c[k] = S.cfg[k];
-  c.couloir = S.couloir; c.depart = S.depart; c.bips = S.beeps; c.vibrations = S.vibr;
-  try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) { }
+  c.couloir = S.couloir; c.depart = S.depart; c.bips = S.beeps; c.vibrations = S.vibr; c.opGuide = S.opGuide;
+  ['consignes', 'opText'].forEach(function (k) { if (S[k] !== DEF_TXT[k]) c[k] = S[k]; else delete c[k]; });
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); storeOk(true); } catch (e) { storeOk(false); }
+}
+// Stockage plein ou bloqué (navigation privée, réglage de Safari) : l'opérateur est prévenu une fois par épisode ; le test continue.
+var storeFailing = false;
+function storeOk(ok_) {
+  if (!ok_ && !storeFailing) toast(LG('Enregistrement impossible sur l\'appareil (stockage plein ou bloqué) : le test continue, mais il serait perdu si la page se fermait.', 'Cannot save on this device (storage full or blocked): the test continues, but it would be lost if the page closed.'), 8000);
+  storeFailing = !ok_;
 }
 // Écran allumé pendant le test (pont natif de l'app).
 var DEV_KEY = 'tm6-devices';
@@ -891,7 +911,7 @@ function devices() { try { return JSON.parse(localStorage.getItem(DEV_KEY)) || [
 function saveDevice() {
   var d = String(S.o2dev || '').replace(/^\s+|\s+$/g, ''); if (!d || S.o2 !== 'o2' || S.o2mode !== 'pulse') return;
   var l = [d].concat(devices().filter(function (x) { return x !== d; })).slice(0, 10);
-  try { localStorage.setItem(DEV_KEY, JSON.stringify(l)); } catch (e) { }
+  try { localStorage.setItem(DEV_KEY, JSON.stringify(l)); } catch (e) { storeOk(false); }
 }
 // Pont natif dans l'app iOS ; dans la version web (Safari, écran d'accueil), équivalents du navigateur quand ils existent.
 var HAS_NATIVE = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native);
@@ -963,7 +983,8 @@ function beep(freq, dur, n) {
 }
 
 /* ---------- Calculs ---------- */
-function corridor() { return ok(S.couloir) ? num(S.couloir) : 30; }
+// Couloir vide, nul ou négatif : 30 m, la valeur par défaut (une seule règle pour le bilan et le compte rendu).
+function corridor() { var c = num(S.couloir); return c > 0 ? c : 30; }
 function departTxt() { return depart() ? LG(', départ à ' + String(depart()).replace('.', ',') + ' m du plot', ', start ' + depart() + ' m from the cone') : ''; }
 // Départ ailleurs qu'à un plot (salle de l'oxymètre au milieu du couloir) : le premier passage à un plot ne compte
 // que la distance de la ligne de départ à ce plot ; 0 = départ au plot. La norme ERS/ATS 2014 (Holland 2014, « Recording
@@ -982,20 +1003,57 @@ function predicted() {
   var p = S.sex === 'M' ? 7.57 * h - 5.02 * a - 1.76 * w - 309 : 2.11 * h - 2.29 * w - 5.78 * a + 667;
   return { p: Math.round(p), lin: Math.round(p - (S.sex === 'M' ? 153 : 139)) };
 }
-function spo2Values() {
-  var v = [];
-  for (var m = 1; m <= 6; m++) if (S.mins[m] && ok(S.mins[m].s)) v.push(num(S.mins[m].s));
-  if (ok(S.end.spo2)) v.push(num(S.end.spo2));
-  if (ok(S.nadir)) v.push(num(S.nadir));
-  S.pauses.forEach(function (p) { if (ok(p.spo2)) v.push(num(p.spo2)); });
-  return v;
+/* ---------- Noyau de calcul : une seule source pour le bilan, les synthèses, le compte rendu Word et les deux figures ---------- */
+// Avant le 7 décembre 2026, le générateur du compte rendu (second bloc de script) refaisait ses propres calculs, et le bilan
+// et le Word pouvaient diverger (couloir à 0, minute remplie après l'arrêt, valeurs de fin d'un test abrégé). Règles :
+// - nadir = SpO2 la plus basse relevée pendant le test, arrêts compris, sans la valeur de repos (ERS/ATS 2014) ; FC pic de même ;
+// - un relevé de minute compte s'il a été pris avant la fin : minute écoulée avant l'arrêt, ou saisie pendant un arrêt
+//   (heure de la saisie, S.mins[m].ts) avant la fin ;
+// - valeur de fin = valeur saisie à l'arrêt (ERS/ATS 2014 : SpO2 et pouls relevés à la fin) ; pour un test de 6 min complet,
+//   à défaut, le relevé de la 6e minute, pris à 6:00 ; un relevé d'une minute antérieure n'est pas une valeur de fin.
+function testEnd() { return S.stop ? S.stop.t : S.t; }
+function lastMinOf(endT) { return endT >= TEST ? 6 : Math.floor(endT / 60); }
+function minReadings(endT) {
+  var out = [], last = lastMinOf(endT);
+  for (var m = 1; m <= 6; m++) {
+    var r = S.mins[m]; if (!r) continue;
+    if (m <= last || (r.ts != null && r.ts <= endT)) out.push({ m: m, t: (r.ts != null ? r.ts : m * 60) / 60, s: num(r.s), f: num(r.f) });
+  }
+  return out;
 }
-function fcValues() {
-  var v = [];
-  for (var m = 1; m <= 6; m++) if (S.mins[m] && ok(S.mins[m].f)) v.push(num(S.mins[m].f));
-  if (ok(S.end.fc)) v.push(num(S.end.fc));
-  S.pauses.forEach(function (p) { if (ok(p.fc)) v.push(num(p.fc)); });
-  return v;
+function calc() {
+  var K = {}, endT = testEnd(), full = endT >= TEST, age = num(S.age), m6 = full && S.mins[6] ? S.mins[6] : {};
+  K.endT = endT; K.full = full; K.lastMin = lastMinOf(endT); K.mins = minReadings(endT);
+  // Valeurs saisies pendant un arrêt dans l'ancien panneau d'arrêt (tests sauvegardés avant le 23 novembre 2026).
+  K.pz = S.pauses.map(function (p) { return { t: p.s / 60, s: num(p.spo2), f: num(p.fc) }; });
+  K.sRest = num(S.rest.spo2); K.fRest = num(S.rest.fc);
+  K.sEnd = ok(S.end.spo2) ? num(S.end.spo2) : num(m6.s); K.fEnd = ok(S.end.fc) ? num(S.end.fc) : num(m6.f);
+  var sv = [], fv = [];
+  K.mins.concat(K.pz).forEach(function (p) { if (!isNaN(p.s)) sv.push(p.s); if (!isNaN(p.f)) fv.push(p.f); });
+  if (ok(S.nadir)) sv.push(num(S.nadir));
+  if (!isNaN(K.sEnd)) sv.push(K.sEnd);
+  if (!isNaN(K.fEnd)) fv.push(K.fEnd);
+  K.nadir = sv.length ? Math.min.apply(null, sv) : NaN; K.fPeak = fv.length ? Math.max.apply(null, fv) : NaN;
+  K.desat = !isNaN(K.sRest) && !isNaN(K.nadir) ? K.sRest - K.nadir : NaN;
+  K.fmt = !isNaN(age) ? 220 - age : NaN; K.pFmt = !isNaN(K.fPeak) && !isNaN(K.fmt) ? Math.round(K.fPeak / K.fmt * 100) : NaN;
+  K.pr = predicted(); K.dist = dist(); K.pct = K.pr ? Math.round(K.dist / K.pr.p * 100) : null;
+  K.pauseTot = 0; S.pauses.forEach(function (p) { K.pauseTot += (p.e == null ? endT : p.e) - p.s; });
+  K.walk = endT - K.pauseTot;
+  // Vitesses en km/h (et en m/min pour le Word).
+  K.vTot = endT > 0 ? K.dist / endT * 3.6 : NaN; K.vWalk = endT > 0 && K.walk > 0 ? K.dist / K.walk * 3.6 : NaN;
+  K.mTot = K.vTot / 0.06; K.mWalk = K.vWalk / 0.06;
+  K.segs = speedSegs();
+  // Points des figures (minutes) : repos à 0, relevés de minute, valeur de fin au trait de fin (à 6:00, elle remplace le relevé
+  // de la 6e minute), valeurs de l'ancien panneau d'arrêt au début de l'arrêt ; récupération à +1 et +3 min.
+  var sp = [{ t: 0, s: K.sRest, f: K.fRest }];
+  K.mins.forEach(function (p) { sp.push(full && p.m === 6 ? { t: p.t, s: K.sEnd, f: K.fEnd } : p); });
+  if (!full || !S.mins[6]) sp.push({ t: endT / 60, s: K.sEnd, f: K.fEnd });
+  sp = sp.concat(K.pz).sort(function (a, b) { return a.t - b.t; });
+  var pick = function (k) { return sp.filter(function (p) { return !isNaN(p[k]); }).map(function (p) { return { t: p.t, v: p[k] }; }); };
+  K.sPts = pick('s'); K.fPts = pick('f');
+  K.rec = { t: endT / 60 + 1, s: num(S.rec[1].spo2), f: num(S.rec[1].fc) };
+  K.rec3 = { t: endT / 60 + 3, s: num(S.rec[3].spo2), f: num(S.rec[3].fc) };
+  return K;
 }
 function paused() { return S.pauses.length && S.pauses[S.pauses.length - 1].e == null; }
 function pauseTotal() { var s = 0; S.pauses.forEach(function (p) { s += (p.e == null ? S.t : p.e) - p.s; }); return s; }
@@ -1151,7 +1209,8 @@ var SCREENS = {
       '<button type="button" class="b-stop" id="stopBtn">' + (S.running ? LG('Arrêter le test', 'Stop the test') : LG('Aller à la récupération', 'Go to recovery')) + '</button></div>' +
       '<p class="hint" id="pinfo"></p></div><div class="col">' + o2Run() +
       (S.opGuide ? '<details class="guide"><summary>' + LG('Rappel pour l\'opérateur', 'Assessor reminder') + '</summary><div class="gtxt">' + esc(S.opText) + '</div></details>' : '') +
-      '<div class="nadirrow">' + field('nadir', LG('Nadir lu sur l\'oxymètre, s\'il est plus bas qu\'un relevé', 'Nadir read on the oximeter, if lower than a reading'), '%') + '</div></div></div>';
+      '<div class="nadirrow">' + field('nadir', LG('Nadir lu sur l\'oxymètre, s\'il est plus bas qu\'un relevé', 'Nadir read on the oximeter, if lower than a reading'), '%') + '</div></div></div>' +
+      '<div class="kbbar" id="kbBar"><button type="button" class="kblap" id="kbLap"><span class="p">' + LG('+1 aller', '+1 length') + '</span><span class="d" id="kbD"></span></button></div>';
   },
   recup: function () {
     nextBar('test', LG('Suivant : bilan', 'Next: results'), 'bilan');
@@ -1163,6 +1222,7 @@ var SCREENS = {
     return '<h1>' + LG('Arrêt et récupération', 'End and recovery') + '</h1><p class="lead rcl">' + stopTxt + (S.stop.reason ? '.' : LG('. À dire : « ' + END_PHRASE + ' »', '. Say: “' + END_PHRASE + '”')) + LG(' Le minuteur de récupération tourne.', ' The recovery timer is running.') + '</p>' +
       '<div class="rtabs"><span class="rtstop">' + stopTxt + '</span><span class="rtclk" id="rtClk"></span>' + [LG('Arrêt', 'End'), LG('Borg, symptômes', 'Borg, symptoms'), LG('Récupération', 'Recovery')].map(function (t, i) { return '<button type="button" class="rtab' + ((S.rpane || 0) === i ? ' on' : '') + '" data-rpane="' + i + '">' + t + '</button>'; }).join('') + '</div>' +
       '<div class="cols rcp" data-pane="' + (S.rpane || 0) + '"><div class="col"><div class="rec"><div class="rt" id="rt1"><span>' + LG('Récupération', 'Recovery') + '</span><b id="recClk">0:00</b></div><div class="rt" id="rt3"><span id="recLbl">' + LG('Relevé à 1 min dans', 'Reading at 1 min in') + '</span><b id="recNext">1:00</b></div></div>' +
+      (S.stop.reason ? '' : '<p class="endsay">' + LG('« ', '“') + END_PHRASE + LG(' »', '”') + '</p>') +
       '<div class="card"><h2>' + LG('À l\'arrêt', 'At the end') + '</h2>' + (phoneTab() ? '' : '<div class="grid2">' + field('end.spo2', 'SpO2', '%') + field('end.fc', LG('FC', 'HR'), '/min') + field('end.pas', LG('PAS', 'SBP'), 'mmHg') + field('end.pad', LG('PAD', 'DBP'), 'mmHg') + '</div>') +
       '<div class="nadirrow phoneonly">' + field('nadir', LG('Nadir lu sur l\'oxymètre, s\'il est plus bas qu\'un relevé', 'Nadir read on the oximeter, if lower than a reading'), '%') + '</div>' +
       '<div style="height:12px"></div><div class="f"><span>' + (nLaps() === 0 && depart() ? LG('Mètres depuis la ligne de départ', 'Metres from the starting line') : LG('Mètres depuis le dernier plot', 'Metres from the last cone')) + LG(' : ', ': ') + '<b id="partV">' + (S.end.partiel || 0) + ' m</b></span>' +
@@ -1252,7 +1312,7 @@ function o2Label() {
   var src0 = (EN ? { porte: 'carried by the patient', chariot: 'pushed trolley', operateur: 'carried by the assessor' } : { porte: 'portée par le patient', chariot: 'chariot poussé', operateur: 'portée par l\'opérateur' })[S.o2src];
   var src = src0;
   if (S.o2air) return LG('Air ambiant, puis O2 ', 'Room air, then O2 ') + (S.o2mode === 'pulse' ? LG('pulsé', 'pulsed') : LG('continu', 'continuous')) + ', ' + src;
-  return (S.o2mode === 'pulse' ? LG('O2 pulsé, position ', 'Pulsed O2, position ') + v + (S.o2dev ? ' (' + S.o2dev + ')' : '') : LG('O2 continu, ', 'Continuous O2, ') + v + ' L/min') + ', ' + src;
+  return (S.o2mode === 'pulse' ? LG('O2 pulsé, position ', 'Pulsed O2, position ') + esc(v) + (S.o2dev ? ' (' + esc(S.o2dev) + ')' : '') : LG('O2 continu, ', 'Continuous O2, ') + esc(v) + ' L/min') + ', ' + src;
 }
 
 function fr1(v) { var t = (Math.round(v * 10) / 10).toString(); return EN ? t : t.replace('.', ','); }
@@ -1296,7 +1356,7 @@ function table(rows) {
   rows.forEach(function (r) { h += '<tr><th>' + r[0] + '</th><td>' + (r[1] === null ? '<span class="na">—</span>' : r[1]) + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</td></tr>'; });
   return h + '</tbody></table>';
 }
-function pauseWithin(a, b) { var t = 0; S.pauses.forEach(function (p) { var e = p.e == null ? S.stop.t : p.e; t += Math.max(0, Math.min(b, e) - Math.max(a, p.s)); }); return t; }
+function pauseWithin(a, b) { var t = 0; S.pauses.forEach(function (p) { var e = p.e == null ? testEnd() : p.e; t += Math.max(0, Math.min(b, e) - Math.max(a, p.s)); }); return t; }
 function speedSegs() {
   var segs = [], prev = 0;
   S.laps.forEach(function (t, i) { var w = (t - prev) - pauseWithin(prev, t); if (w >= 1) segs.push({ a: prev, b: t, v: lapLen(i) / w * 3.6 }); prev = t; });
@@ -1317,28 +1377,19 @@ function distAt(t) {
 }
 // Toutes les valeurs du bilan, calculées sur les seules données saisies (aucun enregistrement continu).
 function analysis() {
-  var A = {}, endT = S.stop.t, lastMin = endT >= TEST ? 6 : Math.floor(endT / 60), age = num(S.age);
-  A.pr = predicted(); A.dist = dist(); A.pct = A.pr ? Math.round(A.dist / A.pr.p * 100) : null;
-  var sv = spo2Values(), fv = fcValues();
-  A.nadir = sv.length ? Math.min.apply(null, sv) : NaN; A.fPeak = fv.length ? Math.max.apply(null, fv) : NaN;
-  A.sRest = num(S.rest.spo2); A.fRest = num(S.rest.fc);
-  A.desat = !isNaN(A.sRest) && !isNaN(A.nadir) ? A.sRest - A.nadir : NaN;
-  A.sEnd = ok(S.end.spo2) ? num(S.end.spo2) : (S.mins[lastMin] && ok(S.mins[lastMin].s) ? num(S.mins[lastMin].s) : NaN);
-  A.fEnd = ok(S.end.fc) ? num(S.end.fc) : (S.mins[lastMin] && ok(S.mins[lastMin].f) ? num(S.mins[lastMin].f) : NaN);
-  A.fmt = !isNaN(age) ? 220 - age : NaN; A.pFmt = !isNaN(A.fPeak) && !isNaN(A.fmt) ? Math.round(A.fPeak / A.fmt * 100) : NaN;
-  var walk = endT - pauseTotal();
-  A.vTot = endT > 0 ? A.dist / endT * 3.6 : NaN; A.vWalk = walk > 0 ? A.dist / walk * 3.6 : NaN;
-  var ms = []; for (var m = 1; m <= lastMin; m++) if (S.mins[m] && ok(S.mins[m].s)) ms.push(num(S.mins[m].s));
+  // Chiffres de base : noyau commun avec le compte rendu (calc) ; ci-dessous, seulement ce que le bilan ajoute.
+  var A = calc(), endT = A.endT, lastMin = A.lastMin;
+  var ms = A.mins.filter(function (p) { return !isNaN(p.s); }).map(function (p) { return p.s; }), m1 = A.mins.filter(function (p) { return p.m === 1; })[0];
   A.meanDesat = ms.length && !isNaN(A.sRest) ? A.sRest - ms.reduce(function (x, y) { return x + y; }, 0) / ms.length : NaN;
-  A.s1 = S.mins[1] && ok(S.mins[1].s) ? num(S.mins[1].s) : NaN;
+  A.s1 = m1 ? m1.s : NaN;
   A.chrono = !isNaN(A.fPeak) && !isNaN(A.fRest) ? A.fPeak - A.fRest : NaN;
   A.chronoIdx = !isNaN(A.fEnd) && !isNaN(A.fRest) && !isNaN(A.fmt) && A.fmt - A.fRest > 0 ? (A.fEnd - A.fRest) / (A.fmt - A.fRest) : NaN;
   A.hrr1 = !isNaN(A.fEnd) && ok(S.rec[1].fc) ? A.fEnd - num(S.rec[1].fc) : NaN;
   A.dsp = !isNaN(A.nadir) ? A.dist * A.nadir / 100 : NaN;
-  var segs = speedSegs(), h1 = [], h2 = [];
-  segs.forEach(function (g) { ((g.a + g.b) / 2 < endT / 2 ? h1 : h2).push(g.v); });
+  var h1 = [], h2 = [];
+  A.segs.forEach(function (g) { ((g.a + g.b) / 2 < endT / 2 ? h1 : h2).push(g.v); });
   var avg = function (a) { return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : NaN; };
-  A.v1 = avg(h1); A.v2 = avg(h2); A.segs = segs;
+  A.v1 = avg(h1); A.v2 = avg(h2);
   A.perMin = []; for (var pm = 1; pm <= lastMin; pm++) A.perMin.push(distAt(pm * 60) - distAt((pm - 1) * 60));
   A.fatig = A.perMin.length >= 2 && A.perMin[0] > 0 ? A.perMin[A.perMin.length - 1] / A.perMin[0] : NaN;
   if (endT >= TEST && A.dist > 0) {
@@ -1350,7 +1401,7 @@ function analysis() {
   A.usual = [
     ['Distance', Math.round(A.dist) + ' m', A.pr ? A.pct + LG(' % de la valeur théorique (', '% of predicted value (') + A.pr.p + LG(' m ; LIN ', ' m; LLN ') + A.pr.lin + ' m)' : ''],
     [LG('Vitesse globale', 'Overall speed'), isNaN(A.vTot) ? null : fr1(A.vTot) + ' km/h', ''],
-    [LG('Vitesse pendant la marche', 'Walking speed'), isNaN(A.vWalk) ? null : fr1(A.vWalk) + ' km/h', S.pauses.length ? S.pauses.length + LG(' arrêt', ' stop') + (S.pauses.length > 1 ? 's' : '') + ', ' + Math.round(pauseTotal()) + ' s' : LG('sans arrêt', 'no stops')],
+    [LG('Vitesse pendant la marche', 'Walking speed'), isNaN(A.vWalk) ? null : fr1(A.vWalk) + ' km/h', S.pauses.length ? S.pauses.length + LG(' arrêt', ' stop') + (S.pauses.length > 1 ? 's' : '') + ', ' + Math.round(A.pauseTot) + ' s' : LG('sans arrêt', 'no stops')],
     [LG('SpO2 repos, fin, nadir', 'SpO2 rest, end, nadir'), isNaN(A.sRest) ? null : A.sRest + ' %, ' + (isNaN(A.sEnd) ? '—' : A.sEnd + ' %') + ', ' + (isNaN(A.nadir) ? '—' : A.nadir + ' %'), isNaN(A.desat) ? '' : LG('baisse de ', 'fall of ') + A.desat + ' points'],
     [LG('FC repos, fin, pic', 'HR rest, end, peak'), isNaN(A.fRest) ? null : A.fRest + ', ' + (isNaN(A.fEnd) ? '—' : A.fEnd) + ', ' + (isNaN(A.fPeak) ? '—' : A.fPeak) + ' /min', isNaN(A.pFmt) ? '' : LG('pic à ' + A.pFmt + ' % de la FMT (220 − âge)', 'peak at ' + A.pFmt + '% of predicted max HR (220 − age)')],
     [LG('Pression artérielle', 'Blood pressure'), ok(S.rest.pas) ? S.rest.pas + '/' + S.rest.pad + ' → ' + (ok(S.end.pas) ? S.end.pas + '/' + S.end.pad : '—') + ' mmHg' : null, LG('repos → arrêt', 'rest → end')],
@@ -1381,10 +1432,10 @@ function analysis() {
   if (EN) A.explo = [
     ['ODDS score', isNaN(A.odds.total) ? null : A.odds.total + ' / 100', oddsNote + oddsRef, 'Nathan 2025', ''],
     ['SpO2 at 1 min', v(A.s1, '%'), 'Reference point: < 88% from the 1st minute associated with mortality in COPD (García-Talavera, Lung 2023). Approximation: actual time to 88% not measured.', 'García-Talavera 2023', ''],
-    ['Mean desaturation', isNaN(A.meanDesat) ? null : fr1(A.meanDesat) + ' points', 'Rest minus the mean of the minute-by-minute readings. Reference point: ≥ 6.7% in heart failure in older adults (Sunayama, 2024).', 'Sunayama 2024', 'Mean desat.'],
-    ['Chronotropic response', v(A.chrono, ' /min'), 'Peak HR − resting HR. Reference point: < 20 /min associated with survival in ILD (Holland, 2013). Uninterpretable on beta-blockers.', 'Holland 2013', ''],
-    ['Chronotropic index', isNaN(A.chronoIdx) ? null : fr1(A.chronoIdx * 100) + '%', '(End HR − resting HR) / (220 − age − resting HR). Associated with severe exacerbations in COPD (COPDGene, 2022), no threshold.', 'COPDGene 2022', ''],
-    ['HR recovery at 1 min', v(A.hrr1, ' /min'), 'End HR − HR at 1 min. Reference points: < 17 in PAH (Rezende, 2022), ≤ 10 in COPD (COPDGene, 2021); not prognostic in sarcoidosis-associated PH (2022).', 'Rezende 2022, COPDGene 2021', 'HR recovery 1 min'],
+    ['Mean desaturation', isNaN(A.meanDesat) ? null : fr1(A.meanDesat) + ' points', 'Rest minus the mean of the minute-by-minute readings. Reference point: ≥ 6.7 points in heart failure in older adults (Sunayama, 2024).', 'Sunayama 2024', 'Mean desat.'],
+    ['Chronotropic response', v(A.chrono, ' /min'), 'Peak HR − resting HR. Reference point: < 20 /min associated with death at 4 years in ILD (Holland, 2013). Uninterpretable on beta-blockers.', 'Holland 2013', ''],
+    ['Chronotropic index', isNaN(A.chronoIdx) ? null : fr1(A.chronoIdx * 100) + '%', '(End HR − resting HR) / (220 − age − resting HR). Higher index associated with fewer severe acute respiratory events in smokers and in COPD (COPDGene, 2022), no threshold.', 'COPDGene 2022', ''],
+    ['HR recovery at 1 min', v(A.hrr1, ' /min'), 'End HR − HR at 1 min. Reference points: < 17 associated with clinical worsening in PAH (Rezende, 2022); ≤ 10 identified an FEV1 < 30% of predicted in COPD (COPDGene, 2021), not a prognostic threshold; not prognostic in sarcoidosis-associated PH (2022).', 'Rezende 2022, COPDGene 2021', 'HR recovery 1 min'],
     ['Distance–saturation product', isNaN(A.dsp) ? null : Math.round(A.dsp) + ' m·%', 'Distance × lowest SpO2. Not prognostic in sarcoidosis-associated PH (Gupta, 2022); nadir read every minute, hence overestimated.', 'Gupta 2022', 'Distance × SpO2'],
     ['Six-minute walk work (6MWW)', ok(S.poids) ? fr1(A.dist * num(S.poids) / 1000) + ' kg·km' : null, 'Distance × weight (mean 27.5 kg·km in the original study). Better correlated than distance alone with peak VO2 and the anaerobic threshold in COPD (Chuang, Respir Med 2001; 33 men), no reference value.', 'Chuang 2001', '6MWW'],
     ['Distance per minute', A.perMin.length ? A.perMin.map(function (d) { return Math.round(d); }).join(', ') + ' m' : null, 'Lengths apportioned by walking time; the last minute includes the estimated partial metres. Unit of pacing studies (Dalgas, J Rehabil Med 2014, multiple sclerosis); no reference point in respiratory disease. Healthy subjects walk at an almost constant pace.', 'Dalgas 2014', 'Distance per min'],
@@ -1395,10 +1446,10 @@ function analysis() {
   else A.explo = [
     ['Score ODDS', isNaN(A.odds.total) ? null : A.odds.total + ' / 100', oddsNote + oddsRef, 'Nathan 2025', ''],
     ['SpO2 à 1 min', v(A.s1, ' %'), 'Repère : < 88 % dès la 1re minute associé à la mortalité dans la BPCO (García-Talavera, Lung 2023). Approximation : délai réel avant 88 % non mesuré.', 'García-Talavera 2023', ''],
-    ['Désaturation moyenne', isNaN(A.meanDesat) ? null : fr1(A.meanDesat) + ' points', 'Repos moins moyenne des relevés minute par minute. Repère : ≥ 6,7 % dans l\'insuffisance cardiaque du sujet âgé (Sunayama, 2024).', 'Sunayama 2024', 'Désat. moyenne'],
-    ['Réponse chronotrope', v(A.chrono, ' /min'), 'FC pic − FC repos. Repère : < 20 /min associé à la survie dans les PID (Holland, 2013). Ininterprétable sous bêtabloquant.', 'Holland 2013', ''],
-    ['Indice chronotrope', isNaN(A.chronoIdx) ? null : fr1(A.chronoIdx * 100) + ' %', '(FC fin − FC repos) / (220 − âge − FC repos). Associé aux exacerbations sévères dans la BPCO (COPDGene, 2022), sans seuil.', 'COPDGene 2022', ''],
-    ['Récupération de la FC à 1 min', v(A.hrr1, ' /min'), 'FC fin − FC à 1 min. Repères : < 17 dans l\'HTAP (Rezende, 2022), ≤ 10 dans la BPCO (COPDGene, 2021) ; non pronostique dans l\'HTP de la sarcoïdose (2022).', 'Rezende 2022, COPDGene 2021', 'Récup. FC à 1 min'],
+    ['Désaturation moyenne', isNaN(A.meanDesat) ? null : fr1(A.meanDesat) + ' points', 'Repos moins moyenne des relevés minute par minute. Repère : ≥ 6,7 points dans l\'insuffisance cardiaque du sujet âgé (Sunayama, 2024).', 'Sunayama 2024', 'Désat. moyenne'],
+    ['Réponse chronotrope', v(A.chrono, ' /min'), 'FC pic − FC repos. Repère : < 20 /min associé au décès à 4 ans dans les PID (Holland, 2013). Ininterprétable sous bêtabloquant.', 'Holland 2013', ''],
+    ['Indice chronotrope', isNaN(A.chronoIdx) ? null : fr1(A.chronoIdx * 100) + ' %', '(FC fin − FC repos) / (220 − âge − FC repos). Indice plus élevé associé à moins d\'événements respiratoires aigus sévères chez les fumeurs et dans la BPCO (COPDGene, 2022), sans seuil.', 'COPDGene 2022', ''],
+    ['Récupération de la FC à 1 min', v(A.hrr1, ' /min'), 'FC fin − FC à 1 min. Repères : < 17 associé à l\'aggravation clinique dans l\'HTAP (Rezende, 2022) ; ≤ 10 repérait un VEMS < 30 % de la théorique dans la BPCO (COPDGene, 2021), seuil non pronostique ; non pronostique dans l\'HTP de la sarcoïdose (2022).', 'Rezende 2022, COPDGene 2021', 'Récup. FC à 1 min'],
     ['Produit distance × saturation', isNaN(A.dsp) ? null : Math.round(A.dsp) + ' m·%', 'Distance × SpO2 la plus basse. Non pronostique dans l\'HTP de la sarcoïdose (Gupta, 2022) ; nadir lu chaque minute, donc surestimé.', 'Gupta 2022', 'Distance × SpO2'],
     ['Travail de marche (6MWW)', ok(S.poids) ? fr1(A.dist * num(S.poids) / 1000) + ' kg·km' : null, 'Distance × poids (moyenne de 27,5 kg·km dans l\'étude d\'origine). Mieux corrélé que la distance seule à la VO2 max et au seuil anaérobie dans la BPCO (Chuang, Respir Med 2001 ; 33 hommes), sans valeur de référence.', 'Chuang 2001', '6MWW'],
     ['Distance par minute', A.perMin.length ? A.perMin.map(function (d) { return Math.round(d); }).join(', ') + ' m' : null, 'Allers répartis au prorata du temps de marche ; la dernière minute contient les mètres partiels estimés. Unité des études d\'allure (Dalgas, J Rehabil Med 2014, sclérose en plaques) ; sans repère dans les maladies respiratoires. Le sujet sain marche à allure presque constante.', 'Dalgas 2014', 'Distance par min'],
@@ -1411,14 +1462,9 @@ function analysis() {
 // Figure : pistes empilées sur un même axe du temps (minutes), arrêts en bandes, trait de fin, récupération grisée.
 function figure(A) {
   var endM = S.stop.t / 60, xMax = Math.max(6, endM) + 3.4, W = 640, L = 64, R = 18, x = function (m) { return L + m / xMax * (W - L - R); };
-  var lastMin = S.stop.t >= TEST ? 6 : Math.floor(S.stop.t / 60);
-  var spts = [{ t: 0, v: A.sRest }], fpts = [{ t: 0, v: A.fRest }];
-  for (var m = 1; m <= lastMin; m++) if (S.mins[m]) { var tm = S.mins[m].ts != null ? S.mins[m].ts / 60 : m; spts.push({ t: tm, v: num(S.mins[m].s) }); fpts.push({ t: tm, v: num(S.mins[m].f) }); }
-  if (S.stop.t < TEST) { spts.push({ t: endM, v: num(S.end.spo2) }); fpts.push({ t: endM, v: num(S.end.fc) }); }
-  // Mesures prises pendant les arrêts : placées à l'heure du début de l'arrêt.
-  S.pauses.forEach(function (p) { if (ok(p.spo2)) spts.push({ t: p.s / 60, v: num(p.spo2) }); if (ok(p.fc)) fpts.push({ t: p.s / 60, v: num(p.fc) }); });
-  var byT = function (a, b) { return a.t - b.t; }; spts.sort(byT); fpts.sort(byT);
-  var srec = [{ t: endM + 1, v: num(S.rec[1].spo2) }, { t: endM + 3, v: num(S.rec[3].spo2) }], frec = [{ t: endM + 1, v: num(S.rec[1].fc) }, { t: endM + 3, v: num(S.rec[3].fc) }];
+  // Mêmes points que la figure du compte rendu Word (noyau calc).
+  var spts = A.sPts, fpts = A.fPts;
+  var srec = [{ t: A.rec.t, v: A.rec.s }, { t: A.rec3.t, v: A.rec3.s }], frec = [{ t: A.rec.t, v: A.rec.f }, { t: A.rec3.t, v: A.rec3.f }];
   var vpts = A.segs.map(function (g) { return { t: (g.a + g.b) / 120, v: g.v }; });
   var dpts = [{ t: 0, v: 0 }]; S.laps.forEach(function (lt, i) { dpts.push({ t: lt / 60, v: cumDist(i + 1) }); }); dpts.push({ t: endM, v: Math.round(A.dist) });
   var dHi = Math.ceil(Math.max(A.dist, A.pr ? A.pr.p : 0) / 100) * 100 || 100;
@@ -1473,8 +1519,12 @@ function demoFill() {
 }
 
 /* ---------- Navigation ---------- */
+// Deux touchers rapprochés sur « Suivant » (Repos) : le second tombait sur DÉPART, à la même place sur Prêt, et lançait le
+// chronomètre. DÉPART ignore tout toucher arrivé moins de 600 ms après l'affichage de Prêt (audit du 6 décembre 2026).
+var pretAt = 0;
 function go(step) {
   if (step === 'test' && !S.started) step = 'pret';
+  if (step === 'pret' && S.step !== 'pret') pretAt = Date.now();
   if (step !== S.step) S.lsel = undefined;
   S.step = step; S.seen[step] = 1;
   document.body.setAttribute('data-step', step); document.body.className = document.body.className.replace(/ ?showsteps/g, '');
@@ -1507,13 +1557,14 @@ function tick() {
       if (i === due.length - 1) { if (k % 60 === 0) { beep(880, 0.2); haptic('minute'); } else beep(880, 0.15, 2); say(PHRASES[k]); }
     });
     if (S.t >= TEST) { finish(null); return; }
+    // Fenêtre d'arrêt ouverte avant 30 s : le bouton « Faux départ » ne ferait plus rien, il disparaît.
+    if (S.sheet === 'stop' && S.t >= 30 && $('falseStart')) $('falseStart').parentNode.removeChild($('falseStart'));
   } else if (S.stop) {
     S.recT = (now - S.recT0) / 1000 * S.speed;
     [1, 3].forEach(function (m) { if (S.recT >= m * 60 && !S.recFired[m]) { S.recFired[m] = 1; beep(740, 0.3, m === 1 ? 1 : 2); if (S.step === 'recup' && phoneTab() && !ltyping()) { S.lsel = undefined; go('recup'); } } });
   }
   if (S.step === 'test') renderTest(true);
   if (S.step === 'recup') renderRecup();
-  if (S.sheet === 'pause') renderPauseSheet(true);
 }
 function say(t) { var p = $('phrase'); if (p) p.textContent = t; S.lastPhrase = t; }
 function finish(reason) {
@@ -1521,7 +1572,9 @@ function finish(reason) {
   S.running = false; awake(false);
   if (paused()) S.pauses[S.pauses.length - 1].e = S.t;
   if (S.t >= TEST && S.mins[6] == null) S.mins[6] = { s: '', f: '', due: true };
-  S.stop = { reason: reason, t: S.t }; S.recT = 0; S.recT0 = Date.now(); S.recFired = {}; S.rpane = 0; S.alert = null;
+  // Fin à 6:00 : la récupération part de l'heure réelle de la fin (départ + 6 min), et non de l'heure où la page l'a constatée
+  // (retour d'arrière-plan, écran verrouillé) ; arrêt décidé par l'opérateur : maintenant.
+  S.stop = { reason: reason, t: S.t }; S.recT = 0; S.recT0 = reason ? Date.now() : S.t0 + TEST * 1000 / S.speed; S.recFired = {}; S.rpane = 0; S.alert = null;
   if (!reason) S.lastPhrase = END_PHRASE;
   if (reason && reason !== 'décision de l\'opérateur' && reason !== 'refus de poursuivre' && reason !== 'désaturation' && S.end.sympt.indexOf(reason) < 0 && SYMPT.indexOf(reason) >= 0) S.end.sympt.push(reason);
   beep(reason ? 440 : 988, reason ? 0.4 : 0.8, reason ? 2 : 1); haptic('end');
@@ -1534,12 +1587,11 @@ function alertHtml() {
   return S.alert ? '<div class="alert" role="alert">' + LG('SpO2 à ' + S.alert.v + ' % : arrêter la marche. Reprise possible quand la SpO2 remonte à 85 % ou plus.', 'SpO2 ' + S.alert.v + '%: stop the walk. Walking may resume once SpO2 recovers to 85% or more.') + '</div>' : '';
 }
 function checkSpo2(k, val) {
-  if (!S.running || !/^(mins\.\d\.s|nadir|pauses\.\d+\.spo2)$/.test(k)) return;
+  if (!S.running || !/^(mins\.\d\.s|nadir)$/.test(k)) return;
   var v = num(val); if (isNaN(v) || v < 50 || v > 100) return;
   if (v < 80) { S.alert = { v: v }; beep(440, 0.3, 3); haptic('alert'); }
   else if (v >= 85) S.alert = null;
   if ($('alertBox')) $('alertBox').innerHTML = alertHtml();
-  if (S.sheet === 'pause') pauseHint();
 }
 // La carte de la minute suit le chronomètre, sauf si l'opérateur est en train d'y écrire.
 // Saisie en cours dans la carte de la minute (iPad, paysage) ou dans le tableau des minutes (iPhone portrait) : ne pas redessiner
@@ -1572,6 +1624,7 @@ function renderTest(light) {
   $('rem').textContent = S.running ? LG('reste ' + mmss(TEST - t), mmss(TEST - t) + ' left') + (S.speed !== 1 ? LG(' (démonstration ×', ' (demonstration ×') + S.speed + ')' : '') : (S.stop && S.stop.reason ? LG('arrêté à ', 'stopped at ') + mmss(S.stop.t) : LG('terminé', 'finished'));
   $('prog').style.width = (t / TEST * 100) + '%';
   $('lapD').textContent = cumDist(nLaps()) + ' m, ' + nLaps() + LG(' aller', ' length') + (nLaps() > 1 || (EN && nLaps() === 0) ? 's' : '') + (S.lapsLate ? LG(' (' + S.lapsLate + ' après la fin)', ' (' + S.lapsLate + ' after the end)') : '');
+  if ($('kbD')) $('kbD').textContent = $('lapD').textContent;
   renderTrack();
   var pz = paused() ? S.pauses[S.pauses.length - 1] : null;
   $('pauseBtn').textContent = pz ? LG('Arrêt ', 'Stopped ') + mmss(S.t - pz.s) : LG('Le patient s\'arrête', 'Patient stops');
@@ -1619,6 +1672,48 @@ function renderRecup() {
   if ($('rtClk')) $('rtClk').textContent = S.recT < 180 ? $('recLbl').textContent + ' ' + $('recNext').textContent : LG('Relevés à 1 et 3 min passés', '1- and 3-min readings due');
 }
 
+function addLap() {
+  // Double toucher : un second toucher moins de 3 s après le précédent est ignoré (bip grave).
+  if (Date.now() - lastLapAt < 3000) { beep(300, 0.12); return; }
+  if (S.running) S.laps.push(S.t); else if (S.stop) S.lapsLate = (S.lapsLate || 0) + 1; else return;
+  lastLapAt = Date.now(); beep(1200, 0.05); haptic('tap'); renderTest(); if (S.stop && !minTyping()) go('test');
+}
+// iPhone portrait, saisie d'un relevé pendant le test : le clavier d'Apple couvre « +1 aller », « Le patient s'arrête » et
+// « Arrêter le test ». Hypothèse à valider en service (audit du 6 décembre 2026) : un « +1 aller » compact posé juste au-dessus
+// du clavier (visualViewport), qui compte l'aller sans fermer le clavier. Les deux autres boutons restent sous le clavier.
+function kbTyping() { var a = document.activeElement; return !!(a && a.tagName === 'INPUT' && $('main').contains(a)); }
+function kbSync() {
+  var bar = $('kbBar'); if (!bar) return;
+  // Seulement quand le grand bouton est vraiment caché (clavier à l'écran) : avec un clavier externe, rien ne change.
+  var vv = window.visualViewport, vb = vv ? vv.offsetTop + vv.height : window.innerHeight, lb = $('lapBtn');
+  var on = S.step === 'test' && S.started && phoneTab() && kbTyping() && !!lb && lb.getBoundingClientRect().top + 60 > vb;
+  document.body.className = document.body.className.replace(/ ?kbopen/g, '') + (on ? ' kbopen' : '');
+  if (!on) return;
+  var h = bar.offsetHeight, top = vb - h;
+  bar.style.top = Math.round(top) + 'px';
+  // Le champ en cours ne doit pas passer sous la barre.
+  var a = document.activeElement.getBoundingClientRect(), lim = (vv ? vv.height : window.innerHeight) - h - 6;
+  if (a.bottom > lim) window.scrollBy(0, a.bottom - lim);
+}
+document.addEventListener('focusin', function () { kbSync(); });
+// Clavier refermé : la page revient en haut (iOS la laisse parfois défilée, et tout l'écran du test glissait vers le haut).
+document.addEventListener('focusout', function () {
+  setTimeout(function () { kbSync(); if (S.step === 'test' && phoneTab() && !kbTyping() && window.scrollY) window.scrollTo(0, 0); }, 60);
+});
+if (window.visualViewport) {
+  var vvH = window.visualViewport.height;
+  window.visualViewport.addEventListener('resize', function () {
+    var grew = window.visualViewport.height > vvH; vvH = window.visualViewport.height; kbSync();
+    if (grew && S.step === 'test' && phoneTab() && !kbTyping() && window.scrollY) window.scrollTo(0, 0);
+  });
+  window.visualViewport.addEventListener('scroll', kbSync);
+}
+window.addEventListener('scroll', kbSync);
+// Toucher la barre ne doit pas fermer le clavier : pas de changement de focus, l'aller est compté à la fin du toucher.
+document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('#kbLap')) e.preventDefault(); });
+document.addEventListener('touchstart', function (e) { if (e.target.closest && e.target.closest('#kbLap')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchend', function (e) { if (e.target.closest && e.target.closest('#kbLap')) { e.preventDefault(); addLap(); } }, { passive: false });
+
 /* ---------- Panneaux ---------- */
 function closeSheet() { S.sheet = null; $('sheet').innerHTML = ''; }
 // Faux départ (30 premières secondes) : le test redevient « pas commencé » ; patient, conditions et repos sont gardés.
@@ -1628,33 +1723,6 @@ function cancelStart() {
   S.alert = null; S.o2ch = []; S.lastPhrase = ''; S.minOpen = null; S.nadir = '';
   ['mins', 'nadir', 'pauses'].forEach(function (h) { Object.keys(S.bad).forEach(function (k) { if (k.split('.')[0] === h) delete S.bad[k]; }); });
   closeSheet(); go('pret');
-}
-function openPause() {
-  if (!S.running) return;
-  if (!paused()) { S.pauses.push({ s: S.t, e: null, spo2: '', fc: '', pas: '', pad: '' }); say(PAUSE_PHRASE); beep(520, 0.2); }
-  S.sheet = 'pause'; renderPauseSheet();
-}
-function renderPauseSheet(light) {
-  var p = S.pauses[S.pauses.length - 1], i = S.pauses.length - 1;
-  if (light && $('pclk')) {
-    $('pclk').textContent = mmss(S.t - p.s); $('ptot').textContent = LG('Chronomètre du test : ' + mmss(S.t) + ' (il continue)', 'Test timer: ' + mmss(S.t) + ' (still running)');
-    $('pnext').textContent = LG('Prochaine phrase dans ', 'Next phrase in ') + mmss(30 - (S.t - p.s) % 30);
-    return;
-  }
-  $('sheet').innerHTML = '<div class="sheet"><div class="pane"><h2>' + LG('Arrêt n°', 'Stop ') + (i + 1) + '</h2><p class="sub" id="ptot"></p>' +
-    '<div class="pausebig" id="pclk">0:00</div><div id="palert"></div>' +
-    '<p class="hint" style="margin-top:0"><span id="phint"></span> <b id="pnext"></b></p>' +
-    '<div class="card"><h2>' + LG('Mesures pendant l\'arrêt (facultatif)', 'Measurements during the stop (optional)') + '</h2><div class="grid4">' + field('pauses.' + i + '.spo2', 'SpO2 %', '') + field('pauses.' + i + '.fc', LG('FC /min', 'HR /min'), '') + field('pauses.' + i + '.pas', LG('PAS', 'SBP'), '') + field('pauses.' + i + '.pad', LG('PAD', 'DBP'), '') + '</div></div>' +
-    o2Run() + '<button type="button" class="b-resume" id="resumeBtn">' + LG('Le patient repart', 'Patient resumes walking') + '</button>' +
-    '<button type="button" class="ghost b-cancel" id="pauseToStop">' + LG('Il ne repartira pas : arrêter le test', 'Will not resume: stop the test') + '</button></div></div>';
-  pauseHint(); renderPauseSheet(true);
-}
-function pauseHint() {
-  var p = S.pauses[S.pauses.length - 1]; if (!p || !$('phint')) return;
-  var low = S.alert || (ok(p.spo2) && num(p.spo2) < 85);
-  $('palert').innerHTML = alertHtml();
-  $('phint').textContent = EN ? 'Rest sitting or standing, as the patient prefers. ' + (low ? 'SpO2 below 85%: wait for it to recover before suggesting to resume.' : 'Every 30 s, once SpO2 is 85% or more: “' + PAUSE_PHRASE + '”') :
-    'Repos assis ou debout, comme le patient préfère. ' + (low ? 'SpO2 sous 85\u00a0% : attendre qu\'elle remonte avant de proposer la reprise.' : 'Toutes les 30 s, une fois la SpO2 à 85 % ou plus : « ' + PAUSE_PHRASE + ' »');
 }
 function openStop() {
   if (!S.running) { go('recup'); return; }
@@ -1683,14 +1751,15 @@ function openSettings() {
     '<div class="card"><h2>' + LG('Consignes au patient', 'Instructions to the patient') + '</h2><textarea class="ta" id="consTa" data-k="consignes" rows="7">' + esc(S.consignes) + '</textarea></div>' +
     '<div class="card"><h2>' + LG('Rappel pour l\'opérateur pendant le test', 'Assessor reminder during the test') + '</h2>' + choice('opGuide', [['on', LG('Affiché', 'Shown')], ['off', LG('Masqué', 'Hidden')]]) +
     '<div style="height:10px"></div><textarea class="ta" data-k="opText" rows="8">' + esc(S.opText) + '</textarea></div>' +
-    '<div class="card"><h2>' + LG('Vitesse du chronomètre (démonstration)', 'Timer speed (demonstration)') + '</h2>' + choice('speed', [['1', '×1', LG('temps réel', 'real time')], ['10', '×10', '36 s'], ['30', '×30', '12 s']], 3) + '</div>' +
+    '<div class="card"><h2>' + LG('Vitesse du chronomètre (démonstration)', 'Timer speed (demonstration)') + '</h2>' + choice('speed', [['1', '×1', LG('temps réel', 'real time')], ['10', '×10', '36 s'], ['30', '×30', '12 s']], 3) +
+    (S.started ? '<p class="hint">' + LG('Non modifiable une fois le test commencé.', 'Cannot be changed once the test has started.') + '</p>' : '') + '</div>' +
     '<div class="card"><h2>' + LG('Bips', 'Beeps') + '</h2>' + choice('beeps', [['on', LG('Activés', 'On')], ['off', LG('Coupés', 'Off')]]) + '</div>' +
     '<div class="card"><h2>Vibrations</h2>' + choice('vibr', [['on', LG('Activées', 'On')], ['off', LG('Coupées', 'Off')]]) + '</div>' +
     '<div class="card"><h2>' + LG('Langue', 'Language') + '</h2>' + choice('lang', [['auto', LG('Automatique', 'Automatic'), LG('langue de l\'appareil', 'device language')], ['fr', 'Français'], ['en', 'English']], 3) + '</div>' +
     '<div class="card"><h2>Test</h2><button type="button" class="ghost" style="width:100%" data-new="1">' + LG('Nouveau test', 'New test') + '</button></div>' +
     '<div class="card"><h2>' + LG('Démonstration', 'Demonstration') + '</h2><button type="button" class="ghost" style="width:100%" id="demoBtn">' + LG('Remplir un test d\'exemple et ouvrir le bilan', 'Fill in a sample test and open the results') + '</button></div>' +
     '<button type="button" class="big" style="width:100%" id="cfgClose">' + LG('Fermer', 'Close') + '</button></div></div>';
-  var sp = String(S.speed); [].forEach.call(document.querySelectorAll('[data-set="speed"]'), function (b) { b.className = 'opt' + (b.getAttribute('data-v') === sp ? ' on' : ''); });
+  var sp = String(S.speed); [].forEach.call(document.querySelectorAll('[data-set="speed"]'), function (b) { b.className = 'opt' + (b.getAttribute('data-v') === sp ? ' on' : '') + (S.started ? ' disabled' : ''); });
   [].forEach.call(document.querySelectorAll('[data-set="beeps"]'), function (b) { b.className = 'opt' + ((b.getAttribute('data-v') === 'on') === S.beeps ? ' on' : ''); });
   [].forEach.call(document.querySelectorAll('[data-set="vibr"]'), function (b) { b.className = 'opt' + ((b.getAttribute('data-v') === 'on') === S.vibr ? ' on' : ''); });
   [].forEach.call(document.querySelectorAll('[data-set="opGuide"]'), function (b) { b.className = 'opt' + ((b.getAttribute('data-v') === 'on') === S.opGuide ? ' on' : ''); });
@@ -1699,14 +1768,24 @@ function openSettings() {
 /* ---------- Événements ---------- */
 document.addEventListener('input', function (e) {
   var k = e.target.getAttribute('data-k'); if (!k) return;
-  if (k.indexOf('mins.') === 0) { var m = k.split('.')[1]; if (!S.mins[m]) S.mins[m] = { s: '', f: '' }; if (S.running && paused()) S.mins[m].ts = S.t; }
+  // Relevé saisi pendant un arrêt : horodaté à l'heure de la saisie (tracé à ce moment sur les figures), mais seulement s'il
+  // était encore vide ; corriger pendant un arrêt un relevé déjà saisi ne le déplace pas. Un relevé vidé perd son heure.
+  var mr = null;
+  if (k.indexOf('mins.') === 0) { var m = k.split('.')[1]; if (!S.mins[m]) S.mins[m] = { s: '', f: '' }; mr = S.mins[m]; if (S.running && paused() && mr.ts == null && !ok(mr.s) && !ok(mr.f)) mr.ts = S.t; }
   var bad = implausible(k, e.target.value);
   if (bad) { S.bad[k] = e.target.value; set(k, ''); } else { delete S.bad[k]; set(k, e.target.value); }
+  if (mr && !ok(mr.s) && !ok(mr.f)) delete mr.ts;
+  // Test mené à 6:00 : la SpO2 et la FC à l'arrêt sont le relevé de la minute 6 (l'écran passe à la récupération à 6:00 et la
+  // ligne de la minute 6 n'est plus sous les yeux). Recopiées tant que la minute 6 est vide ou garde la dernière recopie.
+  if ((k === 'end.spo2' || k === 'end.fc') && S.stop && !S.stop.reason && S.stop.t >= TEST) {
+    var r6 = S.mins[6] || (S.mins[6] = { s: '', f: '', due: true }), f6 = k === 'end.spo2' ? 's' : 'f';
+    if (r6[f6] === '' || r6[f6] === r6['e' + f6]) { r6[f6] = get(k); r6['e' + f6] = get(k); }
+  }
   var lab = e.target.parentNode && e.target.parentNode.parentNode;
   // Le rouge n'apparaît qu'à la validation du champ (sinon « 1 » s'afficherait en rouge pendant qu'on tape « 118 »).
   if (lab && lab.className && lab.className.indexOf('f') === 0) lab.className = 'f' + (e.target.value === '' ? ' empty' : '');
   if (k === 'end.partiel') $('partV').textContent = e.target.value + ' m';
-  if (k === 'couloir' || k === 'depart' || k.indexOf('cfg.') === 0) saveCfg();
+  if (k === 'couloir' || k === 'depart' || k === 'consignes' || k === 'opText' || k.indexOf('cfg.') === 0) saveCfg();
   if ((k === 'age' || k === 'taille' || k === 'poids') && $('pred')) { $('pred').innerHTML = predText(); }
   renderSteps();
 });
@@ -1729,10 +1808,11 @@ document.addEventListener('click', function (e) {
   var sp = b.getAttribute('data-set');
   if (sp) {
     var v = b.getAttribute('data-v');
-    if (sp === 'speed') { S.speed = +v; refreshSettings(); return; }
+    // Vitesse de démonstration : figée dès le départ (le temps du test et de la récupération en dépend), libre au nouveau test.
+    if (sp === 'speed') { if (!S.started) S.speed = +v; refreshSettings(); return; }
     if (sp === 'beeps') { S.beeps = v === 'on'; saveCfg(); refreshSettings(); return; }
     if (sp === 'vibr') { S.vibr = v === 'on'; saveCfg(); refreshSettings(); return; }
-    if (sp === 'opGuide') { S.opGuide = v === 'on'; refreshSettings(); return; }
+    if (sp === 'opGuide') { S.opGuide = v === 'on'; saveCfg(); refreshSettings(); return; }
     // Langue : enregistrée dans la configuration, puis page rechargée (le test en cours est sauvegardé et restauré).
     if (sp === 'lang') { if (v !== LANG) { var lc = stored(); lc.lang = v; try { localStorage.setItem(CFG_KEY, JSON.stringify(lc)); } catch (e) { } saveTest(); location.reload(); } return; }
     if (b.getAttribute('data-toggle') && get(sp) === v) v = '';
@@ -1762,27 +1842,26 @@ document.addEventListener('click', function (e) {
   var mo = b.getAttribute('data-motif');
   if (mo) { S.motif = mo; [].forEach.call(document.querySelectorAll('[data-motif]'), function (x) { x.className = 'opt' + (x === b ? ' on' : ''); }); $('stopOk').className = 'b-confirm'; $('stopOk').textContent = LG('Arrêter le test : ', 'Stop the test: ') + tv(mo); return; }
   switch (b.id) {
-    case 'goBtn': case 'goBar': start(); break;
-    case 'lapBtn':
-      // Double toucher : un second toucher moins de 3 s après le précédent est ignoré (bip grave).
-      if (Date.now() - lastLapAt < 3000) { beep(300, 0.12); break; }
-      if (S.running) S.laps.push(S.t); else if (S.stop) S.lapsLate = (S.lapsLate || 0) + 1; else break;
-      lastLapAt = Date.now(); beep(1200, 0.05); haptic('tap'); renderTest(); if (S.stop) go('test'); break;
+    case 'goBtn': case 'goBar': if (Date.now() - pretAt < 600) break; start(); break;
+    case 'lapBtn': case 'kbLap': addLap(); break;
     case 'undoBtn': if (S.lapsLate) S.lapsLate--; else if (S.laps.length) S.laps.pop(); else break; beep(300, 0.12, 2); haptic('undo'); renderTest(); break;
     case 'pauseBtn': if (!S.running) break; if (paused()) { S.pauses[S.pauses.length - 1].e = S.t; S.alert = null; say(LG('Reprise de la marche.', 'Walking resumed.')); } else { S.pauses.push({ s: S.t, e: null, spo2: '', fc: '', pas: '', pad: '' }); say(PAUSE_PHRASE); beep(520, 0.2); } renderTest(); break;
     case 'o2Btn': openO2(); break;
-    // Pendant un arrêt, la fenêtre d'oxygène revient au panneau d'arrêt (le patient n'est pas reparti).
-    case 'o2No': closeSheet(); if (paused()) S.sheet = 'pause', renderPauseSheet(); break;
+    // Depuis le 23 novembre 2026, l'arrêt est un bouton enfoncé, sans panneau : fermer revient simplement à l'écran du test.
+    case 'o2No': closeSheet(); break;
     case 'o2Ok': if (ok(S.o2new) && S.running) { if (S.o2 === 'air') { S.o2 = 'o2'; S.o2air = true; S.o2debit = ''; } S.o2ch.push({ t: Math.round(S.t), v: String(num(S.o2new)) }); haptic('tap'); } closeSheet(); go('test'); break;
     case 'o2Undo': S.o2ch.pop(); if (S.o2air && !S.o2ch.length) { S.o2 = 'air'; S.o2air = false; } haptic('undo'); closeSheet(); go('test'); break;
-    case 'resumeBtn': S.pauses[S.pauses.length - 1].e = S.t; S.alert = null; say(LG('Reprise de la marche.', 'Walking resumed.')); closeSheet(); renderTest(); break;
-    case 'pauseToStop': openStop(); break;
     case 'stopBtn': openStop(); break;
-    case 'stopNo': closeSheet(); if (paused()) S.sheet = 'pause', renderPauseSheet(); break;
+    case 'stopNo': closeSheet(); break;
     case 'stopOk': if (S.motif) finish(S.motif); break;
     case 'stepsBtn': document.body.className += ' showsteps'; break;
     case 'falseStart': if (S.running && S.t < 30) cancelStart(); break;
-    case 'minDone': var cur = S.minOpen; if (cur && S.mins[cur]) checkSpo2('mins.' + cur + '.s', S.mins[cur].s); S.minOpen = null; S.minPick = 0; for (var m = 1; m <= 6; m++) if (m !== cur && S.mins[m] && S.mins[m].due && !(ok(S.mins[m].s) && ok(S.mins[m].f))) { S.minOpen = m; break; } renderTest(); break;
+    case 'minDone': var cur = S.minOpen; if (cur && S.mins[cur]) checkSpo2('mins.' + cur + '.s', S.mins[cur].s); S.minOpen = null; S.minPick = 0;
+      // Ouvre la minute en cours si elle est due et incomplète, sinon rien (l'ancienne règle rouvrait la plus ancienne minute
+      // incomplète, loin de ce que le patient vient de faire ; audit du 6 décembre 2026).
+      var cm = Math.min(6, Math.floor(S.t / 60)), rm = S.mins[cm];
+      if (S.running && cm >= 1 && cm !== cur && rm && rm.due && !(ok(rm.s) && ok(rm.f))) S.minOpen = cm;
+      renderTest(); break;
     case 'gear': openSettings(); break;
     case 'cfgClose': closeSheet(); go(S.step); break;
     case 'demoBtn':
@@ -1803,20 +1882,45 @@ document.addEventListener('click', function (e) {
 });
 /* ---------- Sauvegarde du test sur l'appareil ---------- */
 // Un appel, une bascule d'app ou une purge mémoire par iOS ne doivent pas faire perdre un test. Même clé que l'app
-// d'origine (« tm6-test ») mais version 3 : chacune ignore les sauvegardes de l'autre. Restauration jusqu'à 12 h.
-var SAVE_KEY = 'tm6-test', SAVE_MAX_AGE = 12 * 3600 * 1000;
+// d'origine (« tm6-test ») mais version 3 et suivantes : chacune ignore les sauvegardes de l'autre (version 2). Restauration
+// jusqu'à 12 h.
+var SAVE_KEY = 'tm6-test', SAVE_V = 4, SAVE_MAX_AGE = 12 * 3600 * 1000;
+// Changement de format : une sauvegarde d'une version antérieure connue est mise au format actuel au lieu d'être jetée (un
+// test en cours survit à la mise à jour de la page). Ajouter ici une étape à chaque nouvelle version.
+// 3 → 4 (7 décembre 2026) : onglet auteur et numéro d'écriture (voir plus bas), sans effet sur les données du test.
+var MIGRATE = { 3: function (d) { d.seq = d.seq || 0; return d; } };
+function readSave() { try { var d = JSON.parse(localStorage.getItem(SAVE_KEY)); return d && typeof d === 'object' ? d : null; } catch (e) { return null; } }
+function migrate(d) { while (d && d.v < SAVE_V && MIGRATE[d.v]) { d = MIGRATE[d.v](d); d.v++; } return d && d.v === SAVE_V ? d : null; }
+// Plusieurs onglets (ou l'iPad en écran partagé) lisent et écrivent la même sauvegarde. Un seul l'écrit : l'onglet qui a la
+// main, qu'il prend au chargement et à chaque toucher. Chaque écriture porte l'identifiant de l'onglet et un numéro qui croît.
+// Un onglet qui trouve une écriture plus récente faite par un autre est périmé : il n'écrit plus, et au premier toucher ou
+// au retour au premier plan il se recharge, ce qui lui fait reprendre le test le plus récent au lieu de l'écraser.
+var TAB = String(Math.random()).slice(2) + String(Date.now()), seq = 0, mine = false, reloading = false;
+function staleTab() { var d = readSave(); return !!(d && d.tab && d.tab !== TAB && (d.seq || 0) > seq); }
+function newerApp() { var d = readSave(); return !!(d && d.v > SAVE_V); } // écrite par une version plus récente : ne pas l'écraser
+function reloadTab() { reloading = true; mine = false; location.reload(); }
+function claim() {
+  if (reloading) return false;
+  if (staleTab()) { reloadTab(); return false; }
+  if (!mine && !newerApp()) { mine = true; saveTest(); }
+  return true;
+}
 var TEST_KEYS = ['step', 'seen', 'sex', 'age', 'taille', 'poids', 'exam', 'o2', 'o2mode', 'o2if', 'o2debit', 'o2src', 'o2dev', 'o2air', 'aide', 'rest', 'rt', 'ready',
   'running', 'started', 't', 't0', 'laps', 'pauses', 'mins', 'fired', 'nadir', 'stop', 'end', 'rec', 'recT', 'recT0', 'recFired', 'rpane', 'lastPhrase', 'alert', 'o2ch', 'speed', 'bad', 'lapsLate'];
 var FRESH = (function () { var o = {}; TEST_KEYS.forEach(function (k) { o[k] = S[k]; }); return JSON.stringify(o); })();
 function saveTest() {
-  var o = { v: 3, at: Date.now() }; TEST_KEYS.forEach(function (k) { o[k] = S[k]; });
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(o)); } catch (e) { }
+  if (!mine || reloading) return;
+  if (staleTab()) { mine = false; return; }
+  var o = { v: SAVE_V, at: Date.now(), tab: TAB, seq: seq + 1 }; TEST_KEYS.forEach(function (k) { o[k] = S[k]; });
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(o)); seq = o.seq; storeOk(true); } catch (e) { storeOk(false); }
 }
-function toast(t) { var d = $('toast'); d.textContent = t; d.className = 'toast on'; setTimeout(function () { d.className = 'toast'; }, 4000); }
+var toastTimer = null;
+function toast(t, ms) { var d = $('toast'); d.textContent = t; d.className = 'toast on'; clearTimeout(toastTimer); toastTimer = setTimeout(function () { d.className = 'toast'; }, ms || 4000); }
 function restoreTest() {
-  var d = null;
-  try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { }
-  if (!d || d.v !== 3 || (!(d.started && !d.running) && Date.now() - d.at > SAVE_MAX_AGE)) return false;
+  var d = readSave();
+  if (d) seq = d.seq || 0;
+  d = migrate(d);
+  if (!d || (!(d.started && !d.running) && Date.now() - d.at > SAVE_MAX_AGE)) return false;
   TEST_KEYS.forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; });
   if (S.started) timer = setInterval(tick, 200);
   if (S.running) {
@@ -1841,14 +1945,19 @@ function newTest() {
   clearInterval(timer); timer = null; awake(false);
   var f = JSON.parse(FRESH); TEST_KEYS.forEach(function (k) { S[k] = f[k]; }); S.speed = 1; S.bad = {}; S.lapsLate = 0;
   S.seen = { patient: 1 }; S.minOpen = null; S.motif = null;
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) { }
-  closeSheet(); go('patient');
+  // L'état vierge est écrit (et non la sauvegarde effacée) : un autre onglet resté sur l'ancien test le voit plus récent.
+  closeSheet(); go('patient'); saveTest();
 }
 setInterval(saveTest, 1000);
-document.addEventListener('visibilitychange', saveTest);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && staleTab()) reloadTab(); else saveTest(); });
+window.addEventListener('focus', function () { if (staleTab()) reloadTab(); });
 window.addEventListener('pagehide', saveTest);
+// Tout toucher ou toute frappe donne la main à cet onglet, sauf s'il est périmé : il se recharge alors et le geste est ignoré.
+['pointerdown', 'mousedown', 'keydown', 'click', 'input', 'change'].forEach(function (t) {
+  document.addEventListener(t, function (e) { if (!claim()) { e.stopPropagation(); e.preventDefault(); } }, true);
+});
 // Après le chargement des deux blocs de script : un test restauré sur le bilan a besoin du compte rendu (Report).
-document.addEventListener('DOMContentLoaded', function () { if (!restoreTest()) go('patient'); });
+document.addEventListener('DOMContentLoaded', function () { if (!restoreTest()) go('patient'); claim(); });
 </script>
 <script>
 /* ---------- Compte rendu Word et envoi par mail ---------- */
@@ -1857,6 +1966,8 @@ document.addEventListener('DOMContentLoaded', function () { if (!restoreTest()) 
 // lisait des champs de formulaire par identifiant ; ici, chaque identifiant renvoie la valeur correspondante de l'état S.
 // Seul écart voulu avec l'app d'origine (décision d'Allan du 12 octobre 2026, norme ERS/ATS 2014) : le nadir et la FC pic
 // sont pris pendant le test, arrêts compris, sans la valeur de repos, comme dans le bilan.
+// Depuis le 7 décembre 2026, tous les chiffres (distance, nadir, FC, valeurs de fin, vitesses, points des figures) viennent du
+// noyau calc() du premier bloc, le même que le bilan : ce bloc ne fait plus que de la mise en forme.
 var Report = (function () {
   'use strict';
   const NATIVE = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native;
@@ -1871,14 +1982,12 @@ var Report = (function () {
     aide: { aucune: 'Aucune', canne: 'Canne', deambulateur: 'Déambulateur', rollator: 'Rollator' }
   };
   const running = false; let o2changes = [], air0 = false; // air0 : titration partie en air ambiant (débit de départ 0)
-  let pauseVals = [], sex, laps, lapTimes, pauses, endT, stopReason, examType, t0, cfg, V = {};
+  let sex, pauses, endT, stopReason, examType, t0, cfg, V = {}, K = {};
   // Valeurs de l'état S, sous les identifiants des champs de l'app d'origine.
   function load() {
     const b = v => String(v == null ? '' : v).replace(',', '.'); // Borg : « 0,5 » saisi, « 0.5 » attendu
-    sex = S.sex; lapTimes = S.laps.slice(); laps = lapTimes.length + (S.lapsLate || 0);
-    pauses = S.pauses.map(p => ({ s: p.s, e: p.e }));
-    const pf = v => parseFloat(String(v == null ? '' : v).replace(',', '.'));
-    pauseVals = S.pauses.map(p => ({ t: p.s / 60, s: pf(p.spo2), f: pf(p.fc) })); endT = S.stop ? S.stop.t : 0; stopReason = S.stop ? S.stop.reason : null;
+    sex = S.sex; K = calc();
+    pauses = S.pauses.map(p => ({ s: p.s, e: p.e })); endT = S.stop ? S.stop.t : 0; stopReason = S.stop ? S.stop.reason : null;
     examType = S.exam || null; t0 = S.t0 || 0; cfg = S.cfg;
     V = {
       age: S.age, taille: S.taille, poids: S.poids, couloir: S.couloir, depart: S.depart,
@@ -1901,7 +2010,6 @@ var Report = (function () {
   });
   const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : NaN; };
   const symptoms = () => SYMPT.filter(s => S.end.sympt.indexOf(s) >= 0);
-  const elapsed = () => endT;
   const refresh = () => { };
   // Texte de l'état de fin, comme l'écran de fin de l'app d'origine.
   function endStatus() {
@@ -1916,15 +2024,6 @@ const ok = v => isFinite(v);
 const fr = v => EN ? String(Math.round(v * 10) / 10) : String(Math.round(v * 10) / 10).replace('.', ',');
 const TEST = 360;
 
-/* ---------- Enright & Sherrill 1998 ---------- */
-function predicted() {
-  const a = num('age'), h = num('taille'), w = num('poids');
-  if (!ok(a) || !ok(h) || !ok(w) || (sex !== 'F' && sex !== 'M')) return null; // sexe requis (seul ajout à l'app d'origine)
-  const p = sex === 'M' ? 7.57 * h - 5.02 * a - 1.76 * w - 309 : 2.11 * h - 2.29 * w - 5.78 * a + 667;
-  const lin = p - (sex === 'M' ? 153 : 139);
-  return { p: Math.round(p), lin: Math.round(lin), outOfRange: a < 40 || a > 80 };
-}
-
 const titr = () => examType === 'titr';
 
 const o2dev = () => ($('o2mode').value !== 'air' && $('o2type').value === 'pulse') ? $('o2dev').value.trim() : '';
@@ -1937,57 +2036,21 @@ function restSteps() {
   for (let i = 1; i <= 5; i++) { const dv = num(`rt${i}d`), sv = num(`rt${i}s`); if (ok(dv) && ok(sv)) out.push({ d: dv, s: sv }); }
   return out;
 }
+// Valeurs d'oxygène successives pendant la marche (titration) : départ (0 si départ en air ambiant), puis chaque changement,
+// sans répéter une valeur inchangée ; la synthèse brève les cite toutes (un débit monté puis revenu n'est pas « maintenu »).
+function o2Seq() { const q = [air0 ? 0 : num('o2debit')]; o2changes.forEach(ch => { if (ch.v !== q[q.length - 1]) q.push(ch.v); }); return q; }
 function o2At(sec) { let v = num('o2debit'); o2changes.forEach(ch => { if (ch.t <= sec) v = ch.v; }); return v; }
 
 const taStr = (sId, dId) => ok(num(sId)) && ok(num(dId)) ? `${num(sId)}/${num(dId)} mmHg` : null;
-const corridor = () => ok(num('couloir')) && num('couloir') > 0 ? num('couloir') : 30;
-// Départ ailleurs qu'à un plot : le premier aller ne vaut que la distance de la ligne de départ au premier plot.
-const depart = () => { const d = num('depart'), c = corridor(); return ok(d) && d > 0 && d < c ? d : 0; };
-const lapLen = i => i === 0 && depart() ? depart() : corridor();
+// Couloir, départ et distance : corridor(), depart() et dist() du premier bloc.
 const departTxt = () => depart() ? (EN ? `, start ${fr(depart())} m from a cone` : `, départ à ${fr(depart())} m d'un plot`) : '';
 
-const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// Durée en « 2 min 59 s », tronquée à la seconde comme le « 2:59 » de mmss() (premier bloc) : jamais « 2 min 60 s ».
+const minSec = sec => { const v = Math.floor(sec); return `${Math.floor(v / 60)} min ${String(v % 60).padStart(2, '0')} s`; };
+const pauseTotal = () => K.pauseTot;
 
-function pauseTotal() { return pauses.reduce((a, p) => a + ((p.e ?? elapsed()) - p.s), 0); }
-
-/* ---------- Calculs ---------- */
-function series() {
-  const pts = [], lastMin = endT >= TEST ? 6 : Math.floor(endT / 60);
-  pts.push({ t: 0, s: num('m0spo2'), f: num('m0fc') });
-  for (let i = 1; i <= lastMin; i++) pts.push({ t: ok(num(`m${i}t`)) ? num(`m${i}t`) : i, s: num(`m${i}spo2`), f: num(`m${i}fc`) });
-  if (endT < TEST) pts.push({ t: endT / 60, s: num('spo2End'), f: num('fcEnd'), end: true });
-  else if (ok(num('spo2End')) || ok(num('fcEnd'))) { const p6 = pts[pts.length - 1]; if (!ok(p6.s)) p6.s = num('spo2End'); if (!ok(p6.f)) p6.f = num('fcEnd'); }
-  const rec = { t: endT / 60 + 1, s: num('spo2Rec'), f: num('fcRec'), rec: true };
-  const rec3 = { t: endT / 60 + 3, s: num('spo2Rec3'), f: num('fcRec3'), rec: true };
-  return { pts, rec, rec3 };
-}
-function compute() {
-  const { pts, rec, rec3 } = series();
-  const dist = (laps > 0 ? (depart() ? depart() + (laps - 1) * corridor() : laps * corridor()) : 0) + (ok(num('partiel')) ? num('partiel') : 0);
-  const pr = predicted();
-  // Pendant le test (ERS/ATS 2014 : « lowest SpO2 recorded during a 6MWT ») : relevés, arrêts compris, sans le repos (t = 0).
-  const during = pts.filter(p => p.t > 0).concat(pauseVals);
-  const sVals = during.map(p => p.s).filter(ok); if (ok(num('nadirIn'))) sVals.push(num('nadirIn'));
-  const fVals = during.map(p => p.f).filter(ok);
-  const sEnd = ok(num('spo2End')) ? num('spo2End') : (endT >= TEST ? num('m6spo2') : NaN);
-  if (ok(sEnd)) sVals.push(sEnd);
-  const fEnd = ok(num('fcEnd')) ? num('fcEnd') : (endT >= TEST ? num('m6fc') : NaN);
-  if (ok(fEnd)) fVals.push(fEnd);
-  const age = num('age');
-  return {
-    pts, rec, rec3, dist, pr, pct: pr ? Math.round(dist / pr.p * 100) : null,
-    sRest: num('m0spo2'), sEnd, nadir: sVals.length ? Math.min(...sVals) : NaN,
-    fRest: num('m0fc'), fEnd, fPeak: fVals.length ? Math.max(...fVals) : NaN,
-    fmt: ok(age) ? 220 - age : NaN
-  };
-}
-
-// dim : W, H, xMax (minutes en abscisse), fs (taille des textes). Par défaut, le format de l'écran.
-// Au trait de fin d'un test complet, on trace la valeur saisie à l'arrêt si elle existe (au lieu du relevé de la 6e minute).
-function endOverride(pts, key) {
-  const v = num(key === 's' ? 'spo2End' : 'fcEnd');
-  return endT >= TEST && ok(v) ? pts.map(p => p.t === 6 ? { ...p, [key]: v, v } : p) : pts;
-}
+/* ---------- Calculs : noyau calc() du premier bloc ---------- */
+const compute = () => K;
 
 /* ---------- Texte du courrier ---------- */
 function buildText(c, desat) {
@@ -2013,7 +2076,7 @@ function buildText(c, desat) {
     if (o2changes.length) {
       let prev = num('o2debit');
       const parts = o2changes.map(ch => {
-        const when = `${Math.floor(ch.t / 60)} min ${String(ch.t % 60).padStart(2, '0')} s`;
+        const when = minSec(ch.t);
         const p = air0 && prev === 0 ? `passage de l'air ambiant ${pulsed() ? `au réglage ${fr(ch.v)}` : `à ${fr(ch.v)} L/min`} à ${when}`
           : `${pulsed() ? 'réglage porté' : 'débit porté'} de ${ok(prev) ? fr(prev) : '[valeur]'} à ${pulsed() ? fr(ch.v) : `${fr(ch.v)} L/min`} à ${when}`;
         prev = ch.v; return p;
@@ -2025,7 +2088,7 @@ function buildText(c, desat) {
   if (c.pr) d += `, soit ${c.pct} % de la valeur théorique (${c.pr.p} m), ${c.dist < c.pr.lin ? 'en dessous' : 'au-dessus'} de la limite inférieure de la normale (${c.pr.lin} m).`;
   else d += ` [valeur théorique non calculée, âge, taille ou poids manquant].`;
   out.push(d);
-  if (stopReason) out.push(`Test interrompu à ${Math.floor(endT / 60)} min ${String(Math.round(endT % 60)).padStart(2, '0')} s pour ${stopReason}.`);
+  if (stopReason) out.push(`Test interrompu à ${minSec(endT)} pour ${stopReason}.`);
   if (pauses.length) out.push(`${Sj} a marqué ${pauses.length === 1 ? 'un arrêt' : pauses.length + ' arrêts'} d'une durée totale de ${Math.round(pauseTotal())} s, chronomètre maintenu.`);
   else if (!stopReason) out.push('Test mené à son terme sans arrêt.');
   let s = `La SpO2 passe de ${br(c.sRest, 'SpO2 de repos', ' %')} au repos à ${br(c.sEnd, 'SpO2 de fin', ' %')} en fin de test`;
@@ -2065,9 +2128,9 @@ function buildBrief(c, desat) {
     const bits = [], u = v => pulsed() ? `au réglage ${fr(v)}` : `sous ${fr(v)} L/min`;
     const steps = restSteps().map(st => `${fr(st.s)} % ${u(st.d)}`);
     if (steps.length) bits.push(`au repos, SpO2 à ${steps.length > 1 ? steps.slice(0, -1).join(', ') + ' et ' + steps[steps.length - 1] : steps[0]}`);
-    const a = num('o2debit'), b = o2At(Infinity);
-    if (air0 && o2changes.length && ok(b)) bits.push(`pendant la marche, passage de l'air ambiant ${pulsed() ? `au réglage ${fr(b)}` : `à ${fr(b)} L/min`}`);
-    else if (o2changes.length && ok(a) && ok(b) && a !== b) bits.push(`pendant la marche, ${pulsed() ? `réglage porté de la position ${fr(a)} à ${fr(b)}` : `débit porté de ${fr(a)} à ${fr(b)} L/min`}`);
+    const q = o2Seq(), a = q[0], next = q.slice(1);
+    if (air0 && next.length) bits.push(`pendant la marche, passage de l'air ambiant ${next.map(v => pulsed() ? `au réglage ${fr(v)}` : `à ${fr(v)} L/min`).join(', puis ')}`);
+    else if (next.length && ok(a)) bits.push(`pendant la marche, ${pulsed() ? `réglage porté de la position ${fr(a)} à ${next.map(fr).join(', puis à ')}` : `débit porté de ${fr(a)} à ${next.map(fr).join(' L/min, puis à ')} L/min`}`);
     else if (ok(a)) bits.push(`pendant la marche, ${pulsed() ? `réglage maintenu à la position ${fr(a)}` : `débit maintenu à ${fr(a)} L/min`}`);
     out.push(`Titration de l'oxygène à l'effort${o2dev() ? ` (dispositif ${o2dev()})` : ''}${bits.length ? ' : ' + bits.join(' ; ') : ''}.`);
   }
@@ -2094,12 +2157,13 @@ function buildBrief(c, desat) {
   const other = sy.filter(v => v !== 'dyspnée' && v !== 'fatigue des membres inférieurs');
   if (other.length) out.push(`Symptôme${other.length > 1 ? 's' : ''} limitant${other.length > 1 ? 's' : ''} : ${other.join(', ')}.`);
   const hemo = [];
-  if (ok(c.fRest) && ok(c.fEnd)) hemo.push(`fréquence cardiaque de ${fr(c.fRest)} à ${fr(c.fEnd)}/min${ok(c.fPeak) && ok(c.fmt) ? ` (${Math.round(c.fPeak / c.fmt * 100)} % de la FMT théorique)` : ''}`);
+  // Le % de la FMT est celui de la FC pic : quand le pic dépasse la FC de fin, il est nommé.
+  if (ok(c.fRest) && ok(c.fEnd)) hemo.push(`fréquence cardiaque de ${fr(c.fRest)} à ${fr(c.fEnd)}/min${ok(c.fPeak) && ok(c.fmt) ? ` (${c.fPeak > c.fEnd ? `pic à ${fr(c.fPeak)}/min, ` : ''}${Math.round(c.fPeak / c.fmt * 100)} % de la FMT théorique)` : ''}`);
   const ta0 = taStr('ta0s', 'ta0d'), ta1 = taStr('ta1s', 'ta1d');
   if (ta0 && ta1) hemo.push(`pression artérielle de ${ta0.replace(' mmHg', '')} à ${ta1}`);
   if (hemo.length) out.push(`${cap(hemo.join(', '))}.`);
   const fin = [];
-  if (stopReason) fin.push(`test interrompu à ${Math.floor(endT / 60)} min ${String(Math.round(endT % 60)).padStart(2, '0')} s pour ${stopReason}`);
+  if (stopReason) fin.push(`test interrompu à ${minSec(endT)} pour ${stopReason}`);
   if (pauses.length) fin.push(pauses.length === 1 ? `un arrêt de ${Math.round(pauseTotal())} s` : `${pauses.length} arrêts, ${Math.round(pauseTotal())} s au total`);
   const rec = num('spo2Rec'), rec3 = num('spo2Rec3'), up = v => ok(c.sEnd) && v > c.sEnd ? 'remontée ' : '';
   if (ok(rec) && ok(rec3)) fin.push(`SpO2 ${up(rec)}à ${fr(rec)} % après une minute et à ${fr(rec3)} % après trois minutes de récupération`);
@@ -2120,7 +2184,7 @@ function buildTextEN(c, desat) {
     ? `on pulsed oxygen, setting ${ok(deb) ? fr(deb) : '[setting]'}${o2dev() ? ` (device ${o2dev()})` : ''}, ${iface}`
     : `on continuous oxygen at ${ok(deb) ? fr(deb) : '[flow]'} L/min ${iface}`) + ` (${src})`;
   const aide = { aucune: 'without a walking aid', canne: 'with a walking stick', deambulateur: 'with a walking frame', rollator: 'with a rollator' }[$('aide').value];
-  const when = sec => `${Math.floor(sec / 60)} min ${String(Math.round(sec % 60)).padStart(2, '0')} s`;
+  const when = minSec;
   const out = [];
   out.push(titr() && o2m !== 'air'
     ? `Exertional oxygen titration (6-minute walk test) performed ${o2}, ${aide}, on a ${corridor()} m corridor${departTxt()}.`
@@ -2170,14 +2234,14 @@ function buildTextEN(c, desat) {
 function buildBriefEN(c, desat) {
   const out = [], o2 = $('o2mode').value !== 'air';
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-  const when = sec => `${Math.floor(sec / 60)} min ${String(Math.round(sec % 60)).padStart(2, '0')} s`;
+  const when = minSec;
   if (titr() && o2) {
     const bits = [], u = v => pulsed() ? `at setting ${fr(v)}` : `on ${fr(v)} L/min`;
     const steps = restSteps().map(st => `${fr(st.s)}% ${u(st.d)}`);
     if (steps.length) bits.push(`at rest, SpO2 ${steps.length > 1 ? steps.slice(0, -1).join(', ') + ' and ' + steps[steps.length - 1] : steps[0]}`);
-    const a = num('o2debit'), b = o2At(Infinity);
-    if (air0 && o2changes.length && ok(b)) bits.push(`during the walk, switch from room air to ${pulsed() ? `setting ${fr(b)}` : `${fr(b)} L/min`}`);
-    else if (o2changes.length && ok(a) && ok(b) && a !== b) bits.push(`during the walk, ${pulsed() ? `setting changed from position ${fr(a)} to ${fr(b)}` : `flow changed from ${fr(a)} to ${fr(b)} L/min`}`);
+    const q = o2Seq(), a = q[0], next = q.slice(1);
+    if (air0 && next.length) bits.push(`during the walk, switch from room air to ${next.map(v => pulsed() ? `setting ${fr(v)}` : `${fr(v)} L/min`).join(', then to ')}`);
+    else if (next.length && ok(a)) bits.push(`during the walk, ${pulsed() ? `setting changed from position ${fr(a)} to ${next.map(fr).join(', then to ')}` : `flow changed from ${fr(a)} to ${next.map(fr).join(' L/min, then to ')} L/min`}`);
     else if (ok(a)) bits.push(`during the walk, ${pulsed() ? `setting kept at position ${fr(a)}` : `flow kept at ${fr(a)} L/min`}`);
     out.push(`Exertional oxygen titration${o2dev() ? ` (device ${o2dev()})` : ''}${bits.length ? ': ' + bits.join('; ') : ''}.`);
   }
@@ -2204,7 +2268,7 @@ function buildBriefEN(c, desat) {
   const other = sy.filter(v => v !== 'dyspnée' && v !== 'fatigue des membres inférieurs');
   if (other.length) out.push(`Limiting symptom${other.length > 1 ? 's' : ''}: ${other.map(tv).join(', ')}.`);
   const hemo = [];
-  if (ok(c.fRest) && ok(c.fEnd)) hemo.push(`heart rate from ${fr(c.fRest)} to ${fr(c.fEnd)}/min${ok(c.fPeak) && ok(c.fmt) ? ` (${Math.round(c.fPeak / c.fmt * 100)}% of predicted maximum HR)` : ''}`);
+  if (ok(c.fRest) && ok(c.fEnd)) hemo.push(`heart rate from ${fr(c.fRest)} to ${fr(c.fEnd)}/min${ok(c.fPeak) && ok(c.fmt) ? ` (${c.fPeak > c.fEnd ? `peak ${fr(c.fPeak)}/min, ` : ''}${Math.round(c.fPeak / c.fmt * 100)}% of predicted maximum HR)` : ''}`);
   const ta0 = taStr('ta0s', 'ta0d'), ta1 = taStr('ta1s', 'ta1d');
   if (ta0 && ta1) hemo.push(`blood pressure from ${ta0.replace(' mmHg', '')} to ${ta1}`);
   if (hemo.length) out.push(`${cap(hemo.join(', '))}.`);
@@ -2219,7 +2283,8 @@ function buildBriefEN(c, desat) {
   return out.join(' ');
 }
 
-const xesc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Caractères interdits en XML 1.0 (contrôles collés depuis un autre logiciel, etc.) retirés : sinon Word refuse le fichier.
+const xesc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const utf8 = s => new TextEncoder().encode(s);
 const pad2 = n => String(n).padStart(2, '0');
 
@@ -2296,38 +2361,8 @@ const picture = (n, wmm, hmm) => `<w:r><w:drawing><wp:inline distT="0" distB="0"
 const field = code => `<w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:instrText xml:space="preserve"> ${code} </w:instrText></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`;
 
 
-// Vitesse : globale (durée totale) et pendant la marche (arrêts exclus) ; vitesse de chaque aller sans ses arrêts.
-function pauseWithin(a, b) { return pauses.reduce((sum, p) => sum + Math.max(0, Math.min(b, p.e ?? endT) - Math.max(a, p.s)), 0); }
-function speedStats(dist) {
-  const walk = endT - pauseTotal();
-  if (!(endT > 0) || !(walk > 0)) return null;
-  return { total: endT, walk, mTot: dist / endT * 60, kmhTot: dist / endT * 3.6, mWalk: dist / walk * 60, kmhWalk: dist / walk * 3.6 };
-}
-function speedSegments() {
-  const segs = []; let prev = 0;
-  const add = (a, b, metres) => { const w = (b - a) - pauseWithin(a, b); if (w >= 1 && metres > 0) segs.push({ a, b, v: metres / w * 60 }); };
-  lapTimes.forEach((t, i) => { if (t > prev) add(prev, t, lapLen(i)); prev = t; });
-  return segs;
-}
-function speedSvg(st, dim = {}) {
-  // Un point par aller (au milieu de l'aller), relié comme les courbes de SpO2 et de FC ; en km/h.
-  const segs = speedSegments().map(sg => ({ t: (sg.a + sg.b) / 2, v: sg.v * 0.06 }));
-  if (!segs.length) return null;
-  const W = dim.W || 320, H = dim.H || 130, L = 30, R = 10, T = 8, B = 22, fs = dim.fs || 10, xMax = dim.xMax || 6;
-  const walk = st ? st.kmhWalk : 0, tot = st ? st.kmhTot : 0;
-  const both = st && pauses.length && Math.abs(walk - tot) > 0.05;
-  const hi = Math.max(2, Math.ceil(Math.max(...segs.map(sg => sg.v), walk) + 0.5)), step = hi > 8 ? 2 : 1;
-  const x = sec => L + Math.min(sec / 60, 6) / xMax * (W - L - R), y = v => T + (hi - v) / hi * (H - T - B);
-  let g = '';
-  pauses.forEach(p => { const e = p.e ?? endT; if (e > p.s) g += `<rect x="${x(p.s)}" y="${T}" width="${Math.max(1, x(e) - x(p.s))}" height="${H - T - B}" fill="var(--band)"/>`; });
-  for (let v = 0; v <= hi; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 5}" y="${y(v) + 3.5}" text-anchor="end" fill="var(--muted)" font-size="${fs}">${v}</text>`;
-  for (let t = 0; t <= 6; t++) g += `<text x="${x(t * 60)}" y="${H - 7}" text-anchor="middle" fill="var(--muted)" font-size="${fs}">${t}</text>`;
-  if (st) g += `<line x1="${L}" x2="${W - R}" y1="${y(walk)}" y2="${y(walk)}" stroke="var(--alert)" stroke-dasharray="5 3" stroke-width="1.2"/>`;
-  if (both) g += `<line x1="${L}" x2="${W - R}" y1="${y(tot)}" y2="${y(tot)}" stroke="var(--muted)" stroke-dasharray="1.5 2.5" stroke-width="1.2"/>`;
-  if (segs.length > 1) g += `<polyline fill="none" stroke="var(--fc)" stroke-width="2" points="${segs.map(sg => `${x(sg.t)},${y(sg.v)}`).join(' ')}"/>`;
-  segs.forEach(sg => { g += `<circle cx="${x(sg.t)}" cy="${y(sg.v)}" r="3.5" fill="var(--fc)"/>`; });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${g}</svg>`;
-}
+// Vitesses : noyau calc() du premier bloc (globale, pendant la marche hors arrêts, et chaque aller sans ses arrêts, en km/h).
+const speedStats = () => ok(K.vTot) && ok(K.vWalk) ? { kmhTot: K.vTot, mTot: K.mTot, kmhWalk: K.vWalk, mWalk: K.mWalk } : null;
 
 // Figure polygraphique : une piste par paramètre (SpO2, FC, vitesse, débit d'O2 si présent), empilées,
 // un seul axe du temps ; repères de minutes, trait de fin et bandes d'arrêt sur toute la hauteur.
@@ -2374,15 +2409,15 @@ function polySvg(c, st) {
   lanes.forEach(l => {
     g += label(l);
     if (l.k === 's' || l.k === 'f') {
-      // Mesures prises pendant les arrêts : tracées au début de l'arrêt, comme dans le bilan.
-      const pts = endOverride(c.pts.filter(p => ok(p[l.k])), l.k).concat(pauseVals.filter(p => ok(p[l.k]))).sort((a, b) => a.t - b.t).map(p => ({ t: p.t, v: p[l.k] }));
+      // Mêmes points que la figure du bilan (noyau calc).
+      const pts = l.k === 's' ? c.sPts : c.fPts;
       const recs = [c.rec, c.rec3].filter(r => r && ok(r[l.k])).map(r => ({ t: Math.min(r.t, xMax), v: r[l.k] }));
       if (!pts.length) { g += `<text x="${(L + PR) / 2}" y="${(l.top + l.bot) / 2 + 4}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${LG('Aucun relevé', 'No readings')}</text>`; return; }
       const r = series(l, pts, recs, 1, []);
       g += r.s;
       if (l.k === 's') g += legend(l, [LG('Cercle vide : récupération', 'Open circle: recovery')]);
     } else if (l.k === 'v') {
-      const pts = speedSegments().map(sg => ({ t: (sg.a + sg.b) / 120, v: Math.round(sg.v * 0.06 * 10) / 10 }));
+      const pts = c.segs.map(sg => ({ t: (sg.a + sg.b) / 120, v: Math.round(sg.v * 10) / 10 }));
       if (!pts.length) { g += `<text x="${(L + PR) / 2}" y="${(l.top + l.bot) / 2 + 4}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${LG('Heures de passage non enregistrées', 'Passage times not recorded')}</text>`; return; }
       const r = series(l, pts, [], 2, st ? [st.kmhWalk] : []);
       if (st) g += `<line x1="${L}" x2="${x(endMin)}" y1="${r.y(st.kmhWalk)}" y2="${r.y(st.kmhWalk)}" stroke="var(--alert)" stroke-dasharray="5 3" stroke-width="1"/>`;
@@ -2454,7 +2489,7 @@ async function buildDocx() {
     line(LG('Marche', 'Walk'), `${aideTxt}, ${LG(`couloir de ${corridor()} m`, `${corridor()} m corridor`)}${departTxt()}.`), BODY_W)])], [BODY_W]));
 
   // Performance, juste après : le tableau le plus parlant.
-  const c = compute(), desat = ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN, sp = speedStats(c.dist);
+  const c = compute(), desat = ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN, sp = speedStats();
   const sy = symptoms();
   const perf = EN ? [
     ['Distance', `${Math.round(c.dist)} m${c.pr ? `, i.e. ${c.pct}% of the predicted value (${c.pr.p} m; LLN ${c.pr.lin} m)` : ', predicted value not calculated (age, height or weight missing)'}`],
@@ -2499,7 +2534,7 @@ async function buildDocx() {
   body.push(H(LG('Récapitulatif', 'Measurements')));
   body.push(ruled([LG('Paramètre', 'Parameter'), LG('Repos', 'Rest'), stopReason ? `${LG('Arrêt', 'Stop')} (${mmss(endT)})` : LG('Fin du test', 'End of test'), LG('Récupération (1 min)', 'Recovery (1 min)'), ...(has3 ? [LG('Récupération (3 min)', 'Recovery (3 min)')] : [])], recap, has3 ? cols([0.3, 0.14, 0.2, 0.18, 0.18]) : cols([0.36, 0.17, 0.27, 0.2])));
 
-  const methods = EN ? 'Methods. Predicted value and lower limit of normal according to Enright and Sherrill (1998), equations established in adults aged 40 to 80 years. Predicted maximum HR: 220 minus age. Dyspnoea and fatigue: Borg CR10 scale. Nadir: lowest SpO2 recorded during the test, stops included. Significant desaturation: fall of at least 4 SpO2 points between rest and nadir. Overall speed: distance divided by the test duration; walking speed: distance divided by the duration excluding stops.' : "Méthodes. Valeur théorique et limite inférieure de la normale selon Enright et Sherrill (1998), équations établies chez des adultes de 40 à 80 ans. FMT théorique : 220 moins l'âge. Dyspnée et fatigue : échelle de Borg CR10. Nadir : SpO2 la plus basse relevée pendant le test, arrêts compris. Désaturation significative : baisse d'au moins 4 points de SpO2 entre le repos et le nadir. Vitesse globale : distance rapportée à la durée du test ; vitesse de marche : distance rapportée à la durée hors arrêts.";
+  const methods = EN ? 'Methods. Predicted value and lower limit of normal according to Enright and Sherrill (1998), equations established in adults aged 40 to 80 years. Predicted maximum HR: 220 minus age. Dyspnoea and fatigue: modified Borg scale of the ATS 2002 statement (table 2). Nadir: lowest SpO2 recorded during the test, stops included. Significant desaturation: fall of at least 4 SpO2 points between rest and nadir. Overall speed: distance divided by the test duration; walking speed: distance divided by the duration excluding stops.' : "Méthodes. Valeur théorique et limite inférieure de la normale selon Enright et Sherrill (1998), équations établies chez des adultes de 40 à 80 ans. FMT théorique : 220 moins l'âge. Dyspnée et fatigue : échelle de Borg modifiée de l'ATS 2002 (tableau 2). Nadir : SpO2 la plus basse relevée pendant le test, arrêts compris. Désaturation significative : baisse d'au moins 4 points de SpO2 entre le repos et le nadir. Vitesse globale : distance rapportée à la durée du test ; vitesse de marche : distance rapportée à la durée hors arrêts.";
 
   // Figure polygraphique : toutes les pistes dans un même cadre, un seul axe du temps.
   const media = [];
