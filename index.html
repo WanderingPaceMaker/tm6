@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .rtn{font-size:14px;font-weight:700;color:var(--muted);text-align:center}
 .o2ok{width:100%;margin-top:14px}
 .sp12{height:12px}
-.hint.corr{margin:-4px 0 14px}
+.hint.corr{margin:8px 0 14px}
 .o2btn{width:100%;min-height:56px;border:2px solid var(--accent);border-radius:var(--r);background:var(--surface);color:var(--accent);font-size:18px;font-weight:700;margin-bottom:4px}
 .fig .o2c{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
 .newtest{display:block;width:100%;margin-top:14px}
@@ -80,7 +80,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 .gobar small{display:block;font-size:13px;letter-spacing:0;font-weight:400;margin-top:2px}
 .gear svg{display:block;margin:auto}
 .gear{-webkit-flex:0 0 auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);font-size:20px;line-height:1;margin-left:6px}
-.runbar{display:none;background:var(--accent);color:var(--accent-fg);text-align:center;font-weight:700;padding:10px;border:0;width:100%}
+.runbar{display:none;background:var(--accent);color:var(--accent-fg);text-align:center;font-weight:700;padding:10px;border:0;width:100%;font-variant-numeric:tabular-nums}
 .runbar.on{display:block}
 
 h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
@@ -475,7 +475,7 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .cond .opt{min-height:40px;padding:5px}
   .cond .nosm small{display:none}
   .cond .sp12{height:6px}
-  .cond .hint.corr{margin:0 0 4px}
+  .cond .hint.corr{margin:8px 0 4px}
   .cond .f input{padding:6px 0}
   /* Repos en titration : paliers plus bas, Borg dyspnée et fatigue côte à côte, pour tenir sans défiler */
   .rtg .f input{padding:5px 0;font-size:18px!important}
@@ -753,6 +753,58 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .kblap{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:space-between;justify-content:space-between;width:100%;min-height:56px;padding:8px 18px;border:0;border-radius:16px;background:var(--tape);color:var(--tape-ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);font-weight:700;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .kblap .p{font-size:30px;line-height:1}
   .kblap .d{font:700 17px var(--f-body)}
+  /* Titration : le bouton Oxygène était à 2 à 6 pt du bouton d'aller ; un toucher de travers changeait l'un pour l'autre.
+     Les 12 pt sont repris sur les marges de la phrase et du tableau, pour que les boutons du bas ne descendent pas. */
+  .cols.test.titr .o2run{margin-bottom:12px}
+  .cols.test.titr .phrase{margin:8px 0 6px}
+  .cols.test.titr .mtab{margin-bottom:6px}
+}
+/* iPhone en paysage, test mené à 6:00 : la phrase de fin, masquée avec la ligne d'en-tête, revient en tête du volet Arrêt. */
+@media (orientation:landscape) and (max-height:500px){
+  .endsay{display:block;grid-column:1/-1;margin:0;padding:1px 0 1px 12px;border-left:4px solid var(--accent);color:var(--fg);font:400 17px/1.3 var(--f-body)}
+}
+/* Accessibilité (audit du 6 décembre 2026). Zones de toucher d'au moins 44 × 44 pt sans changer le dessin : un pseudo-élément
+   invisible déborde du bouton. Valeur improbable : un « ! » en plus du rouge. */
+.f.bad .box{position:relative}
+.f.bad .box::after{content:"!";position:absolute;top:-9px;right:-7px;width:18px;height:18px;border-radius:50%;background:var(--alert);color:#fff;font:700 13px/18px var(--f-body);text-align:center}
+b.bad::after{content:"!";display:inline-block;margin-left:2px;font:700 .6em/1 var(--f-body);vertical-align:super}
+.scitem .w small{display:block;font-size:.72em;font-weight:400;line-height:1.15}
+#gearInline{position:relative}
+#gearInline::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-10px}
+@media (max-width:699px) and (orientation:portrait){
+  .step::after{content:"";position:absolute;top:-5px;bottom:-5px;left:-5px;right:-5px}
+  .gear{position:relative}
+  .gear::after{content:"";position:absolute;top:-4px;bottom:-4px;left:-4px;right:-4px}
+  body[data-step="test"] .stepsbtn::after{content:"";position:absolute;top:-6px;bottom:-6px;left:0;right:0}
+  /* Échelle de Borg montrée au patient : libellés aussi grands que la hauteur de l'écran le permet (22 px et plus en 402 × 778). */
+  /* Lignes au moins aussi hautes que leur texte (en 375 × 667, les libellés longs étaient coupés) ; place restante partagée. */
+  .sclist{grid-template-rows:repeat(12,minmax(min-content,1fr));grid-gap:2px}
+  .scitem{padding:1px 12px}
+  .scitem .n{font-size:clamp(20px,calc(3.6vh - 3.5px),32px);line-height:1.15}
+  .scitem .w{font-size:clamp(17px,calc(3.6vh - 5.5px),26px);line-height:1.1}
+}
+/* Petit iPhone (375 × 667) : pendant le test, les boutons du bas dépassaient de 40 pt (99 en titration). Chiffres, phrase et
+   bouton d'aller resserrés, lignes du tableau à 44 pt ; en titration, le couloir dessiné est masqué (comme pendant l'alerte). */
+@media (max-width:699px) and (orientation:portrait) and (max-height:700px){
+  .scq{font-size:18px;margin:4px 0 2px}
+  .cols.test .clock .t{font-size:48px}
+  .cols.test .bar{margin-top:4px}
+  .cols.test .phrase{font-size:17px;margin:6px 0}
+  .mrow,.mrow.on{height:44px}
+  .mtab{margin-bottom:6px}
+  .cols.test .lap .p{font-size:42px}
+  .cols.test .lap .d{font-size:18px}
+  .cols.test .ctl{margin-top:6px}
+  .cols.test .ctl button{min-height:52px}
+  .cols.test.titr .track{display:none}
+  .cols.test.titr .lap{padding-top:12px}
+  .cols.test.titr .o2run{margin-top:4px}
+  .cols.test.titr .o2run .hint{font-size:12px}
+  /* Alerte SpO2 : à la taille de la phrase qu'elle remplace (17 px ici) ; en titration, le bouton d'aller lui cède 20 pt. */
+  .cols.test .alert{font-size:17px;line-height:1.2;padding:2px 10px}
+  .spo2low .cols.test .mtab{margin-bottom:2px}
+  .spo2low .cols.test.titr .lap{min-height:72px}
+  .spo2low .cols.test.titr .lap .p{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -946,7 +998,7 @@ function implausible(k, v) {
   return false;
 }
 function badLabel(k) {
-  var p = k.split('.'), w = { spo2: 'SpO2', fc: LG('FC', 'HR'), s: 'SpO2', f: LG('FC', 'HR') }[p[p.length - 1]] || '';
+  var p = k.split('.'), w = { spo2: 'SpO2', fc: LG('FC', 'HR'), s: 'SpO2', f: LG('FC', 'HR'), pas: LG('PAS', 'SBP'), pad: LG('PAD', 'DBP') }[p[p.length - 1]] || '';
   if (k === 'age') return LG('âge', 'age'); if (k === 'taille') return LG('taille', 'height'); if (k === 'poids') return LG('poids', 'weight');
   if (k === 'nadir') return LG('nadir lu sur l\'oxymètre', 'nadir read on the oximeter');
   if (p[0] === 'rest') return w + LG(' de repos', ' at rest');
@@ -964,15 +1016,25 @@ function set(path, v) { var p = path.split('.'), o = S; for (var i = 0; i < p.le
 
 /* ---------- Son ---------- */
 var ac = null;
+function audio() {
+  if (!ac) {
+    // Version web : session audio « lecture » pour que les bips sonnent même en mode silencieux (Safari 16.4+).
+    try { if (!HAS_NATIVE && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C();
+  }
+  if (ac.state !== 'running' && ac.resume) { try { ac.resume(); } catch (e) { } }
+  return ac;
+}
+// iOS ne laisse démarrer le son que pendant un geste. Après une restauration (page rechargée en plein test), le premier bip
+// vient du chronomètre, hors geste, et resterait muet jusqu'au premier bip déclenché par un toucher : tout toucher réactive
+// donc le son (aussi après un appel ou un passage en arrière-plan, qui le suspendent).
+['touchend', 'pointerdown', 'mousedown', 'keydown'].forEach(function (t) {
+  document.addEventListener(t, function () { if (S.beeps && (!ac || ac.state !== 'running')) { try { audio(); } catch (e) { } } }, true);
+});
 function beep(freq, dur, n) {
   if (!S.beeps) return;
   try {
-    if (!ac) {
-      // Version web : session audio « lecture » pour que les bips sonnent même en mode silencieux (Safari 16.4+).
-      try { if (!HAS_NATIVE && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
-      var C = window.AudioContext || window.webkitAudioContext; if (!C) return; ac = new C();
-    }
-    if (ac.state === 'suspended' && ac.resume) ac.resume();
+    if (!audio()) return;
     for (var k = 0; k < (n || 1); k++) {
       var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + k * (dur + 0.12);
       o.frequency.value = freq; o.connect(g); g.connect(ac.destination);
@@ -1083,8 +1145,48 @@ function renderSteps() {
     h += '<button type="button" class="' + cls + '" data-go="' + st.id + '"><span class="num">' + (STEPS.indexOf(st) + 1) + '</span><span class="lbl">' + st.label + '</span></button>';
   });
   $('steps').innerHTML = h;
-  $('runbar').className = 'runbar' + (S.running && S.step !== 'test' ? ' on' : '');
+  $('runbar').className = 'runbar' + (S.running && S.step !== 'test' ? ' on' : ''); runbarTxt();
 }
+
+/* ---------- Accessibilité (VoiceOver) ---------- */
+// Une passe après chaque rendu (audit du 6 décembre 2026 : VoiceOver presque muet) : étapes nommées et étape en cours,
+// état des choix à bascule, champs sans intitulé nommés d'après leur donnée, valeur improbable signalée, fenêtres en
+// dialogue qui reçoivent le focus. Elle ne touche qu'aux attributs aria (jamais au dessin ni aux classes).
+var a11yQ = false, a11ySheet = false;
+function attr(e, k, v) { if (v == null) { if (e.hasAttribute(k)) e.removeAttribute(k); } else if (e.getAttribute(k) !== String(v)) e.setAttribute(k, v); }
+function fieldName(k) {
+  var p = k.split('.');
+  if (p[0] === 'rt') return (p[2] === 's' ? 'SpO2' : S.o2mode === 'pulse' ? LG('Réglage', 'Setting') : LG('Débit', 'Flow')) + LG(' du palier ', ' of step ') + (+p[1] + 1) + LG(' au repos', ' at rest');
+  if (k === 'end.partiel') return LG('Mètres partiels', 'Partial metres');
+  var n = badLabel(k); return n === k || /^\s/.test(n) ? '' : n.charAt(0).toUpperCase() + n.slice(1);
+}
+function a11y() {
+  a11yQ = false;
+  var i, l, e;
+  l = document.querySelectorAll('#steps [data-go]');
+  for (i = 0; i < l.length; i++) { e = l[i]; var cur = / cur\b/.test(e.className), lb = e.querySelector('.lbl');
+    attr(e, 'aria-label', (i + 1) + ', ' + (lb ? lb.textContent : '')); attr(e, 'aria-current', cur ? 'step' : null); }
+  l = document.querySelectorAll('button.opt, button.scitem, button.rtab');
+  for (i = 0; i < l.length; i++) attr(l[i], 'aria-pressed', /\bon\b/.test(l[i].className) ? 'true' : 'false');
+  l = document.querySelectorAll('button.check');
+  for (i = 0; i < l.length; i++) { attr(l[i], 'role', 'checkbox'); attr(l[i], 'aria-checked', /\bon\b/.test(l[i].className) ? 'true' : 'false'); }
+  e = $('pauseBtn'); if (e) attr(e, 'aria-pressed', S.running && paused() ? 'true' : 'false');
+  l = document.querySelectorAll('input[data-k], textarea[data-k]');
+  for (i = 0; i < l.length; i++) {
+    e = l[i]; var k = e.getAttribute('data-k'), lab = e.labels && e.labels[0], sp = lab && lab.querySelector('span:not(.box):not(.u)');
+    if (!(sp && sp.textContent.trim())) { var c = e.closest('.card'), h = c && c.querySelector('h2'); attr(e, 'aria-label', fieldName(k) || (h ? h.textContent : null)); }
+    attr(e, 'aria-invalid', S.bad && S.bad[k] != null ? 'true' : null);
+  }
+  e = document.querySelector('#sheet .pane, .scale');
+  if (e) {
+    var h2 = e.querySelector('h2, .scq'); if (h2 && !h2.id) h2.id = 'sheetTitle';
+    attr(e, 'role', 'dialog'); attr(e, 'aria-modal', 'true'); attr(e, 'aria-labelledby', h2 ? h2.id : null); attr(e, 'tabindex', '-1');
+    if (!a11ySheet && !e.contains(document.activeElement)) { try { e.focus({ preventScroll: true }); } catch (x) { e.focus(); } }
+  }
+  a11ySheet = !!e;
+}
+if (window.MutationObserver) new MutationObserver(function () { if (!a11yQ) { a11yQ = true; setTimeout(a11y, 0); } })
+  .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 
 /* ---------- Petits constructeurs ---------- */
 function field(path, label, unit, wide) {
@@ -1126,7 +1228,7 @@ function openScale(path) {
     '<button type="button" class="ghost scclose" id="scaleClose">' + LG('Fermer sans coter', 'Close without rating') + '</button></div>' +
     '<div class="sclist">';
   BORG.slice().reverse().forEach(function (b) {
-    h += '<button type="button" class="scitem' + (get(path) === b ? ' on' : '') + '" data-pick="' + path + '" data-v="' + b + '"><span class="n">' + bdv(b) + '</span><span class="w">' + (BORG_LBL[b] || '') + '</span></button>';
+    h += '<button type="button" class="scitem' + (get(path) === b ? ' on' : '') + '" data-pick="' + path + '" data-v="' + b + '"><span class="n">' + bdv(b) + '</span><span class="w">' + esc(BORG_LBL[b] || '').replace(/ (\(.*\))$/, ' <small>$1</small>') + '</span></button>';
   });
   h += '</div></div>';
   S.sheet = 'scale'; $('sheet').innerHTML = h;
@@ -1199,7 +1301,7 @@ var SCREENS = {
     if (!S.started) return '<h1>Test</h1><div class="card"><p>' + LG('Le test n\'a pas commencé.', 'The test has not started.') + '</p><button type="button" class="big" style="width:100%" data-go="pret">' + LG('Aller au départ', 'Go to the start') + '</button></div>';
     var ticks = ''; for (var m = 1; m < 6; m++) ticks += '<em style="left:' + (m / 6 * 100) + '%"></em>';
     return '<button type="button" class="stepsbtn" id="stepsBtn">' + LG('Étapes', 'Steps') + '</button><p class="testinfo">' + examLabel() + ', ' + o2Lc() + LG(', couloir de ' + corridor() + ' m', ', ' + corridor() + ' m corridor') + departTxt() + '</p>' +
-      '<div class="cols test"><div class="col"><div class="clock"><div class="t" id="clk">0:00</div><div class="r" id="rem"></div></div>' +
+      '<div class="cols test' + (S.exam === 'titr' ? ' titr' : '') + '"><div class="col"><div class="clock"><div class="t" id="clk">0:00</div><div class="r" id="rem"></div></div>' +
       '<div class="bar"><b id="prog" style="width:0"></b>' + ticks + '</div>' +
       '<div id="alertBox"></div><div class="phrase" id="phrase">' + esc(S.lastPhrase || LG('Départ. Marchez aussi loin que possible pendant 6 minutes.', 'Start. Walk as far as possible for 6 minutes.')) + '</div>' +
       '<div id="promptBox"></div><div class="minstrip" id="minstrip"></div><div class="mtab" id="mtab"></div></div><div class="col">' +
@@ -1282,7 +1384,9 @@ function o2Run() {
     '<p class="hint" style="margin:4px 0 0">' + (S.o2ch.length ? S.o2ch.length + LG(' changement', ' change') + (S.o2ch.length > 1 ? 's' : '') + LG(', le dernier à ', ', the last at ') + mmss(S.o2ch[S.o2ch.length - 1].t) + '.' : (S.o2 === 'air' ? LG('Air ambiant depuis le départ.', 'Room air since the start.') : LG('Valeur de départ, inchangée.', 'Starting value, unchanged.'))) + '</p></div>';
 }
 function openO2(keep) {
-  S.sheet = 'o2'; if (!keep) S.o2new = '';
+  // Le changement est daté du moment où l'opérateur ouvre la fenêtre (le geste), pas de la validation, qui peut venir
+  // 20 s plus tard pendant qu'il règle le débit.
+  S.sheet = 'o2'; if (!keep) { S.o2new = ''; S.o2at = S.running ? Math.round(S.t) : null; }
   var first = S.o2 === 'air', pulse = S.o2mode === 'pulse';
   var list = S.o2ch.map(function (c) { return mmss(c.t) + LG(' : ', ': ') + o2Val(c.v); }).join(LG(' ; ', '; '));
   // Premier passage sous O2 depuis l'air ambiant : interface, mode et source se choisissent ici (repris dans Conditions).
@@ -1521,10 +1625,10 @@ function demoFill() {
 /* ---------- Navigation ---------- */
 // Deux touchers rapprochés sur « Suivant » (Repos) : le second tombait sur DÉPART, à la même place sur Prêt, et lançait le
 // chronomètre. DÉPART ignore tout toucher arrivé moins de 600 ms après l'affichage de Prêt (audit du 6 décembre 2026).
-var pretAt = 0;
+var pretAt = -1e9;
 function go(step) {
   if (step === 'test' && !S.started) step = 'pret';
-  if (step === 'pret' && S.step !== 'pret') pretAt = Date.now();
+  if (step === 'pret' && S.step !== 'pret') pretAt = mono();
   if (step !== S.step) S.lsel = undefined;
   S.step = step; S.seen[step] = 1;
   document.body.setAttribute('data-step', step); document.body.className = document.body.className.replace(/ ?showsteps/g, '');
@@ -1538,13 +1642,31 @@ function go(step) {
 }
 
 /* ---------- Chronomètre (accéléré pour la démonstration) ---------- */
-var last = 0, timer = null, lastLapAt = 0;
+var last = 0, timer = null, lastLapAt = -1e9;
+// Heure de l'appareil changée pendant un test (réglage manuel, correction par le réseau) : S.t0 et S.recT0 sont des heures
+// de l'horloge de l'appareil, qui peut sauter. À chaque tick, son écart avec l'horloge monotone (performance.now) est mesuré.
+// Un recul est toujours compensé, une avance aussi quand la page est restée visible. Une avance survenue page cachée est
+// gardée : iOS n'avance pas performance.now() pendant la veille, et ce temps a réellement passé (écran verrouillé, appel).
+// Les délais contre le double toucher se mesurent sur l'horloge monotone (audit du 6 décembre 2026).
+function mono() { return window.performance && performance.now ? performance.now() : Date.now(); }
+var cgWall = 0, cgMono = 0, cgHidden = false;
+document.addEventListener('visibilitychange', function () { if (document.hidden) cgHidden = true; });
+window.addEventListener('pagehide', function () { cgHidden = true; });
+function clockGuard() {
+  var w = Date.now(), m = mono();
+  if (cgWall) {
+    var err = (w - cgWall) - (m - cgMono);
+    if (err < -1000 || (err > 1000 && !cgHidden)) { if (S.t0) S.t0 += err; if (S.recT0) S.recT0 += err; }
+  }
+  cgWall = w; cgMono = m; if (!document.hidden) cgHidden = false;
+}
 function start() {
   S.started = true; S.running = true; S.t = 0; S.t0 = Date.now(); S.alert = null; S.o2ch = []; saveDevice(); awake(true); S.laps = []; S.pauses = []; S.mins = {}; S.fired = {}; S.stop = null; S.lastPhrase = '';
   last = Date.now(); beep(660, 0.25); timer = setInterval(tick, 200); go('test');
 }
 // Le temps se calcule depuis l'heure de départ (et non par cumul), pour rester juste après une mise en veille ou une fermeture.
 function tick() {
+  clockGuard();
   var now = Date.now();
   if (S.running) {
     S.t = Math.min(TEST, (now - S.t0) / 1000 * S.speed);
@@ -1553,7 +1675,7 @@ function tick() {
     var due = []; for (var k in PHRASES) if (S.t >= +k && !S.fired[k]) due.push(+k);
     due.forEach(function (k, i) {
       S.fired[k] = 1;
-      if (k % 60 === 0) { var m = k / 60; if (!S.mins[m]) S.mins[m] = { s: '', f: '' }; S.mins[m].due = true; if (!minTyping() && Date.now() - (S.minPick || 0) > 15000) S.minOpen = m; }
+      if (k % 60 === 0) { var m = k / 60; if (!S.mins[m]) S.mins[m] = { s: '', f: '' }; S.mins[m].due = true; if (!minTyping() && mono() - (S.minPick || -1e9) > 15000) S.minOpen = m; }
       if (i === due.length - 1) { if (k % 60 === 0) { beep(880, 0.2); haptic('minute'); } else beep(880, 0.15, 2); say(PHRASES[k]); }
     });
     if (S.t >= TEST) { finish(null); return; }
@@ -1565,7 +1687,10 @@ function tick() {
   }
   if (S.step === 'test') renderTest(true);
   if (S.step === 'recup') renderRecup();
+  runbarTxt();
 }
+// Bandeau de retour au chronomètre (test en cours, autre écran) : avec le temps écoulé, à jour à chaque tick.
+function runbarTxt() { if (S.running && S.step !== 'test') $('runbar').textContent = LG('Test en cours (' + mmss(S.t) + '), revenir au chronomètre', 'Test in progress (' + mmss(S.t) + '), back to the timer'); }
 function say(t) { var p = $('phrase'); if (p) p.textContent = t; S.lastPhrase = t; }
 function finish(reason) {
   if (!S.running) return;
@@ -1674,9 +1799,9 @@ function renderRecup() {
 
 function addLap() {
   // Double toucher : un second toucher moins de 3 s après le précédent est ignoré (bip grave).
-  if (Date.now() - lastLapAt < 3000) { beep(300, 0.12); return; }
+  if (mono() - lastLapAt < 3000) { beep(300, 0.12); return; }
   if (S.running) S.laps.push(S.t); else if (S.stop) S.lapsLate = (S.lapsLate || 0) + 1; else return;
-  lastLapAt = Date.now(); beep(1200, 0.05); haptic('tap'); renderTest(); if (S.stop && !minTyping()) go('test');
+  lastLapAt = mono(); beep(1200, 0.05); haptic('tap'); renderTest(); if (S.stop && !minTyping()) go('test');
 }
 // iPhone portrait, saisie d'un relevé pendant le test : le clavier d'Apple couvre « +1 aller », « Le patient s'arrête » et
 // « Arrêter le test ». Hypothèse à valider en service (audit du 6 décembre 2026) : un « +1 aller » compact posé juste au-dessus
@@ -1833,7 +1958,7 @@ document.addEventListener('click', function (e) {
   var lo = b.getAttribute('data-lok');
   if (lo) { var rows = S.step === 'repos' ? lrowsRest() : lrowsRec(), nx = ''; for (var q2 = rows.length - 1; q2 >= 0; q2--) if (rows[q2].id !== lo && rows[q2].due && !lfull(rows[q2])) { nx = rows[q2].id; break; } S.lsel = nx; go(S.step); return; }
   var mn = b.getAttribute('data-min');
-  if (mn) { if (!S.mins[mn]) S.mins[mn] = { s: '', f: '' }; S.minOpen = +mn; S.minPick = Date.now(); $('promptBox').innerHTML = ''; renderTest(); if (phoneTab()) { var fi = document.querySelector('#mrw' + mn + ' input'); if (fi) fi.focus(); } return; }
+  if (mn) { if (!S.mins[mn]) S.mins[mn] = { s: '', f: '' }; S.minOpen = +mn; S.minPick = mono(); $('promptBox').innerHTML = ''; renderTest(); if (phoneTab()) { var fi = document.querySelector('#mrw' + mn + ' input'); if (fi) fi.focus(); } return; }
   var sc = b.getAttribute('data-scale');
   if (sc) { openScale(sc); return; }
   var pk = b.getAttribute('data-pick');
@@ -1842,14 +1967,14 @@ document.addEventListener('click', function (e) {
   var mo = b.getAttribute('data-motif');
   if (mo) { S.motif = mo; [].forEach.call(document.querySelectorAll('[data-motif]'), function (x) { x.className = 'opt' + (x === b ? ' on' : ''); }); $('stopOk').className = 'b-confirm'; $('stopOk').textContent = LG('Arrêter le test : ', 'Stop the test: ') + tv(mo); return; }
   switch (b.id) {
-    case 'goBtn': case 'goBar': if (Date.now() - pretAt < 600) break; start(); break;
+    case 'goBtn': case 'goBar': if (mono() - pretAt < 600) break; start(); break;
     case 'lapBtn': case 'kbLap': addLap(); break;
     case 'undoBtn': if (S.lapsLate) S.lapsLate--; else if (S.laps.length) S.laps.pop(); else break; beep(300, 0.12, 2); haptic('undo'); renderTest(); break;
     case 'pauseBtn': if (!S.running) break; if (paused()) { S.pauses[S.pauses.length - 1].e = S.t; S.alert = null; say(LG('Reprise de la marche.', 'Walking resumed.')); } else { S.pauses.push({ s: S.t, e: null, spo2: '', fc: '', pas: '', pad: '' }); say(PAUSE_PHRASE); beep(520, 0.2); } renderTest(); break;
     case 'o2Btn': openO2(); break;
     // Depuis le 23 novembre 2026, l'arrêt est un bouton enfoncé, sans panneau : fermer revient simplement à l'écran du test.
     case 'o2No': closeSheet(); break;
-    case 'o2Ok': if (ok(S.o2new) && S.running) { if (S.o2 === 'air') { S.o2 = 'o2'; S.o2air = true; S.o2debit = ''; } S.o2ch.push({ t: Math.round(S.t), v: String(num(S.o2new)) }); haptic('tap'); } closeSheet(); go('test'); break;
+    case 'o2Ok': if (ok(S.o2new) && S.running) { if (S.o2 === 'air') { S.o2 = 'o2'; S.o2air = true; S.o2debit = ''; } S.o2ch.push({ t: S.o2at != null ? S.o2at : Math.round(S.t), v: String(num(S.o2new)) }); S.o2at = null; haptic('tap'); } closeSheet(); go('test'); break;
     case 'o2Undo': S.o2ch.pop(); if (S.o2air && !S.o2ch.length) { S.o2 = 'air'; S.o2air = false; } haptic('undo'); closeSheet(); go('test'); break;
     case 'stopBtn': openStop(); break;
     case 'stopNo': closeSheet(); break;
@@ -1923,6 +2048,9 @@ function restoreTest() {
   if (!d || (!(d.started && !d.running) && Date.now() - d.at > SAVE_MAX_AGE)) return false;
   TEST_KEYS.forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; });
   if (S.started) timer = setInterval(tick, 200);
+  // Heure de l'appareil reculée pendant la fermeture : le temps écoulé ne peut pas être inférieur au temps enregistré.
+  if (S.running && (Date.now() - S.t0) / 1000 * S.speed < S.t - 1) S.t0 = Date.now() - S.t * 1000 / S.speed;
+  if (S.stop && S.recT0 && (Date.now() - S.recT0) / 1000 * S.speed < S.recT - 1) S.recT0 = Date.now() - S.recT * 1000 / S.speed;
   if (S.running) {
     awake(true);
     if ((Date.now() - S.t0) / 1000 * S.speed >= TEST) {
@@ -1930,7 +2058,7 @@ function restoreTest() {
       toast(LG('Test restauré : les 6 minutes se sont écoulées pendant la fermeture.', 'Test restored: the 6 minutes elapsed while the app was closed.'));
       return true;
     }
-    toast(LG('Test en cours restauré.', 'Test in progress restored.'));
+    toast(S.beeps ? LG('Test en cours restauré. Touchez l\'écran pour réactiver les bips.', 'Test in progress restored. Tap the screen to turn the beeps back on.') : LG('Test en cours restauré.', 'Test in progress restored.'), 8000);
   } else if (S.started) toast(LG('Dernier test restauré.', 'Last test restored.'));
   go(S.step);
   return true;
@@ -1960,6 +2088,7 @@ window.addEventListener('pagehide', saveTest);
 document.addEventListener('DOMContentLoaded', function () { if (!restoreTest()) go('patient'); claim(); });
 </script>
 <script>
+function _callSpread(a, e, l) { return a.apply(e, l); }
 /* ---------- Compte rendu Word et envoi par mail ---------- */
 // Les fonctions de calcul, de synthèse (règles validées le 4 octobre 2026) et de construction du .docx sont reprises
 // telles quelles de l'app d'origine (branche main, TM6/tm6.html) : seule l'origine des valeurs change. L'app d'origine
@@ -1968,706 +2097,1524 @@ document.addEventListener('DOMContentLoaded', function () { if (!restoreTest()) 
 // sont pris pendant le test, arrêts compris, sans la valeur de repos, comme dans le bilan.
 // Depuis le 7 décembre 2026, tous les chiffres (distance, nadir, FC, valeurs de fin, vitesses, points des figures) viennent du
 // noyau calc() du premier bloc, le même que le bilan : ce bloc ne fait plus que de la mise en forme.
-var Report = (function () {
+var Report = function () {
   'use strict';
-  const NATIVE = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native;
-  const native = msg => { try { NATIVE && NATIVE.postMessage(msg); } catch (e) { } };
-  const LABELS = EN ? {
-    o2mode: { air: 'Room air', lunettes: 'Nasal cannula', masque: 'Mask', autre: 'Other interface' },
-    o2src: { porte: 'Carried by the patient', chariot: 'Trolley pushed by the patient', operateur: 'Carried by the assessor' },
-    aide: { aucune: 'None', canne: 'Walking stick', deambulateur: 'Walking frame', rollator: 'Rollator' }
-  } : {
-    o2mode: { air: 'Air ambiant', lunettes: 'Lunettes', masque: 'Masque', autre: 'Autre interface' },
-    o2src: { porte: 'Portée par le patient', chariot: 'Chariot poussé par le patient', operateur: "Portée par l'opérateur" },
-    aide: { aucune: 'Aucune', canne: 'Canne', deambulateur: 'Déambulateur', rollator: 'Rollator' }
+
+  var NATIVE = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.native;
+  var native = function native(msg) {
+    try {
+      NATIVE && NATIVE.postMessage(msg);
+    } catch (e) {}
   };
-  const running = false; let o2changes = [], air0 = false; // air0 : titration partie en air ambiant (débit de départ 0)
-  let sex, pauses, endT, stopReason, examType, t0, cfg, V = {}, K = {};
+  var LABELS = EN ? {
+    o2mode: {
+      air: 'Room air',
+      lunettes: 'Nasal cannula',
+      masque: 'Mask',
+      autre: 'Other interface'
+    },
+    o2src: {
+      porte: 'Carried by the patient',
+      chariot: 'Trolley pushed by the patient',
+      operateur: 'Carried by the assessor'
+    },
+    aide: {
+      aucune: 'None',
+      canne: 'Walking stick',
+      deambulateur: 'Walking frame',
+      rollator: 'Rollator'
+    }
+  } : {
+    o2mode: {
+      air: 'Air ambiant',
+      lunettes: 'Lunettes',
+      masque: 'Masque',
+      autre: 'Autre interface'
+    },
+    o2src: {
+      porte: 'Portée par le patient',
+      chariot: 'Chariot poussé par le patient',
+      operateur: "Portée par l'opérateur"
+    },
+    aide: {
+      aucune: 'Aucune',
+      canne: 'Canne',
+      deambulateur: 'Déambulateur',
+      rollator: 'Rollator'
+    }
+  };
+  var running = false;
+  var o2changes = [],
+    air0 = false; // air0 : titration partie en air ambiant (débit de départ 0)
+  var sex,
+    pauses,
+    endT,
+    stopReason,
+    examType,
+    t0,
+    cfg,
+    V = {},
+    K = {};
   // Valeurs de l'état S, sous les identifiants des champs de l'app d'origine.
   function load() {
-    const b = v => String(v == null ? '' : v).replace(',', '.'); // Borg : « 0,5 » saisi, « 0.5 » attendu
-    sex = S.sex; K = calc();
-    pauses = S.pauses.map(p => ({ s: p.s, e: p.e })); endT = S.stop ? S.stop.t : 0; stopReason = S.stop ? S.stop.reason : null;
-    examType = S.exam || null; t0 = S.t0 || 0; cfg = S.cfg;
+    var b = function b(v) {
+      return String(v == null ? '' : v).replace(',', '.');
+    }; // Borg : « 0,5 » saisi, « 0.5 » attendu
+    sex = S.sex;
+    K = calc();
+    pauses = S.pauses.map(function (p) {
+      return {
+        s: p.s,
+        e: p.e
+      };
+    });
+    endT = S.stop ? S.stop.t : 0;
+    stopReason = S.stop ? S.stop.reason : null;
+    examType = S.exam || null;
+    t0 = S.t0 || 0;
+    cfg = S.cfg;
     V = {
-      age: S.age, taille: S.taille, poids: S.poids, couloir: S.couloir, depart: S.depart,
-      o2mode: S.o2 === 'air' ? 'air' : S.o2if, o2type: S.o2mode, o2debit: S.o2air ? '0' : S.o2debit, o2src: S.o2src, o2dev: S.o2dev || '', aide: S.aide,
-      m0spo2: S.rest.spo2, m0fc: S.rest.fc, ta0s: S.rest.pas, ta0d: S.rest.pad,
-      spo2End: S.end.spo2, fcEnd: S.end.fc, ta1s: S.end.pas, ta1d: S.end.pad, partiel: S.end.partiel, nadirIn: S.nadir,
-      spo2Rec: S.rec[1].spo2, fcRec: S.rec[1].fc, taRs: S.rec[1].pas, taRd: S.rec[1].pad,
-      spo2Rec3: S.rec[3].spo2, fcRec3: S.rec[3].fc, taR3s: S.rec[3].pas, taR3d: S.rec[3].pad,
-      borgD0: b(S.rest.bd), borgD1: b(S.end.bd), borgF0: b(S.rest.bf), borgF1: b(S.end.bf)
+      age: S.age,
+      taille: S.taille,
+      poids: S.poids,
+      couloir: S.couloir,
+      depart: S.depart,
+      o2mode: S.o2 === 'air' ? 'air' : S.o2if,
+      o2type: S.o2mode,
+      o2debit: S.o2air ? '0' : S.o2debit,
+      o2src: S.o2src,
+      o2dev: S.o2dev || '',
+      aide: S.aide,
+      m0spo2: S.rest.spo2,
+      m0fc: S.rest.fc,
+      ta0s: S.rest.pas,
+      ta0d: S.rest.pad,
+      spo2End: S.end.spo2,
+      fcEnd: S.end.fc,
+      ta1s: S.end.pas,
+      ta1d: S.end.pad,
+      partiel: S.end.partiel,
+      nadirIn: S.nadir,
+      spo2Rec: S.rec[1].spo2,
+      fcRec: S.rec[1].fc,
+      taRs: S.rec[1].pas,
+      taRd: S.rec[1].pad,
+      spo2Rec3: S.rec[3].spo2,
+      fcRec3: S.rec[3].fc,
+      taR3s: S.rec[3].pas,
+      taR3d: S.rec[3].pad,
+      borgD0: b(S.rest.bd),
+      borgD1: b(S.end.bd),
+      borgF0: b(S.rest.bf),
+      borgF1: b(S.end.bf)
     };
-    for (let i = 1; i <= 6; i++) { const r = S.mins[i] || {}; V[`m${i}spo2`] = r.s || ''; V[`m${i}fc`] = r.f || ''; V[`m${i}t`] = r.ts != null ? r.ts / 60 : ''; }
-    S.rt.forEach((r, i) => { V[`rt${i + 1}d`] = r.d; V[`rt${i + 1}s`] = r.s; });
+    for (var i = 1; i <= 6; i++) {
+      var r = S.mins[i] || {};
+      V["m".concat(i, "spo2")] = r.s || '';
+      V["m".concat(i, "fc")] = r.f || '';
+      V["m".concat(i, "t")] = r.ts != null ? r.ts / 60 : '';
+    }
+    S.rt.forEach(function (r, i) {
+      V["rt".concat(i + 1, "d")] = r.d;
+      V["rt".concat(i + 1, "s")] = r.s;
+    });
     air0 = S.o2 === 'o2' && !!S.o2air;
-    o2changes = S.exam === 'titr' && S.o2 === 'o2' ? S.o2ch.map(c => ({ t: c.t, v: parseFloat(String(c.v).replace(',', '.')) })) : [];
+    o2changes = S.exam === 'titr' && S.o2 === 'o2' ? S.o2ch.map(function (c) {
+      return {
+        t: c.t,
+        v: parseFloat(String(c.v).replace(',', '.'))
+      };
+    }) : [];
   }
-  const $ = id => ({
-    get value() { return id === 'txt' ? reportText() : String(V[id] == null ? '' : V[id]); },
-    get textContent() { return id === 'endStatus' ? endStatus() : ''; },
-    get selectedOptions() { return [{ textContent: (LABELS[id] || {})[V[id]] || '' }]; }
-  });
-  const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : NaN; };
-  const symptoms = () => SYMPT.filter(s => S.end.sympt.indexOf(s) >= 0);
-  const refresh = () => { };
+  var $ = function $(id) {
+    return {
+      get value() {
+        return id === 'txt' ? reportText() : String(V[id] == null ? '' : V[id]);
+      },
+      get textContent() {
+        return id === 'endStatus' ? endStatus() : '';
+      },
+      get selectedOptions() {
+        return [{
+          textContent: (LABELS[id] || {})[V[id]] || ''
+        }];
+      }
+    };
+  };
+  var num = function num(id) {
+    var v = parseFloat(String($(id).value).replace(',', '.'));
+    return isFinite(v) ? v : NaN;
+  };
+  var symptoms = function symptoms() {
+    return SYMPT.filter(function (s) {
+      return S.end.sympt.indexOf(s) >= 0;
+    });
+  };
+  var refresh = function refresh() {};
   // Texte de l'état de fin, comme l'écran de fin de l'app d'origine.
   function endStatus() {
-    const lastMin = Math.floor(endT / 60);
-    if (EN) return stopReason ? `Test stopped at ${mmss(endT)} (${tv(stopReason)}). Readings beyond ${lastMin} min ignored.` : 'Test completed (6 min).';
-    return stopReason ? `Test interrompu à ${mmss(endT)} (${stopReason}). Relevés au-delà de ${lastMin} min ignorés.` : 'Test mené à son terme (6 min).';
+    var lastMin = Math.floor(endT / 60);
+    if (EN) return stopReason ? "Test stopped at ".concat(mmss(endT), " (").concat(tv(stopReason), "). Readings beyond ").concat(lastMin, " min ignored.") : 'Test completed (6 min).';
+    return stopReason ? "Test interrompu \xE0 ".concat(mmss(endT), " (").concat(stopReason, "). Relev\xE9s au-del\xE0 de ").concat(lastMin, " min ignor\xE9s.") : 'Test mené à son terme (6 min).';
   }
-  function reportText() { const c = compute(); return buildText(c, ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN); }
+  function reportText() {
+    var c = compute();
+    return buildText(c, ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN);
+  }
 
   /* ----- Repris de l'app d'origine ----- */
-const ok = v => isFinite(v);
-const fr = v => EN ? String(Math.round(v * 10) / 10) : String(Math.round(v * 10) / 10).replace('.', ',');
-const TEST = 360;
-
-const titr = () => examType === 'titr';
-
-const o2dev = () => ($('o2mode').value !== 'air' && $('o2type').value === 'pulse') ? $('o2dev').value.trim() : '';
-
-const pulsed = () => $('o2type').value === 'pulse';
-const o2Fmt = v => pulsed() ? `réglage ${fr(v)}` : `${fr(v)} L/min`;
-
-function restSteps() {
-  const out = [];
-  for (let i = 1; i <= 5; i++) { const dv = num(`rt${i}d`), sv = num(`rt${i}s`); if (ok(dv) && ok(sv)) out.push({ d: dv, s: sv }); }
-  return out;
-}
-// Valeurs d'oxygène successives pendant la marche (titration) : départ (0 si départ en air ambiant), puis chaque changement,
-// sans répéter une valeur inchangée ; la synthèse brève les cite toutes (un débit monté puis revenu n'est pas « maintenu »).
-function o2Seq() { const q = [air0 ? 0 : num('o2debit')]; o2changes.forEach(ch => { if (ch.v !== q[q.length - 1]) q.push(ch.v); }); return q; }
-function o2At(sec) { let v = num('o2debit'); o2changes.forEach(ch => { if (ch.t <= sec) v = ch.v; }); return v; }
-
-const taStr = (sId, dId) => ok(num(sId)) && ok(num(dId)) ? `${num(sId)}/${num(dId)} mmHg` : null;
-// Couloir, départ et distance : corridor(), depart() et dist() du premier bloc.
-const departTxt = () => depart() ? (EN ? `, start ${fr(depart())} m from a cone` : `, départ à ${fr(depart())} m d'un plot`) : '';
-
-// Durée en « 2 min 59 s », tronquée à la seconde comme le « 2:59 » de mmss() (premier bloc) : jamais « 2 min 60 s ».
-const minSec = sec => { const v = Math.floor(sec); return `${Math.floor(v / 60)} min ${String(v % 60).padStart(2, '0')} s`; };
-const pauseTotal = () => K.pauseTot;
-
-/* ---------- Calculs : noyau calc() du premier bloc ---------- */
-const compute = () => K;
-
-/* ---------- Texte du courrier ---------- */
-function buildText(c, desat) {
-  if (EN) return buildTextEN(c, desat);
-  const F = sex === 'F', Sj = F ? 'La patiente' : 'Le patient';
-  const m = v => ok(v) ? v : null;
-  const br = (v, label, unit = '') => m(v) != null ? fr(v) + unit : `[${label}]`;
-  const o2m = $('o2mode').value, deb = num('o2debit');
-  const iface = { lunettes: 'aux lunettes', masque: 'au masque', autre: '[interface]' }[o2m];
-  const lePat = F ? 'la patiente' : 'le patient';
-  const src = { porte: `source portée par ${lePat}`, chariot: `chariot poussé par ${lePat}`, operateur: "source portée par l'opérateur" }[$('o2src').value];
-  const o2 = o2m === 'air' ? 'sous air ambiant' : air0 ? `sous air ambiant au départ, puis sous oxygène en débit ${$('o2type').value === 'pulse' ? `pulsé${o2dev() ? ` (dispositif ${o2dev()})` : ''}` : 'continu'} ${iface} (${src})` : ($('o2type').value === 'pulse'
-    ? `sous oxygène en débit pulsé, réglage ${ok(deb) ? fr(deb) : '[réglage]'}${o2dev() ? ` (dispositif ${o2dev()})` : ''}, ${iface}`
-    : `sous oxygène en débit continu à ${ok(deb) ? fr(deb) : '[débit]'} L/min ${iface}`) + ` (${src})`;
-  const aide = { aucune: 'sans aide à la marche', canne: 'avec une canne', deambulateur: 'avec un déambulateur', rollator: 'avec un rollator' }[$('aide').value];
-  const out = [];
-  out.push(titr() && o2m !== 'air'
-    ? `Titration de l'oxygène à l'effort (test de marche de 6 minutes) réalisée ${o2}, ${aide}, sur un couloir de ${corridor()} m${departTxt()}.`
-    : `Test de marche de 6 minutes réalisé ${o2}, ${aide}, sur un couloir de ${corridor()} m${departTxt()}.`);
-  if (o2m !== 'air') {
-    const rest = restSteps().map(st => `${fr(st.s)} % ${pulsed() ? `au réglage ${fr(st.d)}` : `sous ${fr(st.d)} L/min`}`);
-    if (rest.length) out.push(`Titration en oxygène au repos : SpO2 à ${rest.join(', puis ')}.`);
-    if (o2changes.length) {
-      let prev = num('o2debit');
-      const parts = o2changes.map(ch => {
-        const when = minSec(ch.t);
-        const p = air0 && prev === 0 ? `passage de l'air ambiant ${pulsed() ? `au réglage ${fr(ch.v)}` : `à ${fr(ch.v)} L/min`} à ${when}`
-          : `${pulsed() ? 'réglage porté' : 'débit porté'} de ${ok(prev) ? fr(prev) : '[valeur]'} à ${pulsed() ? fr(ch.v) : `${fr(ch.v)} L/min`} à ${when}`;
-        prev = ch.v; return p;
+  var ok = function ok(v) {
+    return isFinite(v);
+  };
+  var fr = function fr(v) {
+    return EN ? String(Math.round(v * 10) / 10) : String(Math.round(v * 10) / 10).replace('.', ',');
+  };
+  var TEST = 360;
+  var titr = function titr() {
+    return examType === 'titr';
+  };
+  var o2dev = function o2dev() {
+    return $('o2mode').value !== 'air' && $('o2type').value === 'pulse' ? $('o2dev').value.trim() : '';
+  };
+  var pulsed = function pulsed() {
+    return $('o2type').value === 'pulse';
+  };
+  var o2Fmt = function o2Fmt(v) {
+    return pulsed() ? "r\xE9glage ".concat(fr(v)) : "".concat(fr(v), " L/min");
+  };
+  function restSteps() {
+    var out = [];
+    for (var i = 1; i <= 5; i++) {
+      var dv = num("rt".concat(i, "d")),
+        sv = num("rt".concat(i, "s"));
+      if (ok(dv) && ok(sv)) out.push({
+        d: dv,
+        s: sv
       });
-      out.push(`Titration en oxygène au cours du test : ${parts.join(', puis ')}.`);
     }
+    return out;
   }
-  let d = `Distance parcourue de ${Math.round(c.dist)} m`;
-  if (c.pr) d += `, soit ${c.pct} % de la valeur théorique (${c.pr.p} m), ${c.dist < c.pr.lin ? 'en dessous' : 'au-dessus'} de la limite inférieure de la normale (${c.pr.lin} m).`;
-  else d += ` [valeur théorique non calculée, âge, taille ou poids manquant].`;
-  out.push(d);
-  if (stopReason) out.push(`Test interrompu à ${minSec(endT)} pour ${stopReason}.`);
-  if (pauses.length) out.push(`${Sj} a marqué ${pauses.length === 1 ? 'un arrêt' : pauses.length + ' arrêts'} d'une durée totale de ${Math.round(pauseTotal())} s, chronomètre maintenu.`);
-  else if (!stopReason) out.push('Test mené à son terme sans arrêt.');
-  let s = `La SpO2 passe de ${br(c.sRest, 'SpO2 de repos', ' %')} au repos à ${br(c.sEnd, 'SpO2 de fin', ' %')} en fin de test`;
-  if (ok(c.nadir) && ok(desat)) s += desat > 0 ? `, avec un nadir à ${c.nadir} %, soit une désaturation de ${desat} point${desat > 1 ? 's' : ''}.` : ', sans désaturation.';
-  else if (ok(c.nadir)) s += `, avec un nadir à ${c.nadir} % [SpO2 de repos manquante].`;
-  else s += ', [nadir non renseigné].';
-  out.push(s);
-  let f = `La fréquence cardiaque passe de ${br(c.fRest, 'FC de repos', '/min')} à ${br(c.fEnd, 'FC de fin', '/min')}`;
-  if (ok(c.fPeak)) f += `, avec un pic à ${c.fPeak}/min${ok(c.fmt) ? `, soit ${Math.round(c.fPeak / c.fmt * 100)} % de la FMT théorique` : ''}.`; else f += '.';
-  out.push(f);
-  const ta0 = taStr('ta0s', 'ta0d'), ta1 = taStr('ta1s', 'ta1d'), taR = taStr('taRs', 'taRd');
-  if (ta0 || ta1) out.push(`La pression artérielle passe de ${ta0 ?? '[TA de repos]'} au repos à ${ta1 ?? '[TA de fin]'} en fin de test.`);
-  const bv = id => $(id).value === '' ? null : fr(parseFloat($(id).value));
-  const bd0 = bv('borgD0'), bd1 = bv('borgD1'), bf0 = bv('borgF0'), bf1 = bv('borgF1');
-  out.push(`Borg dyspnée de ${bd0 ?? '[repos]'} à ${bd1 ?? '[fin]'}, Borg fatigue des membres inférieurs de ${bf0 ?? '[repos]'} à ${bf1 ?? '[fin]'}.`);
-  const sy = symptoms();
-  if (sy.length) out.push(`Symptôme${sy.length > 1 ? 's' : ''} limitant${sy.length > 1 ? 's' : ''} rapporté${sy.length > 1 ? 's' : ''} : ${sy.join(', ')}.`);
-  if (ok(num('spo2Rec')) || ok(num('fcRec'))) out.push(`Après une minute de récupération, SpO2 à ${br(num('spo2Rec'), 'non relevée', ' %')} et FC à ${br(num('fcRec'), 'non relevée', '/min')}${taR ? `, pression artérielle à ${taR}` : ''}.`);
-  else if (taR) out.push(`Après une minute de récupération, pression artérielle à ${taR}.`);
-  const taR3 = taStr('taR3s', 'taR3d');
-  if (ok(num('spo2Rec3')) || ok(num('fcRec3'))) out.push(`Après trois minutes de récupération, SpO2 à ${br(num('spo2Rec3'), 'non relevée', ' %')} et FC à ${br(num('fcRec3'), 'non relevée', '/min')}${taR3 ? `, pression artérielle à ${taR3}` : ''}.`);
-  else if (taR3) out.push(`Après trois minutes de récupération, pression artérielle à ${taR3}.`);
-  // Le texte commence par la synthèse brève ; la synthèse détaillée suit, après une ligne vide.
-  return `${buildBrief(c, desat)}\n\n${out.join(' ')}`;
-}
+  // Valeurs d'oxygène successives pendant la marche (titration) : départ (0 si départ en air ambiant), puis chaque changement,
+  // sans répéter une valeur inchangée ; la synthèse brève les cite toutes (un débit monté puis revenu n'est pas « maintenu »).
+  function o2Seq() {
+    var q = [air0 ? 0 : num('o2debit')];
+    o2changes.forEach(function (ch) {
+      if (ch.v !== q[q.length - 1]) q.push(ch.v);
+    });
+    return q;
+  }
+  function o2At(sec) {
+    var v = num('o2debit');
+    o2changes.forEach(function (ch) {
+      if (ch.t <= sec) v = ch.v;
+    });
+    return v;
+  }
+  var taStr = function taStr(sId, dId) {
+    return ok(num(sId)) && ok(num(dId)) ? "".concat(num(sId), "/").concat(num(dId), " mmHg") : null;
+  };
+  // Couloir, départ et distance : corridor(), depart() et dist() du premier bloc.
+  var departTxt = function departTxt() {
+    return depart() ? EN ? ", start ".concat(fr(depart()), " m from a cone") : ", d\xE9part \xE0 ".concat(fr(depart()), " m d'un plot") : '';
+  };
 
-/* ---------- Synthèse brève : quelques phrases en clair, envoyables sans retouche ---------- */
-// Règles validées par Allan (4 octobre 2026) : désaturation significative = baisse d'au moins 4 points
-// entre le repos et le nadir ; symptômes mentionnés seulement s'ils sont limitants ; FC et TA décrites
-// sans jugement ; distance « dans les limites de la normale » si elle atteint la limite inférieure.
-// Une donnée manquante supprime la phrase qui en dépend (pas de crochets ici).
-function buildBrief(c, desat) {
-  if (EN) return buildBriefEN(c, desat);
-  const out = [], o2 = $('o2mode').value !== 'air';
-  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-  if (titr() && o2) {
-    const bits = [], u = v => pulsed() ? `au réglage ${fr(v)}` : `sous ${fr(v)} L/min`;
-    const steps = restSteps().map(st => `${fr(st.s)} % ${u(st.d)}`);
-    if (steps.length) bits.push(`au repos, SpO2 à ${steps.length > 1 ? steps.slice(0, -1).join(', ') + ' et ' + steps[steps.length - 1] : steps[0]}`);
-    const q = o2Seq(), a = q[0], next = q.slice(1);
-    if (air0 && next.length) bits.push(`pendant la marche, passage de l'air ambiant ${next.map(v => pulsed() ? `au réglage ${fr(v)}` : `à ${fr(v)} L/min`).join(', puis ')}`);
-    else if (next.length && ok(a)) bits.push(`pendant la marche, ${pulsed() ? `réglage porté de la position ${fr(a)} à ${next.map(fr).join(', puis à ')}` : `débit porté de ${fr(a)} à ${next.map(fr).join(' L/min, puis à ')} L/min`}`);
-    else if (ok(a)) bits.push(`pendant la marche, ${pulsed() ? `réglage maintenu à la position ${fr(a)}` : `débit maintenu à ${fr(a)} L/min`}`);
-    out.push(`Titration de l'oxygène à l'effort${o2dev() ? ` (dispositif ${o2dev()})` : ''}${bits.length ? ' : ' + bits.join(' ; ') : ''}.`);
-  }
-  if (c.pr) {
-    out.push(`Distance parcourue de ${Math.round(c.dist)} m, soit ${c.pct} % de la valeur théorique (${c.pr.p} m ; LIN ${c.pr.lin} m) : capacité de marche ${c.dist < c.pr.lin ? 'diminuée' : 'dans les limites de la normale'}.`);
-  } else if (c.dist > 0) out.push(`Distance parcourue de ${Math.round(c.dist)} m.`);
-  if (ok(c.sRest) && ok(c.nadir)) {
-    const sous = o2 && !air0 ? (o2dev() && !titr() ? ` sous oxygène pulsé (dispositif ${o2dev()})` : ' sous oxygène') : '';
-    out.push(ok(desat) && desat >= 4
-      ? `Désaturation significative à l'effort${sous}, de ${fr(c.sRest)} % au repos à ${fr(c.nadir)} % au plus bas.`
-      : `Pas de désaturation significative à l'effort${sous} (SpO2 de ${fr(c.sRest)} % à ${fr(c.nadir)} %).`);
-  }
-  if (o2 && o2changes.length && !titr()) {
-    const a = num('o2debit'), b = o2At(Infinity);
-    if (ok(a) && ok(b) && a !== b) {
-      const sens = b > a ? 'augmenté' : 'diminué';
-      out.push(pulsed() ? `Réglage d'oxygène ${sens} pendant la marche, de la position ${fr(a)} à ${fr(b)}.` : `Débit d'oxygène ${sens} pendant la marche, de ${fr(a)} à ${fr(b)} L/min.`);
-    }
-  }
-  const sy = symptoms();
-  const borgEnd = id => $(id).value === '' ? '' : `, cotée ${fr(parseFloat($(id).value))} sur 10 en fin de test`;
-  if (sy.includes('dyspnée')) out.push(`Dyspnée limitante${borgEnd('borgD1')}.`);
-  if (sy.includes('fatigue des membres inférieurs')) out.push(`Fatigue des membres inférieurs limitante${borgEnd('borgF1')}.`);
-  const other = sy.filter(v => v !== 'dyspnée' && v !== 'fatigue des membres inférieurs');
-  if (other.length) out.push(`Symptôme${other.length > 1 ? 's' : ''} limitant${other.length > 1 ? 's' : ''} : ${other.join(', ')}.`);
-  const hemo = [];
-  // Le % de la FMT est celui de la FC pic : quand le pic dépasse la FC de fin, il est nommé.
-  if (ok(c.fRest) && ok(c.fEnd)) hemo.push(`fréquence cardiaque de ${fr(c.fRest)} à ${fr(c.fEnd)}/min${ok(c.fPeak) && ok(c.fmt) ? ` (${c.fPeak > c.fEnd ? `pic à ${fr(c.fPeak)}/min, ` : ''}${Math.round(c.fPeak / c.fmt * 100)} % de la FMT théorique)` : ''}`);
-  const ta0 = taStr('ta0s', 'ta0d'), ta1 = taStr('ta1s', 'ta1d');
-  if (ta0 && ta1) hemo.push(`pression artérielle de ${ta0.replace(' mmHg', '')} à ${ta1}`);
-  if (hemo.length) out.push(`${cap(hemo.join(', '))}.`);
-  const fin = [];
-  if (stopReason) fin.push(`test interrompu à ${minSec(endT)} pour ${stopReason}`);
-  if (pauses.length) fin.push(pauses.length === 1 ? `un arrêt de ${Math.round(pauseTotal())} s` : `${pauses.length} arrêts, ${Math.round(pauseTotal())} s au total`);
-  const rec = num('spo2Rec'), rec3 = num('spo2Rec3'), up = v => ok(c.sEnd) && v > c.sEnd ? 'remontée ' : '';
-  if (ok(rec) && ok(rec3)) fin.push(`SpO2 ${up(rec)}à ${fr(rec)} % après une minute et à ${fr(rec3)} % après trois minutes de récupération`);
-  else if (ok(rec)) fin.push(`SpO2 ${up(rec)}à ${fr(rec)} % après une minute de récupération`);
-  else if (ok(rec3)) fin.push(`SpO2 ${up(rec3)}à ${fr(rec3)} % après trois minutes de récupération`);
-  if (fin.length) out.push(`${cap(fin.join(' ; '))}.`);
-  return out.join(' ');
-}
+  // Durée en « 2 min 59 s », tronquée à la seconde comme le « 2:59 » de mmss() (premier bloc) : jamais « 2 min 60 s ».
+  var minSec = function minSec(sec) {
+    var v = Math.floor(sec);
+    return "".concat(Math.floor(v / 60), " min ").concat(pad2(v % 60), " s");
+  };
+  var pauseTotal = function pauseTotal() {
+    return K.pauseTot;
+  };
 
-/* ---------- English summaries (same rules as the French ones above) ---------- */
-function buildTextEN(c, desat) {
-  const m = v => ok(v) ? v : null;
-  const br = (v, label, unit = '') => m(v) != null ? fr(v) + unit : `[${label}]`;
-  const o2m = $('o2mode').value, deb = num('o2debit');
-  const iface = { lunettes: 'via nasal cannula', masque: 'via mask', autre: '[interface]' }[o2m];
-  const src = { porte: 'source carried by the patient', chariot: 'trolley pushed by the patient', operateur: 'source carried by the assessor' }[$('o2src').value];
-  const o2 = o2m === 'air' ? 'on room air' : air0 ? `on room air at the start, then on ${$('o2type').value === 'pulse' ? `pulsed oxygen${o2dev() ? ` (device ${o2dev()})` : ''}` : 'continuous oxygen'} ${iface} (${src})` : ($('o2type').value === 'pulse'
-    ? `on pulsed oxygen, setting ${ok(deb) ? fr(deb) : '[setting]'}${o2dev() ? ` (device ${o2dev()})` : ''}, ${iface}`
-    : `on continuous oxygen at ${ok(deb) ? fr(deb) : '[flow]'} L/min ${iface}`) + ` (${src})`;
-  const aide = { aucune: 'without a walking aid', canne: 'with a walking stick', deambulateur: 'with a walking frame', rollator: 'with a rollator' }[$('aide').value];
-  const when = minSec;
-  const out = [];
-  out.push(titr() && o2m !== 'air'
-    ? `Exertional oxygen titration (6-minute walk test) performed ${o2}, ${aide}, on a ${corridor()} m corridor${departTxt()}.`
-    : `6-minute walk test performed ${o2}, ${aide}, on a ${corridor()} m corridor${departTxt()}.`);
-  if (o2m !== 'air') {
-    const rest = restSteps().map(st => `${fr(st.s)}% ${pulsed() ? `at setting ${fr(st.d)}` : `on ${fr(st.d)} L/min`}`);
-    if (rest.length) out.push(`Oxygen titration at rest: SpO2 ${rest.join(', then ')}.`);
-    if (o2changes.length) {
-      let prev = num('o2debit');
-      const parts = o2changes.map(ch => {
-        const p = air0 && prev === 0 ? `switch from room air to ${pulsed() ? `setting ${fr(ch.v)}` : `${fr(ch.v)} L/min`} at ${when(ch.t)}`
-          : `${pulsed() ? 'setting' : 'flow'} changed from ${ok(prev) ? fr(prev) : '[value]'} to ${pulsed() ? fr(ch.v) : `${fr(ch.v)} L/min`} at ${when(ch.t)}`;
-        prev = ch.v; return p;
-      });
-      out.push(`Oxygen titration during the test: ${parts.join(', then ')}.`);
-    }
-  }
-  let d = `Distance walked ${Math.round(c.dist)} m`;
-  if (c.pr) d += `, i.e. ${c.pct}% of the predicted value (${c.pr.p} m), ${c.dist < c.pr.lin ? 'below' : 'above'} the lower limit of normal (${c.pr.lin} m).`;
-  else d += ` [predicted value not calculated, age, height or weight missing].`;
-  out.push(d);
-  if (stopReason) out.push(`Test stopped at ${when(endT)} because of ${tv(stopReason)}.`);
-  if (pauses.length) out.push(`The patient made ${pauses.length === 1 ? 'one stop' : pauses.length + ' stops'} lasting ${Math.round(pauseTotal())} s in total, with the timer kept running.`);
-  else if (!stopReason) out.push('Test completed without stopping.');
-  let s = `SpO2 went from ${br(c.sRest, 'resting SpO2', '%')} at rest to ${br(c.sEnd, 'end-test SpO2', '%')} at the end of the test`;
-  if (ok(c.nadir) && ok(desat)) s += desat > 0 ? `, with a nadir of ${c.nadir}%, i.e. a desaturation of ${desat} point${desat > 1 ? 's' : ''}.` : ', without desaturation.';
-  else if (ok(c.nadir)) s += `, with a nadir of ${c.nadir}% [resting SpO2 missing].`;
-  else s += ', [nadir not entered].';
-  out.push(s);
-  let f = `Heart rate went from ${br(c.fRest, 'resting HR', '/min')} to ${br(c.fEnd, 'end-test HR', '/min')}`;
-  if (ok(c.fPeak)) f += `, with a peak of ${c.fPeak}/min${ok(c.fmt) ? `, i.e. ${Math.round(c.fPeak / c.fmt * 100)}% of predicted maximum HR` : ''}.`; else f += '.';
-  out.push(f);
-  const ta0 = taStr('ta0s', 'ta0d'), ta1 = taStr('ta1s', 'ta1d'), taR = taStr('taRs', 'taRd');
-  if (ta0 || ta1) out.push(`Blood pressure went from ${ta0 ?? '[resting BP]'} at rest to ${ta1 ?? '[end-test BP]'} at the end of the test.`);
-  const bv = id => $(id).value === '' ? null : fr(parseFloat($(id).value));
-  const bd0 = bv('borgD0'), bd1 = bv('borgD1'), bf0 = bv('borgF0'), bf1 = bv('borgF1');
-  out.push(`Borg dyspnoea from ${bd0 ?? '[rest]'} to ${bd1 ?? '[end]'}, Borg leg fatigue from ${bf0 ?? '[rest]'} to ${bf1 ?? '[end]'}.`);
-  const sy = symptoms();
-  if (sy.length) out.push(`Limiting symptom${sy.length > 1 ? 's' : ''} reported: ${sy.map(tv).join(', ')}.`);
-  if (ok(num('spo2Rec')) || ok(num('fcRec'))) out.push(`After one minute of recovery, SpO2 ${br(num('spo2Rec'), 'not recorded', '%')} and HR ${br(num('fcRec'), 'not recorded', '/min')}${taR ? `, blood pressure ${taR}` : ''}.`);
-  else if (taR) out.push(`After one minute of recovery, blood pressure ${taR}.`);
-  const taR3 = taStr('taR3s', 'taR3d');
-  if (ok(num('spo2Rec3')) || ok(num('fcRec3'))) out.push(`After three minutes of recovery, SpO2 ${br(num('spo2Rec3'), 'not recorded', '%')} and HR ${br(num('fcRec3'), 'not recorded', '/min')}${taR3 ? `, blood pressure ${taR3}` : ''}.`);
-  else if (taR3) out.push(`After three minutes of recovery, blood pressure ${taR3}.`);
-  return `${buildBriefEN(c, desat)}\n\n${out.join(' ')}`;
-}
-function buildBriefEN(c, desat) {
-  const out = [], o2 = $('o2mode').value !== 'air';
-  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-  const when = minSec;
-  if (titr() && o2) {
-    const bits = [], u = v => pulsed() ? `at setting ${fr(v)}` : `on ${fr(v)} L/min`;
-    const steps = restSteps().map(st => `${fr(st.s)}% ${u(st.d)}`);
-    if (steps.length) bits.push(`at rest, SpO2 ${steps.length > 1 ? steps.slice(0, -1).join(', ') + ' and ' + steps[steps.length - 1] : steps[0]}`);
-    const q = o2Seq(), a = q[0], next = q.slice(1);
-    if (air0 && next.length) bits.push(`during the walk, switch from room air to ${next.map(v => pulsed() ? `setting ${fr(v)}` : `${fr(v)} L/min`).join(', then to ')}`);
-    else if (next.length && ok(a)) bits.push(`during the walk, ${pulsed() ? `setting changed from position ${fr(a)} to ${next.map(fr).join(', then to ')}` : `flow changed from ${fr(a)} to ${next.map(fr).join(' L/min, then to ')} L/min`}`);
-    else if (ok(a)) bits.push(`during the walk, ${pulsed() ? `setting kept at position ${fr(a)}` : `flow kept at ${fr(a)} L/min`}`);
-    out.push(`Exertional oxygen titration${o2dev() ? ` (device ${o2dev()})` : ''}${bits.length ? ': ' + bits.join('; ') : ''}.`);
-  }
-  if (c.pr) {
-    out.push(`Distance walked ${Math.round(c.dist)} m, i.e. ${c.pct}% of the predicted value (${c.pr.p} m; LLN ${c.pr.lin} m): walking capacity ${c.dist < c.pr.lin ? 'reduced' : 'within normal limits'}.`);
-  } else if (c.dist > 0) out.push(`Distance walked ${Math.round(c.dist)} m.`);
-  if (ok(c.sRest) && ok(c.nadir)) {
-    const on = o2 && !air0 ? (o2dev() && !titr() ? ` on pulsed oxygen (device ${o2dev()})` : ' on oxygen') : '';
-    out.push(ok(desat) && desat >= 4
-      ? `Significant exertional desaturation${on}, from ${fr(c.sRest)}% at rest to a lowest value of ${fr(c.nadir)}%.`
-      : `No significant exertional desaturation${on} (SpO2 from ${fr(c.sRest)}% to ${fr(c.nadir)}%).`);
-  }
-  if (o2 && o2changes.length && !titr()) {
-    const a = num('o2debit'), b = o2At(Infinity);
-    if (ok(a) && ok(b) && a !== b) {
-      const dir = b > a ? 'increased' : 'decreased';
-      out.push(pulsed() ? `Oxygen setting ${dir} during the walk, from position ${fr(a)} to ${fr(b)}.` : `Oxygen flow ${dir} during the walk, from ${fr(a)} to ${fr(b)} L/min.`);
-    }
-  }
-  const sy = symptoms();
-  const borgEnd = id => $(id).value === '' ? '' : `, rated ${fr(parseFloat($(id).value))} out of 10 at the end of the test`;
-  if (sy.includes('dyspnée')) out.push(`Limiting dyspnoea${borgEnd('borgD1')}.`);
-  if (sy.includes('fatigue des membres inférieurs')) out.push(`Limiting leg fatigue${borgEnd('borgF1')}.`);
-  const other = sy.filter(v => v !== 'dyspnée' && v !== 'fatigue des membres inférieurs');
-  if (other.length) out.push(`Limiting symptom${other.length > 1 ? 's' : ''}: ${other.map(tv).join(', ')}.`);
-  const hemo = [];
-  if (ok(c.fRest) && ok(c.fEnd)) hemo.push(`heart rate from ${fr(c.fRest)} to ${fr(c.fEnd)}/min${ok(c.fPeak) && ok(c.fmt) ? ` (${c.fPeak > c.fEnd ? `peak ${fr(c.fPeak)}/min, ` : ''}${Math.round(c.fPeak / c.fmt * 100)}% of predicted maximum HR)` : ''}`);
-  const ta0 = taStr('ta0s', 'ta0d'), ta1 = taStr('ta1s', 'ta1d');
-  if (ta0 && ta1) hemo.push(`blood pressure from ${ta0.replace(' mmHg', '')} to ${ta1}`);
-  if (hemo.length) out.push(`${cap(hemo.join(', '))}.`);
-  const fin = [];
-  if (stopReason) fin.push(`test stopped at ${when(endT)} because of ${tv(stopReason)}`);
-  if (pauses.length) fin.push(pauses.length === 1 ? `one stop of ${Math.round(pauseTotal())} s` : `${pauses.length} stops, ${Math.round(pauseTotal())} s in total`);
-  const rec = num('spo2Rec'), rec3 = num('spo2Rec3'), at = v => ok(c.sEnd) && v > c.sEnd ? 'back up to' : 'at';
-  if (ok(rec) && ok(rec3)) fin.push(`SpO2 ${at(rec)} ${fr(rec)}% after one minute and ${fr(rec3)}% after three minutes of recovery`);
-  else if (ok(rec)) fin.push(`SpO2 ${at(rec)} ${fr(rec)}% after one minute of recovery`);
-  else if (ok(rec3)) fin.push(`SpO2 ${at(rec3)} ${fr(rec3)}% after three minutes of recovery`);
-  if (fin.length) out.push(`${cap(fin.join('; '))}.`);
-  return out.join(' ');
-}
+  /* ---------- Calculs : noyau calc() du premier bloc ---------- */
+  var compute = function compute() {
+    return K;
+  };
 
-// Caractères interdits en XML 1.0 (contrôles collés depuis un autre logiciel, etc.) retirés : sinon Word refuse le fichier.
-const xesc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const utf8 = s => new TextEncoder().encode(s);
-const pad2 = n => String(n).padStart(2, '0');
-
-const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_TABLE[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-function zip(files) {
-  const parts = [], central = []; let off = 0;
-  for (const f of files) {
-    const name = utf8(f.name), crc = crc32(f.data), n = f.data.length;
-    const h = new DataView(new ArrayBuffer(30));
-    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
-    h.setUint16(12, 0x21, true); // 1er janvier 1980 : la date n'a pas d'importance
-    h.setUint32(14, crc, true); h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, name.length, true);
-    parts.push(new Uint8Array(h.buffer), name, f.data);
-    const c = new DataView(new ArrayBuffer(46));
-    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
-    c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, n, true); c.setUint32(24, n, true);
-    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
-    central.push(new Uint8Array(c.buffer), name);
-    off += 30 + name.length + n;
-  }
-  const cdSize = central.reduce((a, p) => a + p.length, 0);
-  const e = new DataView(new ArrayBuffer(22));
-  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
-  e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
-  const all = [...parts, ...central, new Uint8Array(e.buffer)];
-  const out = new Uint8Array(all.reduce((a, p) => a + p.length, 0));
-  let p = 0; for (const a of all) { out.set(a, p); p += a.length; }
-  return out;
-}
-
-// Courbes : le SVG de l'écran, passé en noir et gris pour l'impression, rendu en PNG.
-const PRINT = { '--band': '#e0e0e0', '--rec': '#f2f2f2', '--ink': '#000000', '--spo2': '#000000', '--fc': '#000000', '--line': '#d9d9d9', '--muted': '#595959', '--alert': '#808080', '--surface': '#ffffff', '--f-num': 'Arial, Helvetica, sans-serif' };
-function svgPng(markup, cw = 960, ch = 390) {
-  return new Promise(resolve => {
-    const xml = markup.replace(/var\((--[\w-]+)\)/g, (m, v) => PRINT[v] || '#000000')
-      .replace('<svg ', `<svg font-family="${PRINT['--f-num']}" `);
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
-        const g = cv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, cw, ch); g.drawImage(img, 0, 0, cw, ch);
-        cv.toBlob(b => b ? b.arrayBuffer().then(a => resolve(new Uint8Array(a)), () => resolve(null)) : resolve(null), 'image/png');
-      } catch (e) { resolve(null); }
+  /* ---------- Texte du courrier ---------- */
+  function buildText(c, desat) {
+    if (EN) return buildTextEN(c, desat);
+    var F = sex === 'F',
+      Sj = F ? 'La patiente' : 'Le patient';
+    var m = function m(v) {
+      return ok(v) ? v : null;
     };
-    img.onerror = () => resolve(null);
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
-  });
-}
+    var br = function br(v, label) {
+      var unit = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+      return m(v) != null ? fr(v) + unit : "[".concat(label, "]");
+    };
+    var o2m = $('o2mode').value,
+      deb = num('o2debit');
+    var iface = {
+      lunettes: 'aux lunettes',
+      masque: 'au masque',
+      autre: '[interface]'
+    }[o2m];
+    var lePat = F ? 'la patiente' : 'le patient';
+    var src = {
+      porte: "source port\xE9e par ".concat(lePat),
+      chariot: "chariot pouss\xE9 par ".concat(lePat),
+      operateur: "source portée par l'opérateur"
+    }[$('o2src').value];
+    var o2 = o2m === 'air' ? 'sous air ambiant' : air0 ? "sous air ambiant au d\xE9part, puis sous oxyg\xE8ne en d\xE9bit ".concat($('o2type').value === 'pulse' ? "puls\xE9".concat(o2dev() ? " (dispositif ".concat(o2dev(), ")") : '') : 'continu', " ").concat(iface, " (").concat(src, ")") : ($('o2type').value === 'pulse' ? "sous oxyg\xE8ne en d\xE9bit puls\xE9, r\xE9glage ".concat(ok(deb) ? fr(deb) : '[réglage]').concat(o2dev() ? " (dispositif ".concat(o2dev(), ")") : '', ", ").concat(iface) : "sous oxyg\xE8ne en d\xE9bit continu \xE0 ".concat(ok(deb) ? fr(deb) : '[débit]', " L/min ").concat(iface)) + " (".concat(src, ")");
+    var aide = {
+      aucune: 'sans aide à la marche',
+      canne: 'avec une canne',
+      deambulateur: 'avec un déambulateur',
+      rollator: 'avec un rollator'
+    }[$('aide').value];
+    var out = [];
+    out.push(titr() && o2m !== 'air' ? "Titration de l'oxyg\xE8ne \xE0 l'effort (test de marche de 6 minutes) r\xE9alis\xE9e ".concat(o2, ", ").concat(aide, ", sur un couloir de ").concat(corridor(), " m").concat(departTxt(), ".") : "Test de marche de 6 minutes r\xE9alis\xE9 ".concat(o2, ", ").concat(aide, ", sur un couloir de ").concat(corridor(), " m").concat(departTxt(), "."));
+    if (o2m !== 'air') {
+      var rest = restSteps().map(function (st) {
+        return "".concat(fr(st.s), " % ").concat(pulsed() ? "au r\xE9glage ".concat(fr(st.d)) : "sous ".concat(fr(st.d), " L/min"));
+      });
+      if (rest.length) out.push("Titration en oxyg\xE8ne au repos : SpO2 \xE0 ".concat(rest.join(', puis '), "."));
+      if (o2changes.length) {
+        var prev = num('o2debit');
+        var parts = o2changes.map(function (ch) {
+          var when = minSec(ch.t);
+          var p = air0 && prev === 0 ? "passage de l'air ambiant ".concat(pulsed() ? "au r\xE9glage ".concat(fr(ch.v)) : "\xE0 ".concat(fr(ch.v), " L/min"), " \xE0 ").concat(when) : "".concat(pulsed() ? 'réglage porté' : 'débit porté', " de ").concat(ok(prev) ? fr(prev) : '[valeur]', " \xE0 ").concat(pulsed() ? fr(ch.v) : "".concat(fr(ch.v), " L/min"), " \xE0 ").concat(when);
+          prev = ch.v;
+          return p;
+        });
+        out.push("Titration en oxyg\xE8ne au cours du test : ".concat(parts.join(', puis '), "."));
+      }
+    }
+    var d = "Distance parcourue de ".concat(Math.round(c.dist), " m");
+    if (c.pr) d += ", soit ".concat(c.pct, " % de la valeur th\xE9orique (").concat(c.pr.p, " m), ").concat(c.dist < c.pr.lin ? 'en dessous' : 'au-dessus', " de la limite inf\xE9rieure de la normale (").concat(c.pr.lin, " m).");else d += " [valeur th\xE9orique non calcul\xE9e, \xE2ge, taille ou poids manquant].";
+    out.push(d);
+    if (stopReason) out.push("Test interrompu \xE0 ".concat(minSec(endT), " pour ").concat(stopReason, "."));
+    if (pauses.length) out.push("".concat(Sj, " a marqu\xE9 ").concat(pauses.length === 1 ? 'un arrêt' : pauses.length + ' arrêts', " d'une dur\xE9e totale de ").concat(Math.round(pauseTotal()), " s, chronom\xE8tre maintenu."));else if (!stopReason) out.push('Test mené à son terme sans arrêt.');
+    var s = "La SpO2 passe de ".concat(br(c.sRest, 'SpO2 de repos', ' %'), " au repos \xE0 ").concat(br(c.sEnd, 'SpO2 de fin', ' %'), " en fin de test");
+    if (ok(c.nadir) && ok(desat)) s += desat > 0 ? ", avec un nadir \xE0 ".concat(c.nadir, " %, soit une d\xE9saturation de ").concat(desat, " point").concat(desat > 1 ? 's' : '', ".") : ', sans désaturation.';else if (ok(c.nadir)) s += ", avec un nadir \xE0 ".concat(c.nadir, " % [SpO2 de repos manquante].");else s += ', [nadir non renseigné].';
+    out.push(s);
+    var f = "La fr\xE9quence cardiaque passe de ".concat(br(c.fRest, 'FC de repos', '/min'), " \xE0 ").concat(br(c.fEnd, 'FC de fin', '/min'));
+    if (ok(c.fPeak)) f += ", avec un pic \xE0 ".concat(c.fPeak, "/min").concat(ok(c.fmt) ? ", soit ".concat(Math.round(c.fPeak / c.fmt * 100), " % de la FMT th\xE9orique") : '', ".");else f += '.';
+    out.push(f);
+    var ta0 = taStr('ta0s', 'ta0d'),
+      ta1 = taStr('ta1s', 'ta1d'),
+      taR = taStr('taRs', 'taRd');
+    if (ta0 || ta1) out.push("La pression art\xE9rielle passe de ".concat(ta0 !== null && ta0 !== void 0 ? ta0 : '[TA de repos]', " au repos \xE0 ").concat(ta1 !== null && ta1 !== void 0 ? ta1 : '[TA de fin]', " en fin de test."));
+    var bv = function bv(id) {
+      return $(id).value === '' ? null : fr(parseFloat($(id).value));
+    };
+    var bd0 = bv('borgD0'),
+      bd1 = bv('borgD1'),
+      bf0 = bv('borgF0'),
+      bf1 = bv('borgF1');
+    out.push("Borg dyspn\xE9e de ".concat(bd0 !== null && bd0 !== void 0 ? bd0 : '[repos]', " \xE0 ").concat(bd1 !== null && bd1 !== void 0 ? bd1 : '[fin]', ", Borg fatigue des membres inf\xE9rieurs de ").concat(bf0 !== null && bf0 !== void 0 ? bf0 : '[repos]', " \xE0 ").concat(bf1 !== null && bf1 !== void 0 ? bf1 : '[fin]', "."));
+    var sy = symptoms();
+    if (sy.length) out.push("Sympt\xF4me".concat(sy.length > 1 ? 's' : '', " limitant").concat(sy.length > 1 ? 's' : '', " rapport\xE9").concat(sy.length > 1 ? 's' : '', " : ").concat(sy.join(', '), "."));
+    if (ok(num('spo2Rec')) || ok(num('fcRec'))) out.push("Apr\xE8s une minute de r\xE9cup\xE9ration, SpO2 \xE0 ".concat(br(num('spo2Rec'), 'non relevée', ' %'), " et FC \xE0 ").concat(br(num('fcRec'), 'non relevée', '/min')).concat(taR ? ", pression art\xE9rielle \xE0 ".concat(taR) : '', "."));else if (taR) out.push("Apr\xE8s une minute de r\xE9cup\xE9ration, pression art\xE9rielle \xE0 ".concat(taR, "."));
+    var taR3 = taStr('taR3s', 'taR3d');
+    if (ok(num('spo2Rec3')) || ok(num('fcRec3'))) out.push("Apr\xE8s trois minutes de r\xE9cup\xE9ration, SpO2 \xE0 ".concat(br(num('spo2Rec3'), 'non relevée', ' %'), " et FC \xE0 ").concat(br(num('fcRec3'), 'non relevée', '/min')).concat(taR3 ? ", pression art\xE9rielle \xE0 ".concat(taR3) : '', "."));else if (taR3) out.push("Apr\xE8s trois minutes de r\xE9cup\xE9ration, pression art\xE9rielle \xE0 ".concat(taR3, "."));
+    // Le texte commence par la synthèse brève ; la synthèse détaillée suit, après une ligne vide.
+    return "".concat(buildBrief(c, desat), "\n\n").concat(out.join(' '));
+  }
 
-// Briques WordprocessingML (unités : twips pour la mise en page, EMU pour les images).
-// Mise en forme de compte rendu : noir et gris uniquement, tableaux à filets horizontaux.
-const tw = mm => Math.round(mm * 56.693), emu = mm => Math.round(mm * 36000);
-const PAGE_W = 11906, MARGIN = 1134, BODY_W = PAGE_W - 2 * MARGIN;
-const GREY = '595959';
-const run = (t, o = {}) => `<w:r><w:rPr>${o.b ? '<w:b/>' : ''}${o.i ? '<w:i/>' : ''}${o.color ? `<w:color w:val="${o.color}"/>` : ''}${o.sz ? `<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>` : ''}</w:rPr><w:t xml:space="preserve">${xesc(EN ? pctEN(t) : t)}</w:t></w:r>`;
-const para = (runs, o = {}) => `<w:p><w:pPr>${o.keep ? '<w:keepNext/>' : ''}${o.pageBreak ? '<w:pageBreakBefore/>' : ''}${o.rule ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/></w:pBdr>' : ''}<w:spacing w:before="${o.before ?? 0}" w:after="${o.after ?? 80}"/>${o.jc ? `<w:jc w:val="${o.jc}"/>` : ''}</w:pPr>${[].concat(runs).join('')}</w:p>`;
-const P = (t, o = {}) => para(run(t, o), o);
-const H = t => para(run(t, { b: true, sz: 21 }), { before: 260, after: 100, keep: true, rule: true });
-const SIDES = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'];
-const RULES = `<w:tblBorders>${SIDES.map(s => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('')}</w:tblBorders>`;
-const NOBORDER = `<w:tblBorders>${SIDES.map(s => `<w:${s} w:val="nil"/>`).join('')}</w:tblBorders>`;
-const HEADRULE = '<w:tcBorders><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/></w:tcBorders>';
-const cell = (content, w, o = {}) => `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.borders || ''}${o.vAlign ? `<w:vAlign w:val="${o.vAlign}"/>` : ''}</w:tcPr>${content || '<w:p/>'}</w:tc>`;
-const tr = (cells, o = {}) => `<w:tr>${o.h || o.hdr ? `<w:trPr><w:cantSplit/>${o.h ? `<w:trHeight w:val="${o.h}" w:hRule="${o.hRule || 'exact'}"/>` : ''}${o.hdr ? '<w:tblHeader/>' : ''}</w:trPr>` : '<w:trPr><w:cantSplit/></w:trPr>'}${cells.join('')}</w:tr>`;
-const tbl = (rows, widths, o = {}) => `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a, b) => a + b, 0)}" w:type="dxa"/>${o.borders ?? RULES}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.join('')}</w:tbl>`;
-const cols = fr => { const w = fr.map(f => Math.round(f * BODY_W)); w[w.length - 1] += BODY_W - w.reduce((a, b) => a + b, 0); return w; };
-// Tableau à filets : ligne d'en-tête en gras soulignée, lignes de données séparées par un filet gris.
-const ruled = (head, rows, widths) => tbl([
-  tr(head.map((t, i) => cell(P(t, { b: true, after: 0 }), widths[i], { borders: HEADRULE })), { hdr: true }),
-  ...rows.map(r => tr(r.map((t, i) => cell(P(t, { after: 0 }), widths[i]))))
-], widths);
-const picture = (n, wmm, hmm) => `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${emu(wmm)}" cy="${emu(hmm)}"/><wp:docPr id="${n}" name="Figure ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="figure${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${emu(wmm)}" cy="${emu(hmm)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
-const field = code => `<w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:instrText xml:space="preserve"> ${code} </w:instrText></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`;
+  /* ---------- Synthèse brève : quelques phrases en clair, envoyables sans retouche ---------- */
+  // Règles validées par Allan (4 octobre 2026) : désaturation significative = baisse d'au moins 4 points
+  // entre le repos et le nadir ; symptômes mentionnés seulement s'ils sont limitants ; FC et TA décrites
+  // sans jugement ; distance « dans les limites de la normale » si elle atteint la limite inférieure.
+  // Une donnée manquante supprime la phrase qui en dépend (pas de crochets ici).
+  function buildBrief(c, desat) {
+    if (EN) return buildBriefEN(c, desat);
+    var out = [],
+      o2 = $('o2mode').value !== 'air';
+    var cap = function cap(t) {
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    };
+    if (titr() && o2) {
+      var bits = [],
+        u = function u(v) {
+          return pulsed() ? "au r\xE9glage ".concat(fr(v)) : "sous ".concat(fr(v), " L/min");
+        };
+      var steps = restSteps().map(function (st) {
+        return "".concat(fr(st.s), " % ").concat(u(st.d));
+      });
+      if (steps.length) bits.push("au repos, SpO2 \xE0 ".concat(steps.length > 1 ? steps.slice(0, -1).join(', ') + ' et ' + steps[steps.length - 1] : steps[0]));
+      var q = o2Seq(),
+        a = q[0],
+        next = q.slice(1);
+      if (air0 && next.length) bits.push("pendant la marche, passage de l'air ambiant ".concat(next.map(function (v) {
+        return pulsed() ? "au r\xE9glage ".concat(fr(v)) : "\xE0 ".concat(fr(v), " L/min");
+      }).join(', puis ')));else if (next.length && ok(a)) bits.push("pendant la marche, ".concat(pulsed() ? "r\xE9glage port\xE9 de la position ".concat(fr(a), " \xE0 ").concat(next.map(fr).join(', puis à ')) : "d\xE9bit port\xE9 de ".concat(fr(a), " \xE0 ").concat(next.map(fr).join(' L/min, puis à '), " L/min")));else if (ok(a)) bits.push("pendant la marche, ".concat(pulsed() ? "r\xE9glage maintenu \xE0 la position ".concat(fr(a)) : "d\xE9bit maintenu \xE0 ".concat(fr(a), " L/min")));
+      out.push("Titration de l'oxyg\xE8ne \xE0 l'effort".concat(o2dev() ? " (dispositif ".concat(o2dev(), ")") : '').concat(bits.length ? ' : ' + bits.join(' ; ') : '', "."));
+    }
+    if (c.pr) {
+      out.push("Distance parcourue de ".concat(Math.round(c.dist), " m, soit ").concat(c.pct, " % de la valeur th\xE9orique (").concat(c.pr.p, " m ; LIN ").concat(c.pr.lin, " m) : capacit\xE9 de marche ").concat(c.dist < c.pr.lin ? 'diminuée' : 'dans les limites de la normale', "."));
+    } else if (c.dist > 0) out.push("Distance parcourue de ".concat(Math.round(c.dist), " m."));
+    if (ok(c.sRest) && ok(c.nadir)) {
+      var sous = o2 && !air0 ? o2dev() && !titr() ? " sous oxyg\xE8ne puls\xE9 (dispositif ".concat(o2dev(), ")") : ' sous oxygène' : '';
+      out.push(ok(desat) && desat >= 4 ? "D\xE9saturation significative \xE0 l'effort".concat(sous, ", de ").concat(fr(c.sRest), " % au repos \xE0 ").concat(fr(c.nadir), " % au plus bas.") : "Pas de d\xE9saturation significative \xE0 l'effort".concat(sous, " (SpO2 de ").concat(fr(c.sRest), " % \xE0 ").concat(fr(c.nadir), " %)."));
+    }
+    if (o2 && o2changes.length && !titr()) {
+      var _a = num('o2debit'),
+        b = o2At(Infinity);
+      if (ok(_a) && ok(b) && _a !== b) {
+        var sens = b > _a ? 'augmenté' : 'diminué';
+        out.push(pulsed() ? "R\xE9glage d'oxyg\xE8ne ".concat(sens, " pendant la marche, de la position ").concat(fr(_a), " \xE0 ").concat(fr(b), ".") : "D\xE9bit d'oxyg\xE8ne ".concat(sens, " pendant la marche, de ").concat(fr(_a), " \xE0 ").concat(fr(b), " L/min."));
+      }
+    }
+    var sy = symptoms();
+    var borgEnd = function borgEnd(id) {
+      return $(id).value === '' ? '' : ", cot\xE9e ".concat(fr(parseFloat($(id).value)), " sur 10 en fin de test");
+    };
+    if (sy.indexOf('dyspnée') >= 0) out.push("Dyspn\xE9e limitante".concat(borgEnd('borgD1'), "."));
+    if (sy.indexOf('fatigue des membres inférieurs') >= 0) out.push("Fatigue des membres inf\xE9rieurs limitante".concat(borgEnd('borgF1'), "."));
+    var other = sy.filter(function (v) {
+      return v !== 'dyspnée' && v !== 'fatigue des membres inférieurs';
+    });
+    if (other.length) out.push("Sympt\xF4me".concat(other.length > 1 ? 's' : '', " limitant").concat(other.length > 1 ? 's' : '', " : ").concat(other.join(', '), "."));
+    var hemo = [];
+    // Le % de la FMT est celui de la FC pic : quand le pic dépasse la FC de fin, il est nommé.
+    if (ok(c.fRest) && ok(c.fEnd)) hemo.push("fr\xE9quence cardiaque de ".concat(fr(c.fRest), " \xE0 ").concat(fr(c.fEnd), "/min").concat(ok(c.fPeak) && ok(c.fmt) ? " (".concat(c.fPeak > c.fEnd ? "pic \xE0 ".concat(fr(c.fPeak), "/min, ") : '').concat(Math.round(c.fPeak / c.fmt * 100), " % de la FMT th\xE9orique)") : ''));
+    var ta0 = taStr('ta0s', 'ta0d'),
+      ta1 = taStr('ta1s', 'ta1d');
+    if (ta0 && ta1) hemo.push("pression art\xE9rielle de ".concat(ta0.replace(' mmHg', ''), " \xE0 ").concat(ta1));
+    if (hemo.length) out.push("".concat(cap(hemo.join(', ')), "."));
+    var fin = [];
+    if (stopReason) fin.push("test interrompu \xE0 ".concat(minSec(endT), " pour ").concat(stopReason));
+    if (pauses.length) fin.push(pauses.length === 1 ? "un arr\xEAt de ".concat(Math.round(pauseTotal()), " s") : "".concat(pauses.length, " arr\xEAts, ").concat(Math.round(pauseTotal()), " s au total"));
+    var rec = num('spo2Rec'),
+      rec3 = num('spo2Rec3'),
+      up = function up(v) {
+        return ok(c.sEnd) && v > c.sEnd ? 'remontée ' : '';
+      };
+    if (ok(rec) && ok(rec3)) fin.push("SpO2 ".concat(up(rec), "\xE0 ").concat(fr(rec), " % apr\xE8s une minute et \xE0 ").concat(fr(rec3), " % apr\xE8s trois minutes de r\xE9cup\xE9ration"));else if (ok(rec)) fin.push("SpO2 ".concat(up(rec), "\xE0 ").concat(fr(rec), " % apr\xE8s une minute de r\xE9cup\xE9ration"));else if (ok(rec3)) fin.push("SpO2 ".concat(up(rec3), "\xE0 ").concat(fr(rec3), " % apr\xE8s trois minutes de r\xE9cup\xE9ration"));
+    if (fin.length) out.push("".concat(cap(fin.join(' ; ')), "."));
+    return out.join(' ');
+  }
 
+  /* ---------- English summaries (same rules as the French ones above) ---------- */
+  function buildTextEN(c, desat) {
+    var m = function m(v) {
+      return ok(v) ? v : null;
+    };
+    var br = function br(v, label) {
+      var unit = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+      return m(v) != null ? fr(v) + unit : "[".concat(label, "]");
+    };
+    var o2m = $('o2mode').value,
+      deb = num('o2debit');
+    var iface = {
+      lunettes: 'via nasal cannula',
+      masque: 'via mask',
+      autre: '[interface]'
+    }[o2m];
+    var src = {
+      porte: 'source carried by the patient',
+      chariot: 'trolley pushed by the patient',
+      operateur: 'source carried by the assessor'
+    }[$('o2src').value];
+    var o2 = o2m === 'air' ? 'on room air' : air0 ? "on room air at the start, then on ".concat($('o2type').value === 'pulse' ? "pulsed oxygen".concat(o2dev() ? " (device ".concat(o2dev(), ")") : '') : 'continuous oxygen', " ").concat(iface, " (").concat(src, ")") : ($('o2type').value === 'pulse' ? "on pulsed oxygen, setting ".concat(ok(deb) ? fr(deb) : '[setting]').concat(o2dev() ? " (device ".concat(o2dev(), ")") : '', ", ").concat(iface) : "on continuous oxygen at ".concat(ok(deb) ? fr(deb) : '[flow]', " L/min ").concat(iface)) + " (".concat(src, ")");
+    var aide = {
+      aucune: 'without a walking aid',
+      canne: 'with a walking stick',
+      deambulateur: 'with a walking frame',
+      rollator: 'with a rollator'
+    }[$('aide').value];
+    var when = minSec;
+    var out = [];
+    out.push(titr() && o2m !== 'air' ? "Exertional oxygen titration (6-minute walk test) performed ".concat(o2, ", ").concat(aide, ", on a ").concat(corridor(), " m corridor").concat(departTxt(), ".") : "6-minute walk test performed ".concat(o2, ", ").concat(aide, ", on a ").concat(corridor(), " m corridor").concat(departTxt(), "."));
+    if (o2m !== 'air') {
+      var rest = restSteps().map(function (st) {
+        return "".concat(fr(st.s), "% ").concat(pulsed() ? "at setting ".concat(fr(st.d)) : "on ".concat(fr(st.d), " L/min"));
+      });
+      if (rest.length) out.push("Oxygen titration at rest: SpO2 ".concat(rest.join(', then '), "."));
+      if (o2changes.length) {
+        var prev = num('o2debit');
+        var parts = o2changes.map(function (ch) {
+          var p = air0 && prev === 0 ? "switch from room air to ".concat(pulsed() ? "setting ".concat(fr(ch.v)) : "".concat(fr(ch.v), " L/min"), " at ").concat(when(ch.t)) : "".concat(pulsed() ? 'setting' : 'flow', " changed from ").concat(ok(prev) ? fr(prev) : '[value]', " to ").concat(pulsed() ? fr(ch.v) : "".concat(fr(ch.v), " L/min"), " at ").concat(when(ch.t));
+          prev = ch.v;
+          return p;
+        });
+        out.push("Oxygen titration during the test: ".concat(parts.join(', then '), "."));
+      }
+    }
+    var d = "Distance walked ".concat(Math.round(c.dist), " m");
+    if (c.pr) d += ", i.e. ".concat(c.pct, "% of the predicted value (").concat(c.pr.p, " m), ").concat(c.dist < c.pr.lin ? 'below' : 'above', " the lower limit of normal (").concat(c.pr.lin, " m).");else d += " [predicted value not calculated, age, height or weight missing].";
+    out.push(d);
+    if (stopReason) out.push("Test stopped at ".concat(when(endT), " because of ").concat(tv(stopReason), "."));
+    if (pauses.length) out.push("The patient made ".concat(pauses.length === 1 ? 'one stop' : pauses.length + ' stops', " lasting ").concat(Math.round(pauseTotal()), " s in total, with the timer kept running."));else if (!stopReason) out.push('Test completed without stopping.');
+    var s = "SpO2 went from ".concat(br(c.sRest, 'resting SpO2', '%'), " at rest to ").concat(br(c.sEnd, 'end-test SpO2', '%'), " at the end of the test");
+    if (ok(c.nadir) && ok(desat)) s += desat > 0 ? ", with a nadir of ".concat(c.nadir, "%, i.e. a desaturation of ").concat(desat, " point").concat(desat > 1 ? 's' : '', ".") : ', without desaturation.';else if (ok(c.nadir)) s += ", with a nadir of ".concat(c.nadir, "% [resting SpO2 missing].");else s += ', [nadir not entered].';
+    out.push(s);
+    var f = "Heart rate went from ".concat(br(c.fRest, 'resting HR', '/min'), " to ").concat(br(c.fEnd, 'end-test HR', '/min'));
+    if (ok(c.fPeak)) f += ", with a peak of ".concat(c.fPeak, "/min").concat(ok(c.fmt) ? ", i.e. ".concat(Math.round(c.fPeak / c.fmt * 100), "% of predicted maximum HR") : '', ".");else f += '.';
+    out.push(f);
+    var ta0 = taStr('ta0s', 'ta0d'),
+      ta1 = taStr('ta1s', 'ta1d'),
+      taR = taStr('taRs', 'taRd');
+    if (ta0 || ta1) out.push("Blood pressure went from ".concat(ta0 !== null && ta0 !== void 0 ? ta0 : '[resting BP]', " at rest to ").concat(ta1 !== null && ta1 !== void 0 ? ta1 : '[end-test BP]', " at the end of the test."));
+    var bv = function bv(id) {
+      return $(id).value === '' ? null : fr(parseFloat($(id).value));
+    };
+    var bd0 = bv('borgD0'),
+      bd1 = bv('borgD1'),
+      bf0 = bv('borgF0'),
+      bf1 = bv('borgF1');
+    out.push("Borg dyspnoea from ".concat(bd0 !== null && bd0 !== void 0 ? bd0 : '[rest]', " to ").concat(bd1 !== null && bd1 !== void 0 ? bd1 : '[end]', ", Borg leg fatigue from ").concat(bf0 !== null && bf0 !== void 0 ? bf0 : '[rest]', " to ").concat(bf1 !== null && bf1 !== void 0 ? bf1 : '[end]', "."));
+    var sy = symptoms();
+    if (sy.length) out.push("Limiting symptom".concat(sy.length > 1 ? 's' : '', " reported: ").concat(sy.map(tv).join(', '), "."));
+    if (ok(num('spo2Rec')) || ok(num('fcRec'))) out.push("After one minute of recovery, SpO2 ".concat(br(num('spo2Rec'), 'not recorded', '%'), " and HR ").concat(br(num('fcRec'), 'not recorded', '/min')).concat(taR ? ", blood pressure ".concat(taR) : '', "."));else if (taR) out.push("After one minute of recovery, blood pressure ".concat(taR, "."));
+    var taR3 = taStr('taR3s', 'taR3d');
+    if (ok(num('spo2Rec3')) || ok(num('fcRec3'))) out.push("After three minutes of recovery, SpO2 ".concat(br(num('spo2Rec3'), 'not recorded', '%'), " and HR ").concat(br(num('fcRec3'), 'not recorded', '/min')).concat(taR3 ? ", blood pressure ".concat(taR3) : '', "."));else if (taR3) out.push("After three minutes of recovery, blood pressure ".concat(taR3, "."));
+    return "".concat(buildBriefEN(c, desat), "\n\n").concat(out.join(' '));
+  }
+  function buildBriefEN(c, desat) {
+    var out = [],
+      o2 = $('o2mode').value !== 'air';
+    var cap = function cap(t) {
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    };
+    var when = minSec;
+    if (titr() && o2) {
+      var bits = [],
+        u = function u(v) {
+          return pulsed() ? "at setting ".concat(fr(v)) : "on ".concat(fr(v), " L/min");
+        };
+      var steps = restSteps().map(function (st) {
+        return "".concat(fr(st.s), "% ").concat(u(st.d));
+      });
+      if (steps.length) bits.push("at rest, SpO2 ".concat(steps.length > 1 ? steps.slice(0, -1).join(', ') + ' and ' + steps[steps.length - 1] : steps[0]));
+      var q = o2Seq(),
+        a = q[0],
+        next = q.slice(1);
+      if (air0 && next.length) bits.push("during the walk, switch from room air to ".concat(next.map(function (v) {
+        return pulsed() ? "setting ".concat(fr(v)) : "".concat(fr(v), " L/min");
+      }).join(', then to ')));else if (next.length && ok(a)) bits.push("during the walk, ".concat(pulsed() ? "setting changed from position ".concat(fr(a), " to ").concat(next.map(fr).join(', then to ')) : "flow changed from ".concat(fr(a), " to ").concat(next.map(fr).join(' L/min, then to '), " L/min")));else if (ok(a)) bits.push("during the walk, ".concat(pulsed() ? "setting kept at position ".concat(fr(a)) : "flow kept at ".concat(fr(a), " L/min")));
+      out.push("Exertional oxygen titration".concat(o2dev() ? " (device ".concat(o2dev(), ")") : '').concat(bits.length ? ': ' + bits.join('; ') : '', "."));
+    }
+    if (c.pr) {
+      out.push("Distance walked ".concat(Math.round(c.dist), " m, i.e. ").concat(c.pct, "% of the predicted value (").concat(c.pr.p, " m; LLN ").concat(c.pr.lin, " m): walking capacity ").concat(c.dist < c.pr.lin ? 'reduced' : 'within normal limits', "."));
+    } else if (c.dist > 0) out.push("Distance walked ".concat(Math.round(c.dist), " m."));
+    if (ok(c.sRest) && ok(c.nadir)) {
+      var on = o2 && !air0 ? o2dev() && !titr() ? " on pulsed oxygen (device ".concat(o2dev(), ")") : ' on oxygen' : '';
+      out.push(ok(desat) && desat >= 4 ? "Significant exertional desaturation".concat(on, ", from ").concat(fr(c.sRest), "% at rest to a lowest value of ").concat(fr(c.nadir), "%.") : "No significant exertional desaturation".concat(on, " (SpO2 from ").concat(fr(c.sRest), "% to ").concat(fr(c.nadir), "%)."));
+    }
+    if (o2 && o2changes.length && !titr()) {
+      var _a2 = num('o2debit'),
+        b = o2At(Infinity);
+      if (ok(_a2) && ok(b) && _a2 !== b) {
+        var dir = b > _a2 ? 'increased' : 'decreased';
+        out.push(pulsed() ? "Oxygen setting ".concat(dir, " during the walk, from position ").concat(fr(_a2), " to ").concat(fr(b), ".") : "Oxygen flow ".concat(dir, " during the walk, from ").concat(fr(_a2), " to ").concat(fr(b), " L/min."));
+      }
+    }
+    var sy = symptoms();
+    var borgEnd = function borgEnd(id) {
+      return $(id).value === '' ? '' : ", rated ".concat(fr(parseFloat($(id).value)), " out of 10 at the end of the test");
+    };
+    if (sy.indexOf('dyspnée') >= 0) out.push("Limiting dyspnoea".concat(borgEnd('borgD1'), "."));
+    if (sy.indexOf('fatigue des membres inférieurs') >= 0) out.push("Limiting leg fatigue".concat(borgEnd('borgF1'), "."));
+    var other = sy.filter(function (v) {
+      return v !== 'dyspnée' && v !== 'fatigue des membres inférieurs';
+    });
+    if (other.length) out.push("Limiting symptom".concat(other.length > 1 ? 's' : '', ": ").concat(other.map(tv).join(', '), "."));
+    var hemo = [];
+    if (ok(c.fRest) && ok(c.fEnd)) hemo.push("heart rate from ".concat(fr(c.fRest), " to ").concat(fr(c.fEnd), "/min").concat(ok(c.fPeak) && ok(c.fmt) ? " (".concat(c.fPeak > c.fEnd ? "peak ".concat(fr(c.fPeak), "/min, ") : '').concat(Math.round(c.fPeak / c.fmt * 100), "% of predicted maximum HR)") : ''));
+    var ta0 = taStr('ta0s', 'ta0d'),
+      ta1 = taStr('ta1s', 'ta1d');
+    if (ta0 && ta1) hemo.push("blood pressure from ".concat(ta0.replace(' mmHg', ''), " to ").concat(ta1));
+    if (hemo.length) out.push("".concat(cap(hemo.join(', ')), "."));
+    var fin = [];
+    if (stopReason) fin.push("test stopped at ".concat(when(endT), " because of ").concat(tv(stopReason)));
+    if (pauses.length) fin.push(pauses.length === 1 ? "one stop of ".concat(Math.round(pauseTotal()), " s") : "".concat(pauses.length, " stops, ").concat(Math.round(pauseTotal()), " s in total"));
+    var rec = num('spo2Rec'),
+      rec3 = num('spo2Rec3'),
+      at = function at(v) {
+        return ok(c.sEnd) && v > c.sEnd ? 'back up to' : 'at';
+      };
+    if (ok(rec) && ok(rec3)) fin.push("SpO2 ".concat(at(rec), " ").concat(fr(rec), "% after one minute and ").concat(fr(rec3), "% after three minutes of recovery"));else if (ok(rec)) fin.push("SpO2 ".concat(at(rec), " ").concat(fr(rec), "% after one minute of recovery"));else if (ok(rec3)) fin.push("SpO2 ".concat(at(rec3), " ").concat(fr(rec3), "% after three minutes of recovery"));
+    if (fin.length) out.push("".concat(cap(fin.join('; ')), "."));
+    return out.join(' ');
+  }
 
-// Vitesses : noyau calc() du premier bloc (globale, pendant la marche hors arrêts, et chaque aller sans ses arrêts, en km/h).
-const speedStats = () => ok(K.vTot) && ok(K.vWalk) ? { kmhTot: K.vTot, mTot: K.mTot, kmhWalk: K.vWalk, mWalk: K.mWalk } : null;
+  // Caractères interdits en XML 1.0 (contrôles collés depuis un autre logiciel, etc.) retirés : sinon Word refuse le fichier.
+  var xesc = function xesc(s) {
+    return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+  // UTF-8 par encodeURIComponent (l'encodeur natif manque aux anciens Safari) ; une moitié de paire de substitution isolée
+  // (texte collé abîmé) devient U+FFFD, comme avec l'encodeur natif, au lieu de faire échouer l'encodage.
+  var utf8 = function utf8(s) {
+    var b = unescape(encodeURIComponent(String(s).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g, "\uFFFD").replace(/(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g, "$1\uFFFD")));
+    var u = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u;
+  };
+  var pad2 = function pad2(n) {
+    return (String(n).length < 2 ? '0' : '') + n;
+  };
+  var range = function range(n, f) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(f(i));
+    return a;
+  };
+  var CRC_TABLE = function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  }();
+  function crc32(b) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < b.length; i++) c = CRC_TABLE[(c ^ b[i]) & 0xFF] ^ c >>> 8;
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zip(files) {
+    var parts = [],
+      central = [];
+    var off = 0;
+    for (var _i2 = 0; _i2 < files.length; _i2++) {
+      var f = files[_i2];
+      var name = utf8(f.name),
+        crc = crc32(f.data),
+        n = f.data.length;
+      var h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true);
+      h.setUint16(4, 20, true);
+      h.setUint16(6, 0x0800, true);
+      h.setUint16(12, 0x21, true); // 1er janvier 1980 : la date n'a pas d'importance
+      h.setUint32(14, crc, true);
+      h.setUint32(18, n, true);
+      h.setUint32(22, n, true);
+      h.setUint16(26, name.length, true);
+      parts.push(new Uint8Array(h.buffer), name, f.data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true);
+      c.setUint16(4, 20, true);
+      c.setUint16(6, 20, true);
+      c.setUint16(8, 0x0800, true);
+      c.setUint16(14, 0x21, true);
+      c.setUint32(16, crc, true);
+      c.setUint32(20, n, true);
+      c.setUint32(24, n, true);
+      c.setUint16(28, name.length, true);
+      c.setUint32(42, off, true);
+      central.push(new Uint8Array(c.buffer), name);
+      off += 30 + name.length + n;
+    }
+    var cdSize = central.reduce(function (a, p) {
+      return a + p.length;
+    }, 0);
+    var e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true);
+    e.setUint16(8, files.length, true);
+    e.setUint16(10, files.length, true);
+    e.setUint32(12, cdSize, true);
+    e.setUint32(16, off, true);
+    var all = [].concat(parts.slice(), central.slice(), [new Uint8Array(e.buffer)]);
+    var out = new Uint8Array(all.reduce(function (a, p) {
+      return a + p.length;
+    }, 0));
+    var p = 0;
+    for (var _i4 = 0; _i4 < all.length; _i4++) {
+      var a = all[_i4];
+      out.set(a, p);
+      p += a.length;
+    }
+    return out;
+  }
 
-// Figure polygraphique : une piste par paramètre (SpO2, FC, vitesse, débit d'O2 si présent), empilées,
-// un seul axe du temps ; repères de minutes, trait de fin et bandes d'arrêt sur toute la hauteur.
-function polySvg(c, st) {
-  const has3 = c.rec3 && (ok(c.rec3.s) || ok(c.rec3.f));
-  const W = 640, L = 70, PR = 460, LEG = 476, fs = 11, xMax = has3 ? endT / 60 + 3.4 : 7;
-  const x = min => L + Math.min(min, xMax) / xMax * (PR - L);
-  const endMin = endT / 60, air = $('o2mode').value === 'air';
-  const lanes = [{ k: 's', name: 'SpO2', unit: '%', h: 72 }, { k: 'f', name: LG('FC', 'HR'), unit: '/min', h: 72 }, { k: 'v', name: LG('Vitesse', 'Speed'), unit: 'km/h', h: 62 }];
-  if (!air) lanes.push({ k: 'o', name: 'O2', unit: pulsed() ? LG('réglage', 'setting') : 'L/min', h: 44 });
-  let y0 = 4; lanes.forEach(l => { l.top = y0; y0 += l.h; l.bot = y0; });
-  const top = 4, bot = y0, H = bot + 34;
-  let g = '';
-  // Fond : récupération grisée, arrêts sur toute la hauteur, repères de minutes.
-  const recEnd = PR;
-  g += `<rect x="${x(endMin)}" y="${top}" width="${recEnd - x(endMin)}" height="${bot - top}" fill="var(--rec)"/>`;
-  pauses.forEach(p => { const e = (p.e ?? endT) / 60; if (e > p.s / 60) g += `<rect x="${x(p.s / 60)}" y="${top}" width="${Math.max(1.5, x(e) - x(p.s / 60))}" height="${bot - top}" fill="var(--band)"/>`; });
-  for (let t = 1; t <= 6; t++) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${bot}" stroke="var(--line)" stroke-width="1"/>`;
-  lanes.forEach((l, i) => { if (i) g += `<line x1="${L}" x2="${PR}" y1="${l.top}" y2="${l.top}" stroke="var(--ink)" stroke-width="0.6"/>`; });
-  g += `<rect x="${L}" y="${top}" width="${PR - L}" height="${bot - top}" fill="none" stroke="var(--ink)" stroke-width="0.8"/>`;
-  const label = (l) => `<text x="${L - 6}" y="${(l.top + l.bot) / 2 - 2}" text-anchor="end" font-size="${fs}" font-weight="bold" fill="var(--ink)">${l.name}</text><text x="${L - 6}" y="${(l.top + l.bot) / 2 + 11}" text-anchor="end" font-size="${fs - 1}" fill="var(--muted)">${l.unit}</text>`;
-  const legend = (l, lines) => lines.map((t, i) => `<text x="${LEG}" y="${l.top + 16 + i * 13}" font-size="${fs - 1}" fill="var(--muted)">${t}</text>`).join('');
-  // Points d'une série : valeur écrite au-dessus de chaque point (ou au-dessous si la place manque).
-  const series = (l, pts, recs, every = 1, extra = []) => {
-    const vals = pts.map(p => p.v).concat(recs.map(r => r.v)).concat(extra);
-    let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 4) { lo -= 2; hi += 2; }
-    const y = v => l.bot - 12 - (v - lo) / (hi - lo) * (l.h - 30);
-    let s = '';
-    if (pts.length > 1) s += `<polyline fill="none" stroke="var(--ink)" stroke-width="1.6" points="${pts.map(p => `${x(p.t)},${y(p.v)}`).join(' ')}"/>`;
-    if (recs.length && pts.length) s += `<polyline fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3" points="${[pts[pts.length - 1], ...recs].map(p => `${x(p.t)},${y(p.v)}`).join(' ')}"/>`;
-    const minV = Math.min(...pts.map(p => p.v));
-    pts.forEach((p, i) => {
-      s += `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="3" fill="var(--ink)"/>`;
-      if (i % every === 0 || p.v === minV || i === pts.length - 1) {
-        const yy = y(p.v) - 6 < l.top + 14 ? y(p.v) + 15 : y(p.v) - 6;
-        const atEnd = Math.abs(x(p.t) - x(endMin)) < 3, atStart = i === 0 && x(p.t) - L < 8; // ni sur le trait de fin, ni sur le bord gauche
-        s += `<text x="${atEnd ? x(p.t) - 5 : atStart ? x(p.t) + 5 : x(p.t)}" y="${yy}" text-anchor="${atEnd ? 'end' : atStart ? 'start' : 'middle'}" font-size="${fs - 1}" fill="var(--ink)">${fr(p.v)}</text>`;
+  // Courbes : le SVG de l'écran, passé en noir et gris pour l'impression, rendu en PNG.
+  var PRINT = {
+    '--band': '#e0e0e0',
+    '--rec': '#f2f2f2',
+    '--ink': '#000000',
+    '--spo2': '#000000',
+    '--fc': '#000000',
+    '--line': '#d9d9d9',
+    '--muted': '#595959',
+    '--alert': '#808080',
+    '--surface': '#ffffff',
+    '--f-num': 'Arial, Helvetica, sans-serif'
+  };
+  function svgPng(markup) {
+    var cw = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 960;
+    var ch = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 390;
+    return new Promise(function (resolve) {
+      var xml = markup.replace(/var\((--[\w-]+)\)/g, function (m, v) {
+        return PRINT[v] || '#000000';
+      }).replace('<svg ', "<svg font-family=\"".concat(PRINT['--f-num'], "\" "));
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var cv = document.createElement('canvas');
+          cv.width = cw;
+          cv.height = ch;
+          var g = cv.getContext('2d');
+          g.fillStyle = '#ffffff';
+          g.fillRect(0, 0, cw, ch);
+          g.drawImage(img, 0, 0, cw, ch);
+          cv.toBlob(function (b) {
+            return b ? b.arrayBuffer().then(function (a) {
+              return resolve(new Uint8Array(a));
+            }, function () {
+              return resolve(null);
+            }) : resolve(null);
+          }, 'image/png');
+        } catch (e) {
+          resolve(null);
+        }
+      };
+      img.onerror = function () {
+        return resolve(null);
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    });
+  }
+
+  // Briques WordprocessingML (unités : twips pour la mise en page, EMU pour les images).
+  // Mise en forme de compte rendu : noir et gris uniquement, tableaux à filets horizontaux.
+  var tw = function tw(mm) {
+      return Math.round(mm * 56.693);
+    },
+    emu = function emu(mm) {
+      return Math.round(mm * 36000);
+    };
+  var PAGE_W = 11906,
+    MARGIN = 1134,
+    BODY_W = PAGE_W - 2 * MARGIN;
+  var GREY = '595959';
+  var run = function run(t) {
+    var o = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    return "<w:r><w:rPr>".concat(o.b ? '<w:b/>' : '').concat(o.i ? '<w:i/>' : '').concat(o.color ? "<w:color w:val=\"".concat(o.color, "\"/>") : '').concat(o.sz ? "<w:sz w:val=\"".concat(o.sz, "\"/><w:szCs w:val=\"").concat(o.sz, "\"/>") : '', "</w:rPr><w:t xml:space=\"preserve\">").concat(xesc(EN ? pctEN(t) : t).split("\u2028").join('</w:t><w:br/><w:t xml:space="preserve">'), "</w:t></w:r>");
+  };
+  var para = function para(runs) {
+    var _o$before, _o$after;
+    var o = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    return "<w:p><w:pPr>".concat(o.keep ? '<w:keepNext/>' : '').concat(o.pageBreak ? '<w:pageBreakBefore/>' : '').concat(o.rule ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="000000"/></w:pBdr>' : '', "<w:spacing w:before=\"").concat((_o$before = o.before) !== null && _o$before !== void 0 ? _o$before : 0, "\" w:after=\"").concat((_o$after = o.after) !== null && _o$after !== void 0 ? _o$after : 80, "\"/>").concat(o.jc ? "<w:jc w:val=\"".concat(o.jc, "\"/>") : '', "</w:pPr>").concat([].concat(runs).join(''), "</w:p>");
+  };
+  var P = function P(t) {
+    var o = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    return para(run(t, o), o);
+  };
+  var H = function H(t) {
+    return para(run(t, {
+      b: true,
+      sz: 21
+    }), {
+      before: 220,
+      after: 100,
+      keep: true,
+      rule: true
+    });
+  };
+  var SIDES = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'];
+  var RULES = "<w:tblBorders>".concat(SIDES.map(function (s) {
+    return "<w:".concat(s, " w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"000000\"/>");
+  }).join(''), "</w:tblBorders>");
+  var NOBORDER = "<w:tblBorders>".concat(SIDES.map(function (s) {
+    return "<w:".concat(s, " w:val=\"nil\"/>");
+  }).join(''), "</w:tblBorders>");
+  var HEADRULE = '<w:tcBorders><w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/></w:tcBorders>';
+  var cell = function cell(content, w) {
+    var o = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+    return "<w:tc><w:tcPr><w:tcW w:w=\"".concat(w, "\" w:type=\"dxa\"/>").concat(o.borders || '').concat(o.vAlign ? "<w:vAlign w:val=\"".concat(o.vAlign, "\"/>") : '', "</w:tcPr>").concat(content || '<w:p/>', "</w:tc>");
+  };
+  var tr = function tr(cells) {
+    var o = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    return "<w:tr>".concat(o.h || o.hdr ? "<w:trPr><w:cantSplit/>".concat(o.h ? "<w:trHeight w:val=\"".concat(o.h, "\" w:hRule=\"").concat(o.hRule || 'exact', "\"/>") : '').concat(o.hdr ? '<w:tblHeader/>' : '', "</w:trPr>") : '<w:trPr><w:cantSplit/></w:trPr>').concat(cells.join(''), "</w:tr>");
+  };
+  var tbl = function tbl(rows, widths) {
+    var _o$borders;
+    var o = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+    return "<w:tbl><w:tblPr><w:tblW w:w=\"".concat(widths.reduce(function (a, b) {
+      return a + b;
+    }, 0), "\" w:type=\"dxa\"/>").concat((_o$borders = o.borders) !== null && _o$borders !== void 0 ? _o$borders : RULES, "<w:tblLayout w:type=\"fixed\"/><w:tblCellMar><w:top w:w=\"30\" w:type=\"dxa\"/><w:left w:w=\"80\" w:type=\"dxa\"/><w:bottom w:w=\"30\" w:type=\"dxa\"/><w:right w:w=\"80\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr><w:tblGrid>").concat(widths.map(function (w) {
+      return "<w:gridCol w:w=\"".concat(w, "\"/>");
+    }).join(''), "</w:tblGrid>").concat(rows.join(''), "</w:tbl>");
+  };
+  var cols = function cols(fr) {
+    var w = fr.map(function (f) {
+      return Math.round(f * BODY_W);
+    });
+    w[w.length - 1] += BODY_W - w.reduce(function (a, b) {
+      return a + b;
+    }, 0);
+    return w;
+  };
+  // Tableau à filets : ligne d'en-tête en gras soulignée, lignes de données séparées par un filet gris.
+  var ruled = function ruled(head, rows, widths) {
+    return tbl([tr(head.map(function (t, i) {
+      return cell(P(t, {
+        b: true,
+        after: 0
+      }), widths[i], {
+        borders: HEADRULE
+      });
+    }), {
+      hdr: true
+    })].concat(rows.map(function (r) {
+      return tr(r.map(function (t, i) {
+        return cell(P(t, {
+          after: 0
+        }), widths[i]);
+      }));
+    })), widths);
+  };
+  var picture = function picture(n, wmm, hmm) {
+    return "<w:r><w:drawing><wp:inline distT=\"0\" distB=\"0\" distL=\"0\" distR=\"0\"><wp:extent cx=\"".concat(emu(wmm), "\" cy=\"").concat(emu(hmm), "\"/><wp:docPr id=\"").concat(n, "\" name=\"Figure ").concat(n, "\"/><a:graphic xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:graphicData uri=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:pic xmlns:pic=\"http://schemas.openxmlformats.org/drawingml/2006/picture\"><pic:nvPicPr><pic:cNvPr id=\"").concat(n, "\" name=\"figure").concat(n, ".png\"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=\"rIdImg").concat(n, "\"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"").concat(emu(wmm), "\" cy=\"").concat(emu(hmm), "\"/></a:xfrm><a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>");
+  };
+  var field = function field(code) {
+    return "<w:r><w:rPr><w:sz w:val=\"16\"/></w:rPr><w:fldChar w:fldCharType=\"begin\"/></w:r><w:r><w:rPr><w:sz w:val=\"16\"/></w:rPr><w:instrText xml:space=\"preserve\"> ".concat(code, " </w:instrText></w:r><w:r><w:rPr><w:sz w:val=\"16\"/></w:rPr><w:fldChar w:fldCharType=\"separate\"/></w:r><w:r><w:rPr><w:sz w:val=\"16\"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val=\"16\"/></w:rPr><w:fldChar w:fldCharType=\"end\"/></w:r>");
+  };
+
+  // Vitesses : noyau calc() du premier bloc (globale, pendant la marche hors arrêts, et chaque aller sans ses arrêts, en km/h).
+  var speedStats = function speedStats() {
+    return ok(K.vTot) && ok(K.vWalk) ? {
+      kmhTot: K.vTot,
+      mTot: K.mTot,
+      kmhWalk: K.vWalk,
+      mWalk: K.mWalk
+    } : null;
+  };
+
+  // Figure polygraphique : une piste par paramètre (SpO2, FC, vitesse, débit d'O2 si présent), empilées,
+  // un seul axe du temps ; repères de minutes, trait de fin et bandes d'arrêt sur toute la hauteur.
+  function polySvg(c, st) {
+    var has3 = c.rec3 && (ok(c.rec3.s) || ok(c.rec3.f));
+    var W = 640,
+      L = 70,
+      PR = 460,
+      LEG = 476,
+      fs = 11,
+      xMax = has3 ? endT / 60 + 3.4 : 7;
+    var x = function x(min) {
+      return L + Math.min(min, xMax) / xMax * (PR - L);
+    };
+    var endMin = endT / 60,
+      air = $('o2mode').value === 'air';
+    // Avec la piste O2, les autres pistes raccourcissent un peu : une titration chargée tient ainsi en 2 pages.
+    var lanes = air ? [{
+      k: 's',
+      name: 'SpO2',
+      unit: '%',
+      h: 72
+    }, {
+      k: 'f',
+      name: LG('FC', 'HR'),
+      unit: '/min',
+      h: 72
+    }, {
+      k: 'v',
+      name: LG('Vitesse', 'Speed'),
+      unit: 'km/h',
+      h: 62
+    }] : [{
+      k: 's',
+      name: 'SpO2',
+      unit: '%',
+      h: 62
+    }, {
+      k: 'f',
+      name: LG('FC', 'HR'),
+      unit: '/min',
+      h: 62
+    }, {
+      k: 'v',
+      name: LG('Vitesse', 'Speed'),
+      unit: 'km/h',
+      h: 56
+    }, {
+      k: 'o',
+      name: 'O2',
+      unit: pulsed() ? LG('réglage', 'setting') : 'L/min',
+      h: 40
+    }];
+    var y0 = 4;
+    lanes.forEach(function (l) {
+      l.top = y0;
+      y0 += l.h;
+      l.bot = y0;
+    });
+    var top = 4,
+      bot = y0,
+      H = bot + 34;
+    var g = '';
+    // Fond : récupération grisée, arrêts sur toute la hauteur, repères de minutes.
+    var recEnd = PR;
+    g += "<rect x=\"".concat(x(endMin), "\" y=\"").concat(top, "\" width=\"").concat(recEnd - x(endMin), "\" height=\"").concat(bot - top, "\" fill=\"var(--rec)\"/>");
+    pauses.forEach(function (p) {
+      var _p$e;
+      var e = ((_p$e = p.e) !== null && _p$e !== void 0 ? _p$e : endT) / 60;
+      if (e > p.s / 60) g += "<rect x=\"".concat(x(p.s / 60), "\" y=\"").concat(top, "\" width=\"").concat(Math.max(1.5, x(e) - x(p.s / 60)), "\" height=\"").concat(bot - top, "\" fill=\"var(--band)\"/>");
+    });
+    for (var t = 1; t <= 6; t++) g += "<line x1=\"".concat(x(t), "\" x2=\"").concat(x(t), "\" y1=\"").concat(top, "\" y2=\"").concat(bot, "\" stroke=\"var(--line)\" stroke-width=\"1\"/>");
+    lanes.forEach(function (l, i) {
+      if (i) g += "<line x1=\"".concat(L, "\" x2=\"").concat(PR, "\" y1=\"").concat(l.top, "\" y2=\"").concat(l.top, "\" stroke=\"var(--ink)\" stroke-width=\"0.6\"/>");
+    });
+    g += "<rect x=\"".concat(L, "\" y=\"").concat(top, "\" width=\"").concat(PR - L, "\" height=\"").concat(bot - top, "\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"0.8\"/>");
+    var label = function label(l) {
+      return "<text x=\"".concat(L - 6, "\" y=\"").concat((l.top + l.bot) / 2 - 2, "\" text-anchor=\"end\" font-size=\"").concat(fs, "\" font-weight=\"bold\" fill=\"var(--ink)\">").concat(l.name, "</text><text x=\"").concat(L - 6, "\" y=\"").concat((l.top + l.bot) / 2 + 11, "\" text-anchor=\"end\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(l.unit, "</text>");
+    };
+    var legend = function legend(l, lines) {
+      return lines.map(function (t, i) {
+        return "<text x=\"".concat(LEG, "\" y=\"").concat(l.top + 16 + i * 13, "\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(t, "</text>");
+      }).join('');
+    };
+    // Étiquettes de valeur sans chevauchement : chaque étiquette posée est retenue ; une nouvelle étiquette essaie au-dessus du
+    // point, puis au-dessous ; si les deux places sont prises, elle est omise, sauf la première, la plus basse et la dernière
+    // de la série, toujours écrites (le point reste tracé dans tous les cas).
+    var placed = [];
+    var box = function box(tx, ty, txt, anchor) {
+      var w = String(txt).length * (fs - 1) * 0.58,
+        x0 = anchor === 'end' ? tx - w : anchor === 'middle' ? tx - w / 2 : tx;
+      return {
+        x0: x0 - 1,
+        x1: x0 + w + 1,
+        y0: ty - (fs - 1) * 0.8,
+        y1: ty + 2
+      };
+    };
+    var free = function free(b) {
+      return placed.every(function (q) {
+        return b.x1 <= q.x0 || q.x1 <= b.x0 || b.y1 <= q.y0 || q.y1 <= b.y0;
+      });
+    };
+    // Points d'une série : valeur écrite au-dessus de chaque point (ou au-dessous si la place manque).
+    var series = function series(l, pts, recs) {
+      var every = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 1;
+      var extra = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : [];
+      var vals = pts.map(function (p) {
+        return p.v;
+      }).concat(recs.map(function (r) {
+        return r.v;
+      })).concat(extra);
+      var lo = Math.min.apply(Math, vals),
+        hi = Math.max.apply(Math, vals);
+      if (hi - lo < 4) {
+        lo -= 2;
+        hi += 2;
+      }
+      var y = function y(v) {
+        return l.bot - 12 - (v - lo) / (hi - lo) * (l.h - 30);
+      };
+      var s = '';
+      if (pts.length > 1) s += "<polyline fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.6\" points=\"".concat(pts.map(function (p) {
+        return "".concat(x(p.t), ",").concat(y(p.v));
+      }).join(' '), "\"/>");
+      if (recs.length && pts.length) s += "<polyline fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\" points=\"".concat([pts[pts.length - 1]].concat(recs).map(function (p) {
+        return "".concat(x(p.t), ",").concat(y(p.v));
+      }).join(' '), "\"/>");
+      var minV = _callSpread(Math.min, Math, pts.map(function (p) {
+        return p.v;
+      }));
+      // Récupération : cercle vide, valeur écrite à gauche du cercle pour ne pas le recouvrir (posée en premier).
+      recs.forEach(function (r) {
+        placed.push(box(x(r.t) - 6, y(r.v) + 4, fr(r.v), 'end'));
+        s += "<circle cx=\"".concat(x(r.t), "\" cy=\"").concat(y(r.v), "\" r=\"3\" fill=\"var(--surface)\" stroke=\"var(--ink)\" stroke-width=\"1.4\"/><text x=\"").concat(x(r.t) - 6, "\" y=\"").concat(y(r.v) + 4, "\" text-anchor=\"end\" font-size=\"").concat(fs - 1, "\" fill=\"var(--ink)\">").concat(fr(r.v), "</text>");
+      });
+      pts.forEach(function (p, i) {
+        s += "<circle cx=\"".concat(x(p.t), "\" cy=\"").concat(y(p.v), "\" r=\"3\" fill=\"var(--ink)\"/>");
+        var must = i === 0 || p.v === minV || i === pts.length - 1;
+        if (i % every === 0 || must) {
+          var atEnd = Math.abs(x(p.t) - x(endMin)) < 3,
+            atStart = i === 0 && x(p.t) - L < 8; // ni sur le trait de fin, ni sur le bord gauche
+          var tx = atEnd ? x(p.t) - 5 : atStart ? x(p.t) + 5 : x(p.t),
+            anchor = atEnd ? 'end' : atStart ? 'start' : 'middle';
+          var up = y(p.v) - 6 < l.top + 14 ? null : y(p.v) - 6,
+            down = y(p.v) + 15 > l.bot - 1 ? null : y(p.v) + 15;
+          // Places essayées : au-dessus, au-dessous, puis à gauche et à droite du point (pour la première, la plus basse et la dernière).
+          var tries = [up, down].filter(function (v) {
+            return v !== null;
+          }).map(function (v) {
+            return [tx, v, anchor];
+          });
+          if (must) tries.push([x(p.t) - 6, y(p.v) + 4, 'end'], [x(p.t) + 6, y(p.v) + 4, 'start']);
+          var at = tries.filter(function (c) {
+            return free(box(c[0], c[1], fr(p.v), c[2]));
+          })[0];
+          if (!at && must) at = tries[0];
+          if (at) {
+            placed.push(box(at[0], at[1], fr(p.v), at[2]));
+            s += "<text x=\"".concat(at[0], "\" y=\"").concat(at[1], "\" text-anchor=\"").concat(at[2], "\" font-size=\"").concat(fs - 1, "\" fill=\"var(--ink)\">").concat(fr(p.v), "</text>");
+          }
+        }
+      });
+      return {
+        s: s,
+        y: y
+      };
+    };
+    lanes.forEach(function (l) {
+      g += label(l);
+      if (l.k === 's' || l.k === 'f') {
+        // Mêmes points que la figure du bilan (noyau calc).
+        var pts = l.k === 's' ? c.sPts : c.fPts;
+        var recs = [c.rec, c.rec3].filter(function (r) {
+          return r && ok(r[l.k]);
+        }).map(function (r) {
+          return {
+            t: Math.min(r.t, xMax),
+            v: r[l.k]
+          };
+        });
+        if (!pts.length) {
+          g += "<text x=\"".concat((L + PR) / 2, "\" y=\"").concat((l.top + l.bot) / 2 + 4, "\" text-anchor=\"middle\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(LG('Aucun relevé', 'No readings'), "</text>");
+          return;
+        }
+        var r = series(l, pts, recs, 1, []);
+        g += r.s;
+        if (l.k === 's') g += legend(l, [LG('Cercle vide : récupération', 'Open circle: recovery')]);
+      } else if (l.k === 'v') {
+        var _pts = c.segs.map(function (sg) {
+          return {
+            t: (sg.a + sg.b) / 120,
+            v: Math.round(sg.v * 10) / 10
+          };
+        });
+        if (!_pts.length) {
+          g += "<text x=\"".concat((L + PR) / 2, "\" y=\"").concat((l.top + l.bot) / 2 + 4, "\" text-anchor=\"middle\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(LG('Heures de passage non enregistrées', 'Passage times not recorded'), "</text>");
+          return;
+        }
+        var _r = series(l, _pts, [], 2, st ? [st.kmhWalk] : []);
+        if (st) g += "<line x1=\"".concat(L, "\" x2=\"").concat(x(endMin), "\" y1=\"").concat(_r.y(st.kmhWalk), "\" y2=\"").concat(_r.y(st.kmhWalk), "\" stroke=\"var(--alert)\" stroke-dasharray=\"5 3\" stroke-width=\"1\"/>");
+        g += _r.s;
+        g += legend(l, [LG('Un point par aller', 'One point per length'), st ? LG("Tirets : moyenne ".concat(fr(st.kmhWalk), " km/h"), "Dashes: mean ".concat(fr(st.kmhWalk), " km/h")) : '', pauses.length ? LG('Bande grise : arrêt', 'Grey band: stop') : ''].filter(Boolean));
+      } else {
+        var v0 = num('o2debit'),
+          steps = [{
+            t: 0,
+            v: v0
+          }].concat(o2changes.map(function (ch) {
+            return {
+              t: ch.t / 60,
+              v: ch.v
+            };
+          })).filter(function (p) {
+            return ok(p.v);
+          });
+        if (!steps.length) return;
+        var vals = steps.map(function (p) {
+            return p.v;
+          }),
+          lo = Math.min.apply(Math, vals),
+          hi = Math.max.apply(Math, vals);
+        var y = function y(v) {
+          return hi === lo ? (l.top + l.bot) / 2 + 4 : l.bot - 9 - (v - lo) / (hi - lo) * (l.h - 24);
+        };
+        var _pts2 = [];
+        steps.forEach(function (p, i) {
+          if (i) _pts2.push("".concat(x(p.t), ",").concat(y(steps[i - 1].v)));
+          _pts2.push("".concat(x(p.t), ",").concat(y(p.v)));
+        });
+        _pts2.push("".concat(PR, ",").concat(y(steps[steps.length - 1].v)));
+        g += "<polyline fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"2.2\" points=\"".concat(_pts2.join(' '), "\"/>");
+        steps.forEach(function (p, i) {
+          g += "<text x=\"".concat(x(p.t) + 4, "\" y=\"").concat(y(p.v) - 4, "\" font-size=\"").concat(fs - 1, "\" fill=\"var(--ink)\">").concat(fr(p.v)).concat(i ? " (".concat(mmss(p.t * 60), ")") : '', "</text>");
+        });
+        var rest = restSteps();
+        var at2 = function at2(st2) {
+          return EN ? "".concat(fr(st2.s), "% at ").concat(fr(st2.d)) : "".concat(fr(st2.s), " % \xE0 ").concat(fr(st2.d));
+        };
+        g += legend(l, rest.length ? [LG('Repos : ', 'Rest: ') + rest.slice(0, 2).map(at2).join(', ') + (rest.length > 2 ? ',' : ''), rest.length > 2 ? rest.slice(2).map(at2).join(', ') : ''].filter(Boolean) : [LG('Valeur appliquée', 'Value applied')]);
       }
     });
-    // Récupération : cercle vide, valeur écrite à gauche du cercle pour ne pas le recouvrir.
-    recs.forEach(r => { s += `<circle cx="${x(r.t)}" cy="${y(r.v)}" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/><text x="${x(r.t) - 6}" y="${y(r.v) + 4}" text-anchor="end" font-size="${fs - 1}" fill="var(--ink)">${fr(r.v)}</text>`; });
-    return { s, y };
+    // Trait de fin et axe du temps.
+    g += "<line x1=\"".concat(x(endMin), "\" x2=\"").concat(x(endMin), "\" y1=\"").concat(top, "\" y2=\"").concat(bot, "\" stroke=\"var(--ink)\" stroke-width=\"1.8\"/>");
+    for (var _t = 0; _t <= 6; _t++) if (Math.abs(_t - endMin) > 0.15) g += "<text x=\"".concat(x(_t), "\" y=\"").concat(bot + 14, "\" text-anchor=\"middle\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(_t, "</text>");
+    g += "<text x=\"".concat(x(endMin), "\" y=\"").concat(bot + 14, "\" text-anchor=\"middle\" font-size=\"").concat(fs, "\" font-weight=\"bold\" fill=\"var(--ink)\">").concat(LG('Fin', 'End')).concat(stopReason ? ' ' + mmss(endT) : '', "</text>");
+    [[c.rec, '+1 min'], [c.rec3, '+3 min']].forEach(function (_ref) {
+      var r = _ref[0],
+        lab = _ref[1];
+      if (r && (ok(r.s) || ok(r.f))) g += "<text x=\"".concat(x(Math.min(r.t, xMax)), "\" y=\"").concat(bot + 14, "\" text-anchor=\"middle\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(lab, "</text>");
+    });
+    g += "<text x=\"".concat((L + PR) / 2, "\" y=\"").concat(bot + 29, "\" text-anchor=\"middle\" font-size=\"").concat(fs - 1, "\" fill=\"var(--muted)\">").concat(LG('Temps (min)', 'Time (min)'), "</text>");
+    return {
+      svg: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 ".concat(W, " ").concat(H, "\">").concat(g, "</svg>"),
+      W: W,
+      H: H
+    };
+  }
+  var testDate = function testDate() {
+    return new Date(t0 || Date.now());
   };
-  lanes.forEach(l => {
-    g += label(l);
-    if (l.k === 's' || l.k === 'f') {
-      // Mêmes points que la figure du bilan (noyau calc).
-      const pts = l.k === 's' ? c.sPts : c.fPts;
-      const recs = [c.rec, c.rec3].filter(r => r && ok(r[l.k])).map(r => ({ t: Math.min(r.t, xMax), v: r[l.k] }));
-      if (!pts.length) { g += `<text x="${(L + PR) / 2}" y="${(l.top + l.bot) / 2 + 4}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${LG('Aucun relevé', 'No readings')}</text>`; return; }
-      const r = series(l, pts, recs, 1, []);
-      g += r.s;
-      if (l.k === 's') g += legend(l, [LG('Cercle vide : récupération', 'Open circle: recovery')]);
-    } else if (l.k === 'v') {
-      const pts = c.segs.map(sg => ({ t: (sg.a + sg.b) / 120, v: Math.round(sg.v * 10) / 10 }));
-      if (!pts.length) { g += `<text x="${(L + PR) / 2}" y="${(l.top + l.bot) / 2 + 4}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${LG('Heures de passage non enregistrées', 'Passage times not recorded')}</text>`; return; }
-      const r = series(l, pts, [], 2, st ? [st.kmhWalk] : []);
-      if (st) g += `<line x1="${L}" x2="${x(endMin)}" y1="${r.y(st.kmhWalk)}" y2="${r.y(st.kmhWalk)}" stroke="var(--alert)" stroke-dasharray="5 3" stroke-width="1"/>`;
-      g += r.s;
-      g += legend(l, [LG('Un point par aller', 'One point per length'), st ? LG(`Tirets : moyenne ${fr(st.kmhWalk)} km/h`, `Dashes: mean ${fr(st.kmhWalk)} km/h`) : '', pauses.length ? LG('Bande grise : arrêt', 'Grey band: stop') : ''].filter(Boolean));
-    } else {
-      const v0 = num('o2debit'), steps = [{ t: 0, v: v0 }, ...o2changes.map(ch => ({ t: ch.t / 60, v: ch.v }))].filter(p => ok(p.v));
-      if (!steps.length) return;
-      const vals = steps.map(p => p.v), lo = Math.min(...vals), hi = Math.max(...vals);
-      const y = v => hi === lo ? (l.top + l.bot) / 2 + 4 : l.bot - 9 - (v - lo) / (hi - lo) * (l.h - 24);
-      let pts = []; steps.forEach((p, i) => { if (i) pts.push(`${x(p.t)},${y(steps[i - 1].v)}`); pts.push(`${x(p.t)},${y(p.v)}`); });
-      pts.push(`${PR},${y(steps[steps.length - 1].v)}`);
-      g += `<polyline fill="none" stroke="var(--ink)" stroke-width="2.2" points="${pts.join(' ')}"/>`;
-      steps.forEach((p, i) => { g += `<text x="${x(p.t) + 4}" y="${y(p.v) - 4}" font-size="${fs - 1}" fill="var(--ink)">${fr(p.v)}${i ? ` (${mmss(p.t * 60)})` : ''}</text>`; });
-      const rest = restSteps();
-      const at2 = st2 => EN ? `${fr(st2.s)}% at ${fr(st2.d)}` : `${fr(st2.s)} % à ${fr(st2.d)}`;
-      g += legend(l, rest.length ? [LG('Repos : ', 'Rest: ') + rest.slice(0, 2).map(at2).join(', ') + (rest.length > 2 ? ',' : ''), rest.length > 2 ? rest.slice(2).map(at2).join(', ') : ''].filter(Boolean) : [LG('Valeur appliquée', 'Value applied')]);
-    }
-  });
-  // Trait de fin et axe du temps.
-  g += `<line x1="${x(endMin)}" x2="${x(endMin)}" y1="${top}" y2="${bot}" stroke="var(--ink)" stroke-width="1.8"/>`;
-  for (let t = 0; t <= 6; t++) if (Math.abs(t - endMin) > 0.15) g += `<text x="${x(t)}" y="${bot + 14}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${t}</text>`;
-  g += `<text x="${x(endMin)}" y="${bot + 14}" text-anchor="middle" font-size="${fs}" font-weight="bold" fill="var(--ink)">${LG('Fin', 'End')}${stopReason ? ' ' + mmss(endT) : ''}</text>`;
-  [[c.rec, '+1 min'], [c.rec3, '+3 min']].forEach(([r, lab]) => { if (r && (ok(r.s) || ok(r.f))) g += `<text x="${x(Math.min(r.t, xMax))}" y="${bot + 14}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${lab}</text>`; });
-  g += `<text x="${(L + PR) / 2}" y="${bot + 29}" text-anchor="middle" font-size="${fs - 1}" fill="var(--muted)">${LG('Temps (min)', 'Time (min)')}</text>`;
-  return { svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${g}</svg>`, W, H };
-}
-
-const testDate = () => new Date(t0 || Date.now());
-const testWhen = d => EN ? `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} at ${pad2(d.getHours())}:${pad2(d.getMinutes())}`
-  : `${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} à ${d.getHours()} h ${pad2(d.getMinutes())}`;
-
-async function buildDocx() {
-  refresh();
-  const d = testDate(), dash = '—';
-  const raw = id => $(id).value.trim();
-  const opt = id => $(id).selectedOptions[0].textContent;
-  const cellv = v => ok(v) ? fr(v) : '';
-  const body = [];
-  const air = $('o2mode').value === 'air';
-
-  // En-tête : établissement et titre à gauche ; à droite, un espace vide (80 × 45 mm) pour l'étiquette du patient.
-  const LBL_W = tw(80), LEFT_W = BODY_W - LBL_W;
-  const head = [];
-  if (cfg.etab.trim()) head.push(P(cfg.etab.trim(), { b: true, sz: 20, after: 0 }));
-  if (cfg.service.trim()) head.push(P(cfg.service.trim(), { sz: 18, after: 0 }));
-  cfg.adresse.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => head.push(P(l, { sz: 16, color: GREY, after: 0 })));
-  const isTitr = titr() && !air;
-  head.push(P(isTitr ? LG("Titration de l'oxygène à l'effort", 'Exertional oxygen titration') : LG('Test de marche de 6 minutes', '6-minute walk test'), { b: true, sz: 30, before: head.length ? 240 : 0, after: isTitr ? 0 : 40 }));
-  if (isTitr) head.push(P(LG('Test de marche de 6 minutes', '6-minute walk test'), { sz: 20, color: GREY, after: 40 }));
-  head.push(P(LG(`Examen du ${testWhen(d)}`, `Test on ${testWhen(d)}`), { sz: 20, after: 0 }));
-  body.push(tbl([tr([cell(head.join(''), LEFT_W), cell('', LBL_W)], { h: tw(45), hRule: 'atLeast' })], [LEFT_W, LBL_W], { borders: NOBORDER }));
-
-  // Conditions de réalisation, avant tout le reste : un encadré, intitulés en gras.
-  const half = cols([0.5, 0.5]);
-  const deb = raw('o2debit') || dash;
-  const ageTxt = [raw('age') && `${raw('age')} ${LG('ans', 'years')}`, raw('taille') && `${raw('taille')} cm`, raw('poids') && `${raw('poids')} kg`].filter(Boolean).join(', ') || LG('âge, taille et poids non renseignés', 'age, height and weight not entered');
-  const srcTxt = EN ? opt('o2src').toLowerCase() : opt('o2src').toLowerCase().replace('le patient', sex === 'F' ? 'la patiente' : 'le patient');
-  const o2txt = air0 ? (EN ? `room air at the start, then ${opt('o2mode').toLowerCase()}, ${pulsed() ? `pulsed flow${o2dev() ? `, device ${o2dev()}` : ''}` : 'continuous flow'}, ${srcTxt}`
-      : `air ambiant au départ, puis ${opt('o2mode').toLowerCase()}, ${pulsed() ? `débit pulsé${o2dev() ? `, dispositif ${o2dev()}` : ''}` : 'débit continu'}, ${srcTxt}`)
-    : EN ? (air ? 'room air' : `${opt('o2mode').toLowerCase()}, ${pulsed() ? `pulsed flow, setting ${deb}${o2dev() ? `, device ${o2dev()}` : ''}` : `continuous flow, ${deb} L/min`}, ${srcTxt}`)
-    : air ? 'air ambiant' : `${opt('o2mode').toLowerCase()}, ${pulsed() ? `débit pulsé, réglage ${deb}${o2dev() ? `, dispositif ${o2dev()}` : ''}` : `débit continu, ${deb} L/min`}, ${srcTxt}`;
-  const aideTxt = $('aide').value === 'aucune' ? LG('sans aide', 'no walking aid') : `${LG('avec', 'with a')} ${opt('aide').toLowerCase()}`;
-  const line = (k, v) => para([run(`${k}${LG(' : ', ': ')}`, { b: true }), run(v)], { after: 40 });
-  body.push(H('Conditions'));
-  body.push(tbl([tr([cell(
-    line(EN ? 'Patient' : sex === 'F' ? 'Patiente' : 'Patient', `${ageTxt}.`) +
-    line(LG('Oxygène', 'Oxygen'), `${o2txt}.`) +
-    line(LG('Marche', 'Walk'), `${aideTxt}, ${LG(`couloir de ${corridor()} m`, `${corridor()} m corridor`)}${departTxt()}.`), BODY_W)])], [BODY_W]));
-
-  // Performance, juste après : le tableau le plus parlant.
-  const c = compute(), desat = ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN, sp = speedStats();
-  const sy = symptoms();
-  const perf = EN ? [
-    ['Distance', `${Math.round(c.dist)} m${c.pr ? `, i.e. ${c.pct}% of the predicted value (${c.pr.p} m; LLN ${c.pr.lin} m)` : ', predicted value not calculated (age, height or weight missing)'}`],
-    ['Speed', sp ? (pauses.length ? `${fr(sp.kmhTot)} km/h overall (${fr(sp.mTot)} m/min), ${fr(sp.kmhWalk)} km/h while walking (${fr(sp.mWalk)} m/min)` : `${fr(sp.kmhTot)} km/h (${fr(sp.mTot)} m/min), no stops`) : dash],
-    ['Oxygenation', ok(c.nadir) ? `Nadir ${c.nadir}%, ${!ok(desat) ? 'desaturation not calculated (resting SpO2 missing)' : desat > 0 ? `desaturation of ${desat} point${desat > 1 ? 's' : ''}` : 'no desaturation'}` : dash],
-    ['Course of the test', `${$('endStatus').textContent} ${pauses.length ? `${pauses.length === 1 ? 'One stop' : `${pauses.length} stops`}, ${Math.round(pauseTotal())} s in total.` : 'No stops.'}`],
-    ['Limiting symptoms', sy.length ? sy.map(tv).join(', ') : 'none reported']
-  ] : [
-    ['Distance', `${Math.round(c.dist)} m${c.pr ? `, soit ${c.pct} % de la valeur théorique (${c.pr.p} m ; LIN ${c.pr.lin} m)` : ', valeur théorique non calculée (âge, taille ou poids manquant)'}`],
-    ['Vitesse', sp ? (pauses.length ? `${fr(sp.kmhTot)} km/h globale (${fr(sp.mTot)} m/min), ${fr(sp.kmhWalk)} km/h pendant la marche (${fr(sp.mWalk)} m/min)` : `${fr(sp.kmhTot)} km/h (${fr(sp.mTot)} m/min), sans arrêt`) : dash],
-    ['Oxygénation', ok(c.nadir) ? `Nadir ${c.nadir} %, ${!ok(desat) ? 'désaturation non calculée (SpO2 de repos manquante)' : desat > 0 ? `désaturation de ${desat} point${desat > 1 ? 's' : ''}` : 'sans désaturation'}` : dash],
-    ['Déroulement', `${$('endStatus').textContent} ${pauses.length ? `${pauses.length === 1 ? 'Un arrêt' : `${pauses.length} arrêts`}, ${Math.round(pauseTotal())} s au total.` : 'Aucun arrêt.'}`],
-    ['Symptômes limitants', sy.length ? sy.join(', ') : 'aucun rapporté']
-  ];
-  body.push(H('Performance'));
-  body.push(tbl(perf.map(([k, v]) => tr([cell(P(k, { b: true, after: 0 }), cols([0.24, 0.76])[0]), cell(P(v, { after: 0 }), cols([0.24, 0.76])[1])])), cols([0.24, 0.76])));
-
-  // Puis l'interprétation.
-  const parts = $('txt').value.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
-  body.push(H(LG('Synthèse', 'Summary')));
-  (parts[0] || '').split(/\n+/).filter(Boolean).forEach(l => body.push(P(l, { jc: 'both' })));
-
-  // Récapitulatif repos / fin / récupération (mêmes calculs que l'app).
-  const fmtPct = ok(c.fPeak) && ok(c.fmt) ? Math.round(c.fPeak / c.fmt * 100) : null;
-  const spoEnd = ok(c.sEnd) ? `${c.sEnd}${ok(c.nadir) && c.nadir < c.sEnd ? ` (nadir ${c.nadir})` : ''}` : (ok(c.nadir) ? `nadir ${c.nadir}` : '');
-  const fcEnd = ok(c.fEnd) ? `${c.fEnd}${ok(c.fPeak) && c.fPeak > c.fEnd ? ` (max ${c.fPeak}` : ''}${fmtPct != null ? `${ok(c.fPeak) && c.fPeak > c.fEnd ? ', ' : ' ('}${fmtPct} % ${LG('FMT', 'max HR')})` : (ok(c.fPeak) && c.fPeak > c.fEnd ? ')' : '')}` : '';
-  const taCell = (sId, dId) => (taStr(sId, dId) || '').replace(' mmHg', '');
-  const bg = id => $(id).value === '' ? '' : fr(parseFloat($(id).value));
-  const recap = [
-    ['SpO2 (%)', cellv(c.sRest), spoEnd, cellv(num('spo2Rec'))],
-    [LG('Fréquence cardiaque (/min)', 'Heart rate (/min)'), cellv(c.fRest), fcEnd, cellv(num('fcRec'))],
-    [LG('Pression artérielle (mmHg)', 'Blood pressure (mmHg)'), taCell('ta0s', 'ta0d'), taCell('ta1s', 'ta1d'), taCell('taRs', 'taRd')],
-    [LG('Dyspnée (Borg)', 'Dyspnoea (Borg)'), bg('borgD0'), bg('borgD1'), ''],
-    [LG('Fatigue des membres inférieurs (Borg)', 'Leg fatigue (Borg)'), bg('borgF0'), bg('borgF1'), '']
-  ];
-  if (!air) recap.push([pulsed() ? LG('Oxygène (réglage)', 'Oxygen (setting)') : LG('Oxygène (L/min)', 'Oxygen (L/min)'), air0 ? LG('air', 'air') : cellv(num('o2debit')), cellv(o2At(endT)), cellv(o2At(endT))]);
-  const has3 = ['spo2Rec3', 'fcRec3', 'taR3s', 'taR3d'].some(id => raw(id));
-  if (has3) {
-    const r3 = [cellv(num('spo2Rec3')), cellv(num('fcRec3')), taCell('taR3s', 'taR3d'), '', ''];
-    recap.forEach((row, i) => row.push(i < r3.length ? r3[i] : cellv(o2At(endT))));
-  }
-  body.push(H(LG('Récapitulatif', 'Measurements')));
-  body.push(ruled([LG('Paramètre', 'Parameter'), LG('Repos', 'Rest'), stopReason ? `${LG('Arrêt', 'Stop')} (${mmss(endT)})` : LG('Fin du test', 'End of test'), LG('Récupération (1 min)', 'Recovery (1 min)'), ...(has3 ? [LG('Récupération (3 min)', 'Recovery (3 min)')] : [])], recap, has3 ? cols([0.3, 0.14, 0.2, 0.18, 0.18]) : cols([0.36, 0.17, 0.27, 0.2])));
-
-  const methods = EN ? 'Methods. Predicted value and lower limit of normal according to Enright and Sherrill (1998), equations established in adults aged 40 to 80 years. Predicted maximum HR: 220 minus age. Dyspnoea and fatigue: modified Borg scale of the ATS 2002 statement (table 2). Nadir: lowest SpO2 recorded during the test, stops included. Significant desaturation: fall of at least 4 SpO2 points between rest and nadir. Overall speed: distance divided by the test duration; walking speed: distance divided by the duration excluding stops.' : "Méthodes. Valeur théorique et limite inférieure de la normale selon Enright et Sherrill (1998), équations établies chez des adultes de 40 à 80 ans. FMT théorique : 220 moins l'âge. Dyspnée et fatigue : échelle de Borg modifiée de l'ATS 2002 (tableau 2). Nadir : SpO2 la plus basse relevée pendant le test, arrêts compris. Désaturation significative : baisse d'au moins 4 points de SpO2 entre le repos et le nadir. Vitesse globale : distance rapportée à la durée du test ; vitesse de marche : distance rapportée à la durée hors arrêts.";
-
-  // Figure polygraphique : toutes les pistes dans un même cadre, un seul axe du temps.
-  const media = [];
-  const poly = polySvg(c, sp);
-  const png = await svgPng(poly.svg, 1600, Math.round(1600 * poly.H / poly.W));
-  const figW = Math.round(BODY_W / 56.693), figH = figW * poly.H / poly.W;
-  // Titre et figure ensemble en haut de la page 2 (le titre ne reste pas seul en bas de la page 1).
-  body.push(para(run(LG('Évolution au cours du test', 'Course of the test'), { b: true, sz: 21 }), { before: 0, after: 100, keep: true, rule: true, pageBreak: true }));
-  if (png) { media.push({ n: 1, png }); body.push(para(picture(1, figW, figH), { after: 0 })); }
-  else body.push(P(LG('Figure non disponible.', 'Figure not available.'), { i: true, sz: 15 }));
-
-  // 6. Détail, présenté comme une feuille de surveillance : les minutes en colonnes.
-  const last = endT >= TEST ? 6 : Math.floor(endT / 60);
-  const heads = ['', LG('Repos', 'Rest'), ...Array.from({ length: last }, (_, i) => `${i + 1} min`), stopReason ? LG('Arrêt', 'Stop') : LG('Fin', 'End'), has3 ? LG('Récup. 1 min', 'Rec. 1 min') : LG('Récup.', 'Rec.'), ...(has3 ? [LG('Récup. 3 min', 'Rec. 3 min')] : [])];
-  const rowOf = (label, ids) => [label, ...ids.map(id => raw(id))];
-  const minIds = f => Array.from({ length: last }, (_, i) => `m${i + 1}${f}`);
-  const det = [rowOf('SpO2 (%)', ['m0spo2', ...minIds('spo2'), 'spo2End', 'spo2Rec', ...(has3 ? ['spo2Rec3'] : [])]), rowOf(LG('FC (/min)', 'HR (/min)'), ['m0fc', ...minIds('fc'), 'fcEnd', 'fcRec', ...(has3 ? ['fcRec3'] : [])])];
-  const firstW = Math.round(BODY_W * 0.17), restW = Math.floor((BODY_W - firstW) / (heads.length - 1));
-  const detW = [firstW, ...heads.slice(1).map(() => restW)];
-  body.push(H(LG('Détail minute par minute', 'Minute-by-minute detail')));
-  body.push(ruled(heads, det, detW));
-  const notes = [];
-  if (raw('nadirIn')) notes.push(LG(`Nadir lu sur l'oxymètre : ${raw('nadirIn')} %.`, `Nadir read on the oximeter: ${raw('nadirIn')}%.`));
-  notes.forEach(t => body.push(P(t, { before: 60, after: 0 })));
-
-  if (parts.length > 1) {
-    body.push(H(LG('Synthèse détaillée', 'Detailed summary')));
-    parts.slice(1).join('\n').split(/\n+/).filter(Boolean).forEach(l => body.push(P(l, { jc: 'both' })));
-  }
-
-  // Indices exploratoires du bilan (analysis(), premier bloc de script), mêmes valeurs ; les indices non calculables sont omis.
-  // Sources abrégées, reprises des textes du bilan (le détail reste dans le bilan), pour tenir dans les 2 pages.
-  const explo = (typeof analysis === 'function' && S.stop ? analysis().explo : []).filter(r => r[1] !== null);
-  if (explo.length) {
-    // Tableau récapitulatif, trois indices par ligne (intitulé, valeur) ; sources dans l'encart Méthodes.
-    body.push(para(run(LG('Indices exploratoires', 'Exploratory indices'), { b: true, sz: 21 }), { before: 160, after: 80, keep: true, rule: true }));
-    const xw = cols([0.19, 0.14, 0.19, 0.14, 0.20, 0.14]), rows = [], c = (t, b, w) => cell(P(t, { b, sz: 14, after: 0 }), w);
-    for (let i = 0; i < explo.length; i += 3) {
-      const r = [0, 1, 2].map(k => explo[i + k] || ['', '']);
-      rows.push(tr(r.flatMap((x, k) => [c(x[4] || x[0], false, xw[2 * k]), c(x[1], true, xw[2 * k + 1])])));
-    }
-    body.push(tbl(rows, xw));
-  }
-
-  body.push(para('', { before: 40, after: 0 }));
-  body.push(tbl([tr([
-    cell(P(`${LG('Opérateur : ', 'Assessor: ')}${cfg.operateur.trim() || '______________________'}`), half[0]),
-    cell(P(LG('Signature :', 'Signature:')), half[1])
-  ])], half, { borders: NOBORDER }));
-
-  const methodsAll = methods + (explo.length ? LG(' Indices exploratoires, descriptifs (repères établis dans d\'autres populations) : ', ' Exploratory indices, descriptive (reference points established in other populations): ') + Array.from(new Set(explo.map(r => r[3]).filter(Boolean))).join(LG(' ; ', '; ')) + '.' : '');
-  // Encart Méthodes en bas de page : cadre ancré au bas de la dernière page, hors du flux du texte.
-  const box = ['top', 'left', 'bottom', 'right'].map(sd => `<w:${sd} w:val="single" w:sz="4" w:space="4" w:color="000000"/>`).join('');
-  body.push(`<w:p><w:pPr><w:framePr w:w="${BODY_W}" w:wrap="notBeside" w:vAnchor="margin" w:hAnchor="margin" w:yAlign="bottom"/><w:pBdr>${box}</w:pBdr><w:spacing w:before="0" w:after="0"/><w:jc w:val="both"/></w:pPr>${run(methodsAll, { sz: 14, color: GREY })}</w:p>`);
-
-  const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  const W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
-  const footLeft = [isTitr ? LG("Titration de l'oxygène à l'effort", 'Exertional oxygen titration') : LG('Test de marche de 6 minutes', '6-minute walk test'), testWhen(d), cfg.service.trim()].filter(Boolean).join(' – ');
-  const footer_xml = `${XML}<w:ftr ${W_NS}><w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="000000"/></w:pBdr><w:tabs><w:tab w:val="right" w:pos="${BODY_W}"/></w:tabs><w:spacing w:before="0" w:after="0"/></w:pPr>${run(footLeft, { sz: 16 })}<w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:tab/></w:r>${run('Page ', { sz: 16 })}${field('PAGE')}${run(LG(' sur ', ' of '), { sz: 16 })}${field('NUMPAGES')}</w:p></w:ftr>`;
-  const document_xml = `${XML}<w:document ${W_NS} xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body.join('')}<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="${PAGE_W}" w:h="16838"/><w:pgMar w:top="1000" w:right="${MARGIN}" w:bottom="1000" w:left="${MARGIN}" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-  const styles = `${XML}<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="${EN ? 'en-GB' : 'fr-FR'}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="80" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
-  const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  const docRels = `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="${REL}/styles" Target="styles.xml"/><Relationship Id="rIdFooter" Type="${REL}/footer" Target="footer1.xml"/>${media.map(m => `<Relationship Id="rIdImg${m.n}" Type="${REL}/image" Target="media/figure${m.n}.png"/>`).join('')}</Relationships>`;
-  const rootRels = `${XML}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
-  const core = `${XML}<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${LG('Compte rendu – Test de marche de 6 minutes', 'Report – 6-minute walk test')}</dc:title><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}</dcterms:created></cp:coreProperties>`;
-  const types = `${XML}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
-  return zip([
-    { name: '[Content_Types].xml', data: utf8(types) },
-    { name: '_rels/.rels', data: utf8(rootRels) },
-    { name: 'docProps/core.xml', data: utf8(core) },
-    { name: 'word/document.xml', data: utf8(document_xml) },
-    { name: 'word/styles.xml', data: utf8(styles) },
-    { name: 'word/footer1.xml', data: utf8(footer_xml) },
-    { name: 'word/_rels/document.xml.rels', data: utf8(docRels) },
-    ...media.map(m => ({ name: `word/media/figure${m.n}.png`, data: m.png }))
-  ]);
-}
-
-
-function base64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
-function mailParts() {
-  const d = testDate(), dd = `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`, hh = EN ? `${pad2(d.getHours())}:${pad2(d.getMinutes())}` : `${pad2(d.getHours())}h${pad2(d.getMinutes())}`;
-  // {time} et {long_date} : équivalents anglais de {heure} et {date_longue}, acceptés dans les deux langues.
-  const fill = t => String(t).replace(/\{(date_longue|long_date)\}/g, testWhen(d)).replace(/\{date\}/g, dd).replace(/\{(heure|time)\}/g, hh);
-  return {
-    // En anglais : abréviation anglaise (6MWT) et heure 10-18, « 10h18 » étant une notation française.
-    filename: (EN ? '6MWT_' : 'TM6_') + `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_` + (EN ? hh.replace(':', '-') : hh) + '.docx',
-    subject: fill(cfg.mailSubject), body: fill(cfg.mailBody)
+  var testWhen = function testWhen(d) {
+    return EN ? "".concat(d.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }), " at ").concat(pad2(d.getHours()), ":").concat(pad2(d.getMinutes())) : "".concat(d.toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }), " \xE0 ").concat(d.getHours(), " h ").concat(pad2(d.getMinutes()));
   };
-}
+  function buildDocx() {
+    refresh();
+    var d = testDate(),
+      dash = '—';
+    var raw = function raw(id) {
+      return $(id).value.trim();
+    };
+    var opt = function opt(id) {
+      return $(id).selectedOptions[0].textContent;
+    };
+    var cellv = function cellv(v) {
+      return ok(v) ? fr(v) : '';
+    };
+    var body = [];
+    var air = $('o2mode').value === 'air';
+
+    // En-tête : établissement et titre à gauche ; à droite, un espace vide (80 × 45 mm) pour l'étiquette du patient.
+    var LBL_W = tw(80),
+      LEFT_W = BODY_W - LBL_W;
+    var head = [];
+    if (cfg.etab.trim()) head.push(P(cfg.etab.trim(), {
+      b: true,
+      sz: 20,
+      after: 0
+    }));
+    if (cfg.service.trim()) head.push(P(cfg.service.trim(), {
+      sz: 18,
+      after: 0
+    }));
+    cfg.adresse.split('\n').map(function (l) {
+      return l.trim();
+    }).filter(Boolean).forEach(function (l) {
+      return head.push(P(l, {
+        sz: 16,
+        color: GREY,
+        after: 0
+      }));
+    });
+    var isTitr = titr() && !air;
+    head.push(P(isTitr ? LG("Titration de l'oxygène à l'effort", 'Exertional oxygen titration') : LG('Test de marche de 6 minutes', '6-minute walk test'), {
+      b: true,
+      sz: 30,
+      before: head.length ? 240 : 0,
+      after: isTitr ? 0 : 40
+    }));
+    if (isTitr) head.push(P(LG('Test de marche de 6 minutes', '6-minute walk test'), {
+      sz: 20,
+      color: GREY,
+      after: 40
+    }));
+    head.push(P(LG("Examen du ".concat(testWhen(d)), "Test on ".concat(testWhen(d))), {
+      sz: 20,
+      after: 0
+    }));
+    body.push(tbl([tr([cell(head.join(''), LEFT_W), cell('', LBL_W)], {
+      h: tw(45),
+      hRule: 'atLeast'
+    })], [LEFT_W, LBL_W], {
+      borders: NOBORDER
+    }));
+
+    // Conditions de réalisation, avant tout le reste : un encadré, intitulés en gras.
+    var half = cols([0.5, 0.5]);
+    var deb = raw('o2debit') || dash;
+    var ageTxt = [raw('age') && "".concat(raw('age'), " ").concat(LG('ans', 'years')), raw('taille') && "".concat(raw('taille'), " cm"), raw('poids') && "".concat(raw('poids'), " kg")].filter(Boolean).join(', ') || LG('âge, taille et poids non renseignés', 'age, height and weight not entered');
+    var srcTxt = EN ? opt('o2src').toLowerCase() : opt('o2src').toLowerCase().replace('le patient', sex === 'F' ? 'la patiente' : 'le patient');
+    var o2txt = air0 ? EN ? "room air at the start, then ".concat(opt('o2mode').toLowerCase(), ", ").concat(pulsed() ? "pulsed flow".concat(o2dev() ? ", device ".concat(o2dev()) : '') : 'continuous flow', ", ").concat(srcTxt) : "air ambiant au d\xE9part, puis ".concat(opt('o2mode').toLowerCase(), ", ").concat(pulsed() ? "d\xE9bit puls\xE9".concat(o2dev() ? ", dispositif ".concat(o2dev()) : '') : 'débit continu', ", ").concat(srcTxt) : EN ? air ? 'room air' : "".concat(opt('o2mode').toLowerCase(), ", ").concat(pulsed() ? "pulsed flow, setting ".concat(deb).concat(o2dev() ? ", device ".concat(o2dev()) : '') : "continuous flow, ".concat(deb, " L/min"), ", ").concat(srcTxt) : air ? 'air ambiant' : "".concat(opt('o2mode').toLowerCase(), ", ").concat(pulsed() ? "d\xE9bit puls\xE9, r\xE9glage ".concat(deb).concat(o2dev() ? ", dispositif ".concat(o2dev()) : '') : "d\xE9bit continu, ".concat(deb, " L/min"), ", ").concat(srcTxt);
+    var aideTxt = $('aide').value === 'aucune' ? LG('sans aide', 'no walking aid') : "".concat(LG('avec', 'with a'), " ").concat(opt('aide').toLowerCase());
+    var line = function line(k, v) {
+      return para([run("".concat(k).concat(LG(' : ', ': ')), {
+        b: true
+      }), run(v)], {
+        after: 40
+      });
+    };
+    body.push(H('Conditions'));
+    body.push(tbl([tr([cell(line(EN ? 'Patient' : sex === 'F' ? 'Patiente' : 'Patient', "".concat(ageTxt, ".")) + line(LG('Oxygène', 'Oxygen'), "".concat(o2txt, ".")) + line(LG('Marche', 'Walk'), "".concat(aideTxt, ", ").concat(LG("couloir de ".concat(corridor(), " m"), "".concat(corridor(), " m corridor"))).concat(departTxt(), ".")), BODY_W)])], [BODY_W]));
+
+    // Performance, juste après : le tableau le plus parlant.
+    var c = compute(),
+      desat = ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN,
+      sp = speedStats();
+    var sy = symptoms();
+    var perf = EN ? [['Distance', "".concat(Math.round(c.dist), " m").concat(c.pr ? ", i.e. ".concat(c.pct, "% of the predicted value (").concat(c.pr.p, " m; LLN ").concat(c.pr.lin, " m)") : ', predicted value not calculated (age, height or weight missing)')], ['Speed', sp ? pauses.length ? "".concat(fr(sp.kmhTot), " km/h overall (").concat(fr(sp.mTot), " m/min), ").concat(fr(sp.kmhWalk), " km/h while walking (").concat(fr(sp.mWalk), " m/min)") : "".concat(fr(sp.kmhTot), " km/h (").concat(fr(sp.mTot), " m/min), no stops") : dash], ['Oxygenation', ok(c.nadir) ? "Nadir ".concat(c.nadir, "%, ").concat(!ok(desat) ? 'desaturation not calculated (resting SpO2 missing)' : desat > 0 ? "desaturation of ".concat(desat, " point").concat(desat > 1 ? 's' : '') : 'no desaturation') : dash], ['Course of the test', "".concat($('endStatus').textContent, " ").concat(pauses.length ? "".concat(pauses.length === 1 ? 'One stop' : "".concat(pauses.length, " stops"), ", ").concat(Math.round(pauseTotal()), " s in total.") : 'No stops.')], ['Limiting symptoms', sy.length ? sy.map(tv).join(', ') : 'none reported']] : [['Distance', "".concat(Math.round(c.dist), " m").concat(c.pr ? ", soit ".concat(c.pct, " % de la valeur th\xE9orique (").concat(c.pr.p, " m ; LIN ").concat(c.pr.lin, " m)") : ', valeur théorique non calculée (âge, taille ou poids manquant)')], ['Vitesse', sp ? pauses.length ? "".concat(fr(sp.kmhTot), " km/h globale (").concat(fr(sp.mTot), " m/min), ").concat(fr(sp.kmhWalk), " km/h pendant la marche (").concat(fr(sp.mWalk), " m/min)") : "".concat(fr(sp.kmhTot), " km/h (").concat(fr(sp.mTot), " m/min), sans arr\xEAt") : dash], ['Oxygénation', ok(c.nadir) ? "Nadir ".concat(c.nadir, " %, ").concat(!ok(desat) ? 'désaturation non calculée (SpO2 de repos manquante)' : desat > 0 ? "d\xE9saturation de ".concat(desat, " point").concat(desat > 1 ? 's' : '') : 'sans désaturation') : dash], ['Déroulement', "".concat($('endStatus').textContent, " ").concat(pauses.length ? "".concat(pauses.length === 1 ? 'Un arrêt' : "".concat(pauses.length, " arr\xEAts"), ", ").concat(Math.round(pauseTotal()), " s au total.") : 'Aucun arrêt.')], ['Symptômes limitants', sy.length ? sy.join(', ') : 'aucun rapporté']];
+    body.push(H('Performance'));
+    body.push(tbl(perf.map(function (_ref2) {
+      var k = _ref2[0],
+        v = _ref2[1];
+      return tr([cell(P(k, {
+        b: true,
+        after: 0
+      }), cols([0.24, 0.76])[0]), cell(P(v, {
+        after: 0
+      }), cols([0.24, 0.76])[1])]);
+    }), cols([0.24, 0.76])));
+
+    // Puis l'interprétation.
+    var parts = $('txt').value.split(/\n\s*\n/).map(function (t) {
+      return t.trim();
+    }).filter(Boolean);
+    body.push(H(LG('Synthèse', 'Summary')));
+    (parts[0] || '').split(/\n+/).filter(Boolean).forEach(function (l) {
+      return body.push(P(l, {
+        jc: 'both'
+      }));
+    });
+
+    // Récapitulatif repos / fin / récupération (mêmes calculs que l'app).
+    var fmtPct = ok(c.fPeak) && ok(c.fmt) ? Math.round(c.fPeak / c.fmt * 100) : null;
+    var spoEnd = ok(c.sEnd) ? "".concat(c.sEnd).concat(ok(c.nadir) && c.nadir < c.sEnd ? " (nadir ".concat(c.nadir, ")") : '') : ok(c.nadir) ? "nadir ".concat(c.nadir) : '';
+    var fcEnd = ok(c.fEnd) ? "".concat(c.fEnd).concat(ok(c.fPeak) && c.fPeak > c.fEnd ? " (max ".concat(c.fPeak) : '').concat(fmtPct != null ? "".concat(ok(c.fPeak) && c.fPeak > c.fEnd ? ', ' : ' (').concat(fmtPct, " % ").concat(LG('FMT', 'max HR'), ")") : ok(c.fPeak) && c.fPeak > c.fEnd ? ')' : '') : '';
+    var taCell = function taCell(sId, dId) {
+      return (taStr(sId, dId) || '').replace(' mmHg', '');
+    };
+    var bg = function bg(id) {
+      return $(id).value === '' ? '' : fr(parseFloat($(id).value));
+    };
+    var recap = [['SpO2 (%)', cellv(c.sRest), spoEnd, cellv(num('spo2Rec'))], [LG('Fréquence cardiaque (/min)', 'Heart rate (/min)'), cellv(c.fRest), fcEnd, cellv(num('fcRec'))], [LG('Pression artérielle (mmHg)', 'Blood pressure (mmHg)'), taCell('ta0s', 'ta0d'), taCell('ta1s', 'ta1d'), taCell('taRs', 'taRd')], [LG('Dyspnée (Borg)', 'Dyspnoea (Borg)'), bg('borgD0'), bg('borgD1'), ''], [LG('Fatigue des membres inférieurs (Borg)', 'Leg fatigue (Borg)'), bg('borgF0'), bg('borgF1'), '']];
+    if (!air) recap.push([pulsed() ? LG('Oxygène (réglage)', 'Oxygen (setting)') : LG('Oxygène (L/min)', 'Oxygen (L/min)'), air0 ? LG('air', 'air') : cellv(num('o2debit')), cellv(o2At(endT)), cellv(o2At(endT))]);
+    var has3 = ['spo2Rec3', 'fcRec3', 'taR3s', 'taR3d'].some(function (id) {
+      return raw(id);
+    });
+    if (has3) {
+      var r3 = [cellv(num('spo2Rec3')), cellv(num('fcRec3')), taCell('taR3s', 'taR3d'), '', ''];
+      recap.forEach(function (row, i) {
+        return row.push(i < r3.length ? r3[i] : cellv(o2At(endT)));
+      });
+    }
+    body.push(H(LG('Récapitulatif', 'Measurements')));
+    body.push(ruled([LG('Paramètre', 'Parameter'), LG('Repos', 'Rest'), stopReason ? "".concat(LG('Arrêt', 'Stop'), " (").concat(mmss(endT), ")") : LG('Fin du test', 'End of test'), LG("R\xE9cup\xE9ration\u2028(1 min)", "Recovery\u2028(1 min)")].concat(has3 ? [LG("R\xE9cup\xE9ration\u2028(3 min)", "Recovery\u2028(3 min)")] : []), recap, has3 ? cols([0.3, 0.14, 0.2, 0.18, 0.18]) : cols([0.36, 0.17, 0.27, 0.2])));
+    var methods = EN ? 'Methods. Predicted value and lower limit of normal according to Enright and Sherrill (1998), equations established in adults aged 40 to 80 years. Predicted maximum HR: 220 minus age. Dyspnoea and fatigue: modified Borg scale of the ATS 2002 statement (table 2). Nadir: lowest SpO2 recorded during the test, stops included. Significant desaturation: fall of at least 4 SpO2 points between rest and nadir. Overall speed: distance divided by the test duration; walking speed: distance divided by the duration excluding stops.' : "Méthodes. Valeur théorique et limite inférieure de la normale selon Enright et Sherrill (1998), équations établies chez des adultes de 40 à 80 ans. FMT théorique : 220 moins l'âge. Dyspnée et fatigue : échelle de Borg modifiée de l'ATS 2002 (tableau 2). Nadir : SpO2 la plus basse relevée pendant le test, arrêts compris. Désaturation significative : baisse d'au moins 4 points de SpO2 entre le repos et le nadir. Vitesse globale : distance rapportée à la durée du test ; vitesse de marche : distance rapportée à la durée hors arrêts.";
+
+    // Figure polygraphique : toutes les pistes dans un même cadre, un seul axe du temps.
+    var media = [];
+    var poly = polySvg(c, sp);
+    // Sans async/await (anciens Safari) : la suite attend le rendu de la figure en PNG.
+    return svgPng(poly.svg, 1600, Math.round(1600 * poly.H / poly.W)).then(function (png) {
+      var figW = Math.round(BODY_W / 56.693),
+        figH = figW * poly.H / poly.W;
+      // Titre et figure ensemble en haut de la page 2 (le titre ne reste pas seul en bas de la page 1).
+      body.push(para(run(LG('Évolution au cours du test', 'Course of the test'), {
+        b: true,
+        sz: 21
+      }), {
+        before: 0,
+        after: 100,
+        keep: true,
+        rule: true,
+        pageBreak: true
+      }));
+      if (png) {
+        media.push({
+          n: 1,
+          png: png
+        });
+        body.push(para(picture(1, figW, figH), {
+          after: 0
+        }));
+      } else body.push(P(LG('Figure non disponible.', 'Figure not available.'), {
+        i: true,
+        sz: 15
+      }));
+
+      // 6. Détail, présenté comme une feuille de surveillance : les minutes en colonnes.
+      var last = endT >= TEST ? 6 : Math.floor(endT / 60);
+      var heads = ['', LG('Repos', 'Rest')].concat(range(last, function (i) {
+        return "".concat(i + 1, " min");
+      }).slice(), [stopReason ? LG('Arrêt', 'Stop') : LG('Fin', 'End'), has3 ? LG("R\xE9cup.\u20281 min", "Rec.\u20281 min") : LG('Récup.', 'Rec.')], has3 ? [LG("R\xE9cup.\u20283 min", "Rec.\u20283 min")] : []);
+      var rowOf = function rowOf(label, ids) {
+        return [label].concat(ids.map(function (id) {
+          return raw(id);
+        }));
+      };
+      var minIds = function minIds(f) {
+        return range(last, function (i) {
+          return "m".concat(i + 1).concat(f);
+        });
+      };
+      var det = [rowOf('SpO2 (%)', ['m0spo2'].concat(minIds('spo2').slice(), ['spo2End', 'spo2Rec'], has3 ? ['spo2Rec3'] : [])), rowOf(LG('FC (/min)', 'HR (/min)'), ['m0fc'].concat(minIds('fc').slice(), ['fcEnd', 'fcRec'], has3 ? ['fcRec3'] : []))];
+      // Colonnes de récupération un peu plus larges que celles des minutes : « Récup. » tient sur sa ligne.
+      var firstW = Math.round(BODY_W * 0.17),
+        nRec = has3 ? 2 : 1,
+        unit = (BODY_W - firstW) / (heads.length - 1 + (nRec + 1) * 0.35);
+      var detW = [firstW].concat(heads.slice(1).map(function (h, i) {
+        return Math.floor(unit * (i === 0 || i >= heads.length - 1 - nRec ? 1.35 : 1));
+      }));
+      body.push(H(LG('Détail minute par minute', 'Minute-by-minute detail')));
+      body.push(ruled(heads, det, detW));
+      var notes = [];
+      if (raw('nadirIn')) notes.push(LG("Nadir lu sur l'oxym\xE8tre : ".concat(raw('nadirIn'), " %."), "Nadir read on the oximeter: ".concat(raw('nadirIn'), "%.")));
+      notes.forEach(function (t) {
+        return body.push(P(t, {
+          before: 60,
+          after: 0
+        }));
+      });
+      if (parts.length > 1) {
+        body.push(H(LG('Synthèse détaillée', 'Detailed summary')));
+        parts.slice(1).join('\n').split(/\n+/).filter(Boolean).forEach(function (l) {
+          return body.push(P(l, {
+            jc: 'both'
+          }));
+        });
+      }
+
+      // Indices exploratoires du bilan (analysis(), premier bloc de script), mêmes valeurs ; les indices non calculables sont omis.
+      // Sources abrégées, reprises des textes du bilan (le détail reste dans le bilan), pour tenir dans les 2 pages.
+      var explo = (typeof analysis === 'function' && S.stop ? analysis().explo : []).filter(function (r) {
+        return r[1] !== null;
+      });
+      if (explo.length) {
+        // Tableau récapitulatif, trois indices par ligne (intitulé, valeur) ; sources dans l'encart Méthodes.
+        body.push(para(run(LG('Indices exploratoires', 'Exploratory indices'), {
+          b: true,
+          sz: 21
+        }), {
+          before: 160,
+          after: 80,
+          keep: true,
+          rule: true
+        }));
+        var xw = cols([0.19, 0.14, 0.19, 0.14, 0.20, 0.14]),
+          rows = [],
+          _c = function _c(t, b, w) {
+            return cell(P(t, {
+              b: b,
+              sz: 14,
+              after: 0
+            }), w);
+          };
+        var _loop = function _loop(i) {
+          var r = [0, 1, 2].map(function (k) {
+            return explo[i + k] || ['', ''];
+          });
+          rows.push(tr(r.flatMap(function (x, k) {
+            return [_c(x[4] || x[0], false, xw[2 * k]), _c(x[1], true, xw[2 * k + 1])];
+          })));
+        };
+        for (var i = 0; i < explo.length; i += 3) {
+          _loop(i);
+        }
+        body.push(tbl(rows, xw));
+      }
+      body.push(para('', {
+        before: 40,
+        after: 0
+      }));
+      body.push(tbl([tr([cell(P("".concat(LG('Opérateur : ', 'Assessor: ')).concat(cfg.operateur.trim() || '______________________')), half[0]), cell(P(LG('Signature :', 'Signature:')), half[1])])], half, {
+        borders: NOBORDER
+      }));
+      var methodsAll = methods + (explo.length ? LG(' Indices exploratoires, descriptifs (repères établis dans d\'autres populations) : ', ' Exploratory indices, descriptive (reference points established in other populations): ') + explo.map(function (r) {
+        return r[3];
+      }).filter(function (v, i, all) {
+        return v && all.indexOf(v) === i;
+      }).join(LG(' ; ', '; ')) + '.' : '');
+      // Encart Méthodes en bas de page : cadre ancré au bas de la dernière page, hors du flux du texte.
+      var box = ['top', 'left', 'bottom', 'right'].map(function (sd) {
+        return "<w:".concat(sd, " w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"000000\"/>");
+      }).join('');
+      body.push("<w:p><w:pPr><w:framePr w:w=\"".concat(BODY_W, "\" w:wrap=\"notBeside\" w:vAnchor=\"margin\" w:hAnchor=\"margin\" w:yAlign=\"bottom\"/><w:pBdr>").concat(box, "</w:pBdr><w:spacing w:before=\"0\" w:after=\"0\"/><w:jc w:val=\"both\"/></w:pPr>").concat(run(methodsAll, {
+        sz: 14,
+        color: GREY
+      }), "</w:p>"));
+      var XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+      var W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+      var footLeft = [isTitr ? LG("Titration de l'oxygène à l'effort", 'Exertional oxygen titration') : LG('Test de marche de 6 minutes', '6-minute walk test'), testWhen(d), cfg.service.trim()].filter(Boolean).join(' – ');
+      var footer_xml = "".concat(XML, "<w:ftr ").concat(W_NS, "><w:p><w:pPr><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"000000\"/></w:pBdr><w:tabs><w:tab w:val=\"right\" w:pos=\"").concat(BODY_W, "\"/></w:tabs><w:spacing w:before=\"0\" w:after=\"0\"/></w:pPr>").concat(run(footLeft, {
+        sz: 16
+      }), "<w:r><w:rPr><w:sz w:val=\"16\"/></w:rPr><w:tab/></w:r>").concat(run('Page ', {
+        sz: 16
+      })).concat(field('PAGE')).concat(run(LG(' sur ', ' of '), {
+        sz: 16
+      })).concat(field('NUMPAGES'), "</w:p></w:ftr>");
+      var document_xml = "".concat(XML, "<w:document ").concat(W_NS, " xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\"><w:body>").concat(body.join(''), "<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rIdFooter\"/><w:pgSz w:w=\"").concat(PAGE_W, "\" w:h=\"16838\"/><w:pgMar w:top=\"1000\" w:right=\"").concat(MARGIN, "\" w:bottom=\"1000\" w:left=\"").concat(MARGIN, "\" w:header=\"500\" w:footer=\"500\" w:gutter=\"0\"/></w:sectPr></w:body></w:document>");
+      var styles = "".concat(XML, "<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Arial\" w:hAnsi=\"Arial\" w:eastAsia=\"Arial\" w:cs=\"Arial\"/><w:sz w:val=\"20\"/><w:szCs w:val=\"20\"/><w:lang w:val=\"").concat(EN ? 'en-GB' : 'fr-FR', "\"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after=\"80\" w:line=\"264\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/><w:qFormat/></w:style><w:style w:type=\"table\" w:default=\"1\" w:styleId=\"TableNormal\"><w:name w:val=\"Normal Table\"/><w:tblPr><w:tblInd w:w=\"0\" w:type=\"dxa\"/><w:tblCellMar><w:top w:w=\"0\" w:type=\"dxa\"/><w:left w:w=\"108\" w:type=\"dxa\"/><w:bottom w:w=\"0\" w:type=\"dxa\"/><w:right w:w=\"108\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style></w:styles>");
+      var REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+      var docRels = "".concat(XML, "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rIdStyles\" Type=\"").concat(REL, "/styles\" Target=\"styles.xml\"/><Relationship Id=\"rIdFooter\" Type=\"").concat(REL, "/footer\" Target=\"footer1.xml\"/>").concat(media.map(function (m) {
+        return "<Relationship Id=\"rIdImg".concat(m.n, "\" Type=\"").concat(REL, "/image\" Target=\"media/figure").concat(m.n, ".png\"/>");
+      }).join(''), "</Relationships>");
+      var rootRels = "".concat(XML, "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"").concat(REL, "/officeDocument\" Target=\"word/document.xml\"/><Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/></Relationships>");
+      var core = "".concat(XML, "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"><dc:title>").concat(LG('Compte rendu – Test de marche de 6 minutes', 'Report – 6-minute walk test'), "</dc:title><dcterms:created xsi:type=\"dcterms:W3CDTF\">").concat(new Date().toISOString().replace(/\.\d+Z$/, 'Z'), "</dcterms:created></cp:coreProperties>");
+      var types = "".concat(XML, "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Default Extension=\"png\" ContentType=\"image/png\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/><Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/><Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/><Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/></Types>");
+      return zip([{
+        name: '[Content_Types].xml',
+        data: utf8(types)
+      }, {
+        name: '_rels/.rels',
+        data: utf8(rootRels)
+      }, {
+        name: 'docProps/core.xml',
+        data: utf8(core)
+      }, {
+        name: 'word/document.xml',
+        data: utf8(document_xml)
+      }, {
+        name: 'word/styles.xml',
+        data: utf8(styles)
+      }, {
+        name: 'word/footer1.xml',
+        data: utf8(footer_xml)
+      }, {
+        name: 'word/_rels/document.xml.rels',
+        data: utf8(docRels)
+      }].concat(media.map(function (m) {
+        return {
+          name: "word/media/figure".concat(m.n, ".png"),
+          data: m.png
+        };
+      })));
+    });
+  }
+  function base64(u8) {
+    var s = '';
+    for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function mailParts() {
+    var d = testDate(),
+      dd = "".concat(pad2(d.getDate()), "/").concat(pad2(d.getMonth() + 1), "/").concat(d.getFullYear()),
+      hh = EN ? "".concat(pad2(d.getHours()), ":").concat(pad2(d.getMinutes())) : "".concat(pad2(d.getHours()), "h").concat(pad2(d.getMinutes()));
+    // {time} et {long_date} : équivalents anglais de {heure} et {date_longue}, acceptés dans les deux langues.
+    var fill = function fill(t) {
+      return String(t).replace(/\{(date_longue|long_date)\}/g, testWhen(d)).replace(/\{date\}/g, dd).replace(/\{(heure|time)\}/g, hh);
+    };
+    return {
+      // En anglais : abréviation anglaise (6MWT) et heure 10-18, « 10h18 » étant une notation française.
+      filename: (EN ? '6MWT_' : 'TM6_') + "".concat(d.getFullYear(), "-").concat(pad2(d.getMonth() + 1), "-").concat(pad2(d.getDate()), "_") + (EN ? hh.replace(':', '-') : hh) + '.docx',
+      subject: fill(cfg.mailSubject),
+      body: fill(cfg.mailBody)
+    };
+  }
   /* ----- Fin de la reprise ----- */
 
-  const say = t => { const b = document.getElementById('sendBtn'); if (b) b.textContent = t; };
-  // Appelée par l'app native une fois le mail ou le partage terminé.
-  window.mailDone = r => {
-    say((EN ? { sent: 'Email sent', saved: 'Draft saved in Mail', cancelled: 'Sending cancelled', failed: 'Sending failed', shared: 'Document shared', unshared: 'Sharing cancelled' }
-      : { sent: 'Mail envoyé', saved: 'Brouillon enregistré dans Mail', cancelled: 'Envoi annulé', failed: "Échec de l'envoi", shared: 'Document partagé', unshared: 'Partage annulé' })[r] || LG('Envoyer le compte rendu', 'Send the report'));
-    setTimeout(() => say(LG('Envoyer le compte rendu', 'Send the report')), 4000);
+  var say = function say(t) {
+    var b = document.getElementById('sendBtn');
+    if (b) b.textContent = t;
   };
-  let pendingShare = null;
-  const shareFile = f => {
-    navigator.share({ files: [f.file], title: f.subject, text: f.body }).then(
-      () => window.mailDone('shared'),
-      e => {
-        if (e && e.name === 'NotAllowedError') { pendingShare = f; say(LG('Toucher pour partager le document', 'Tap to share the document')); }
-        else window.mailDone('unshared');
-      });
+  // Appelée par l'app native une fois le mail ou le partage terminé.
+  window.mailDone = function (r) {
+    say((EN ? {
+      sent: 'Email sent',
+      saved: 'Draft saved in Mail',
+      cancelled: 'Sending cancelled',
+      failed: 'Sending failed',
+      shared: 'Document shared',
+      unshared: 'Sharing cancelled'
+    } : {
+      sent: 'Mail envoyé',
+      saved: 'Brouillon enregistré dans Mail',
+      cancelled: 'Envoi annulé',
+      failed: "Échec de l'envoi",
+      shared: 'Document partagé',
+      unshared: 'Partage annulé'
+    })[r] || LG('Envoyer le compte rendu', 'Send the report'));
+    setTimeout(function () {
+      return say(LG('Envoyer le compte rendu', 'Send the report'));
+    }, 4000);
+  };
+  var pendingShare = null;
+  var shareFile = function shareFile(f) {
+    navigator.share({
+      files: [f.file],
+      title: f.subject,
+      text: f.body
+    }).then(function () {
+      return window.mailDone('shared');
+    }, function (e) {
+      if (e && e.name === 'NotAllowedError') {
+        pendingShare = f;
+        say(LG('Toucher pour partager le document', 'Tap to share the document'));
+      } else window.mailDone('unshared');
+    });
   };
   return {
-    brief() { load(); const c = compute(); return buildBrief(c, ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN); },
-    text() { load(); return reportText(); },
-    docx() { load(); return buildDocx(); },
-    async send() {
+    brief: function brief() {
+      load();
+      var c = compute();
+      return buildBrief(c, ok(c.sRest) && ok(c.nadir) ? c.sRest - c.nadir : NaN);
+    },
+    text: function text() {
+      load();
+      return reportText();
+    },
+    docx: function docx() {
+      load();
+      return buildDocx();
+    },
+    figureSvg: function figureSvg() {
+      load();
+      refresh();
+      return polySvg(compute(), speedStats()).svg;
+    },
+    // pour le filet de tests
+    send: function send() {
       if (!S.stop) return;
       // Version web : si le partage a été refusé faute de geste récent, ce second toucher partage le document déjà prêt.
-      if (pendingShare) { const f = pendingShare; pendingShare = null; shareFile(f); return; }
+      if (pendingShare) {
+        var f = pendingShare;
+        pendingShare = null;
+        shareFile(f);
+        return;
+      }
       say(LG('Préparation du document…', 'Preparing the document…'));
-      let bytes;
-      try { load(); bytes = await buildDocx(); } catch (e) { say(LG('Échec de la création du document', 'Could not create the document')); return; }
-      const m = mailParts();
-      if (NATIVE) { native({ action: 'mail', to: String(cfg.mailTo).trim(), subject: m.subject, body: m.body, filename: m.filename, data: base64(bytes) }); return; }
-      const type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-      let file = null;
-      try { file = new File([bytes], m.filename, { type }); } catch (e) { }
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { shareFile({ file, subject: m.subject, body: m.body }); return; }
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
-      a.download = m.filename; a.click();
-      say(LG('Document téléchargé', 'Document downloaded'));
+      var fail = function fail() {
+        return say(LG('Échec de la création du document', 'Could not create the document'));
+      };
+      var pending;
+      try {
+        load();
+        pending = buildDocx();
+      } catch (e) {
+        fail();
+        return;
+      }
+      pending.then(function (bytes) {
+        var m = mailParts();
+        if (NATIVE) {
+          native({
+            action: 'mail',
+            to: String(cfg.mailTo).trim(),
+            subject: m.subject,
+            body: m.body,
+            filename: m.filename,
+            data: base64(bytes)
+          });
+          return;
+        }
+        var type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+        var file = null;
+        try {
+          file = new File([bytes], m.filename, {
+            type: type
+          });
+        } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({
+          files: [file]
+        })) {
+          shareFile({
+            file: file,
+            subject: m.subject,
+            body: m.body
+          });
+          return;
+        }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([bytes], {
+          type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        }));
+        a.download = m.filename;
+        a.click();
+        say(LG('Document téléchargé', 'Document downloaded'));
+      }, fail);
     }
   };
-})();
+}();
 </script>
 
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
+<script>if ('serviceWorker' in navigator) (function () {
+  var had = !!navigator.serviceWorker.controller, pending = false;
+  function safe() {
+    var a = document.activeElement;
+    if ((window.S && (S.running || S.sheet)) || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return false;
+    try { if (typeof saveTest === 'function') saveTest(); } catch (e) { }
+    location.reload(); return true;
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (!had) { had = true; return; } if (!safe()) pending = true; });
+  setInterval(function () { if (pending && safe()) pending = false; }, 2000);
+  navigator.serviceWorker.register('sw.js').then(function (r) {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { try { r.update(); } catch (e) { } } });
+  }, function () { });
+})();</script>
 </body></html>

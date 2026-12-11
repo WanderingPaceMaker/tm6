@@ -2,6 +2,16 @@
 
 *[English](RELEASE-NOTES.md) · Français*
 
+## 11 décembre 2026 — fiabilité, accessibilité, compte rendu
+
+**Fiabilité.** Si l'heure de l'appareil change pendant un test (réglage manuel, correction par le réseau), le chronomètre continue juste. Le bilan et l'envoi du compte rendu fonctionnent désormais sur les anciens iPad et iPhone : avant iOS 13.4, ils échouaient. Une nouvelle version de l'application s'installe dès son arrivée, jamais pendant un test ni pendant une saisie. Après la reprise d'un test interrompu, toucher l'écran une fois réactive les bips, et le message de reprise le rappelle.
+
+**Pendant la marche.** Sur iPhone en paysage, la phrase « Arrêtez-vous là où vous êtes » s'affiche aussi à 6:00. En titration, le bouton Oxygène est écarté du bouton « +1 aller ». Un changement d'oxygène est daté au moment où l'on ouvre la fenêtre, et non à sa validation. Le bandeau « revenir au chronomètre » affiche le temps écoulé.
+
+**Accessibilité.** VoiceOver annonce le nom des étapes, l'étape en cours, l'état des choix et du bouton « Le patient s'arrête », et le nom de chaque champ ; les fenêtres sont annoncées comme telles. Toutes les zones de toucher font au moins 44 points, sans changement de dessin. Une valeur improbable porte un « ! » en plus du rouge. Sur les petits iPhone (667 points de haut), les boutons du test restent entièrement dans l'écran. L'échelle de Borg montrée au patient est plus grande sur iPhone, sa partie entre parenthèses passe sur une seconde ligne, et aucun libellé n'est plus coupé.
+
+**Compte rendu Word.** Une titration chargée (nombreux paliers et changements d'oxygène, en-tête long) tient en 2 pages. Les intitulés de colonnes ne se coupent plus au milieu d'un mot, et les valeurs écrites sur la figure ne se chevauchent plus.
+
 ## 9 décembre 2026 — fiabilité, exactitude du compte rendu, saisie pendant la marche
 
 **Fiabilité.** Un second onglet ouvert sur l'application ne peut plus effacer le test en cours : un seul onglet enregistre, et un ancien onglet reprend le test le plus récent dès qu'on le touche. Revenir sur l'application après 6:00 (écran mis en veille, appel) fait partir le minuteur de récupération de la vraie fin du test. La vitesse de démonstration ne se change plus une fois le test commencé. Les sauvegardes d'une version précédente sont reprises au lieu d'être ignorées. Si l'appareil ne peut plus enregistrer (stockage plein ou bloqué), un message prévient que le test continue mais serait perdu à la fermeture. Les consignes et le rappel à l'opérateur modifiés dans les réglages sont conservés. Un caractère invisible collé dans l'en-tête ne rend plus le compte rendu Word illisible.

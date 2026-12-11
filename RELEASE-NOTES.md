@@ -2,6 +2,16 @@
 
 *English · [Français](NOTES-DE-VERSION.md)*
 
+## 11 December 2026 — reliability, accessibility, report
+
+**Reliability.** If the device clock changes during a test (manual setting, network correction), the timer stays right. The summary and sending the report now work on older iPads and iPhones: before iOS 13.4, they failed. A new version of the app is applied as soon as it arrives, never during a test or while a value is being entered. After an interrupted test is resumed, one tap on the screen turns the beeps back on, and the resume message says so.
+
+**While walking.** On iPhone in landscape, the phrase "Please stop where you are." is also shown at 6:00. In a titration, the Oxygen button is set apart from the "+1 length" button. An oxygen change is timed when its window is opened, not when it is confirmed. The "back to the timer" banner shows the elapsed time.
+
+**Accessibility.** VoiceOver announces the name of each step, the current step, the state of choices and of the "Patient stops" button, and the name of each field; windows are announced as such. Every touch target is at least 44 points, with no change to the look. An implausible value carries a "!" as well as red. On small iPhones (667 points high), the test buttons stay fully on screen. The Borg scale shown to the patient is larger on iPhone, its part in brackets moves to a second line, and no label is cut off any more.
+
+**Word report.** A heavy titration (many steps and oxygen changes, long header) fits on 2 pages. Column headings no longer break in the middle of a word, and the values written on the figure no longer overlap.
+
 ## 9 December 2026 — reliability, report accuracy, entry while walking
 
 **Reliability.** A second tab open on the app can no longer erase the test in progress: only one tab saves, and an old tab picks up the most recent test as soon as it is touched. Coming back to the app after 6:00 (screen locked, phone call) starts the recovery timer from the real end of the test. The demonstration speed can no longer be changed once the test has started. Saves from a previous version are picked up instead of being ignored. If the device can no longer save (storage full or blocked), a message warns that the test continues but would be lost if the page closed. The instructions and the assessor reminder edited in the settings are kept. An invisible character pasted into the header no longer makes the Word report unreadable.
