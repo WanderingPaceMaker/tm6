@@ -2,9 +2,11 @@
 
 *[English](RELEASE-NOTES.md) · Français*
 
-## 12 décembre 2026 — bandeau de retour au chronomètre
+## 12 décembre 2026 — bandeau de retour au chronomètre, couloir sur petit iPhone
 
 Sur iPad et sur iPhone en paysage, le bandeau « revenir au chronomètre », affiché quand on quitte l'écran du test pendant qu'il tourne, était placé sous le bas de l'écran et restait invisible. Il s'affiche désormais en bas du rail des étapes sur iPad, et dans le coin supérieur droit sur iPhone en paysage.
+
+Sur les petits iPhone (667 points de haut), le couloir dessiné reste affiché pendant une titration, réduit à sa bande dans le haut du bouton « +1 aller » ; il était masqué faute de place.
 
 ## 11 décembre 2026 — fiabilité, accessibilité, compte rendu
 

@@ -815,6 +815,20 @@ b.bad::after{content:"!";display:inline-block;margin-left:2px;font:700 .6em/1 va
   .spo2low .cols.test.titr .lap{min-height:72px}
   .spo2low .cols.test.titr .lap .p{font-size:34px}
 }
+/* Petit iPhone (375 × 667), titration : couloir dessiné gardé (Allan, 12 décembre 2026 : « super utile »), réduit à sa bande
+   (plots, position, ligne de départ ; étiquettes coupées) et posé dans le haut du bouton d'aller, dont le libellé passe à 36 px.
+   La bande garde le rapport du dessin (46 / 600 de sa largeur). En dessous de 660 pt de haut, il reste masqué (pas la place). */
+@media (max-width:699px) and (orientation:portrait) and (min-height:660px) and (max-height:700px){
+  .cols.test.titr .track{display:block;height:0;padding:0 0 7.67%;margin:4px 26px -27px;overflow:hidden}
+  .cols.test.titr .track svg{margin-top:-2.33%}
+  .cols.test.titr .lap{padding-top:28px}
+  .cols.test.titr .lap .p{font-size:36px}
+  .cols.test.titr .lap .d{font-size:16px;margin-top:4px}
+  /* Pendant l'alerte SpO2, le couloir est masqué : bouton d'aller inchangé par rapport à la version précédente. */
+  .spo2low .cols.test.titr .track{display:none}
+  .spo2low .cols.test.titr .lap{padding-top:12px}
+  .spo2low .cols.test.titr .lap .d{font-size:18px;margin-top:6px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 

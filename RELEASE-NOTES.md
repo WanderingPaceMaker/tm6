@@ -2,9 +2,11 @@
 
 *English · [Français](NOTES-DE-VERSION.md)*
 
-## 12 December 2026 — back-to-the-timer banner
+## 12 December 2026 — back-to-the-timer banner, corridor on small iPhones
 
 On iPad and on iPhone in landscape, the "back to the timer" banner, shown when leaving the test screen while the test is running, sat below the bottom of the screen and could not be seen. It now appears at the foot of the step rail on iPad, and in the top right corner on iPhone in landscape.
+
+On small iPhones (667 points high), the corridor drawing now stays on screen during a titration, reduced to its strip at the top of the "+1 length" button; it used to be hidden for lack of room.
 
 ## 11 December 2026 — reliability, accessibility, report
 
