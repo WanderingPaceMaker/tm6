@@ -2,6 +2,10 @@
 
 *[English](RELEASE-NOTES.md) · Français*
 
+## 12 décembre 2026 — bandeau de retour au chronomètre
+
+Sur iPad et sur iPhone en paysage, le bandeau « revenir au chronomètre », affiché quand on quitte l'écran du test pendant qu'il tourne, était placé sous le bas de l'écran et restait invisible. Il s'affiche désormais en bas du rail des étapes sur iPad, et dans le coin supérieur droit sur iPhone en paysage.
+
 ## 11 décembre 2026 — fiabilité, accessibilité, compte rendu
 
 **Fiabilité.** Si l'heure de l'appareil change pendant un test (réglage manuel, correction par le réseau), le chronomètre continue juste. Le bilan et l'envoi du compte rendu fonctionnent désormais sur les anciens iPad et iPhone : avant iOS 13.4, ils échouaient. Une nouvelle version de l'application s'installe dès son arrivée, jamais pendant un test ni pendant une saisie. Après la reprise d'un test interrompu, toucher l'écran une fois réactive les bips, et le message de reprise le rappelle.

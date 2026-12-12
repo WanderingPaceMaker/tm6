@@ -283,7 +283,11 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .step.cur.miss::after{background:var(--tape-ink)}
   .gear{margin:auto auto 0;width:56px;height:56px;border-radius:50%;border:2px solid var(--rail-muted);background:transparent;color:var(--rail-fg);font-size:24px}
   .gobar{display:none}
-  .runbar{border-radius:12px;margin-top:10px;background:var(--tape);color:var(--tape-ink)}
+  /* Le bandeau suit le rail dans la colonne : sans cela il tombait sous le bas de l'écran, après un rail de toute la hauteur. */
+  .top{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+  .topin{height:auto;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0}
+  .runbar{-webkit-flex:0 0 auto;flex:0 0 auto;width:auto;border-radius:12px;margin:0 8px calc(14px + env(safe-area-inset-bottom,0px));padding:10px 4px;font-size:13px;line-height:1.25;background:var(--tape);color:var(--tape-ink)}
+  .top.running .topin{padding-bottom:12px}
   .wrap{max-width:none;margin:0 0 0 104px;padding:22px 28px 120px;min-height:100%}
   .next{left:104px;padding-left:28px;padding-right:28px}
   .next .in{max-width:none}
@@ -760,6 +764,11 @@ h1{font-size:28px;line-height:1.15;margin:20px 0 4px;text-wrap:balance}
   .cols.test.titr .mtab{margin-bottom:6px}
 }
 /* iPhone en paysage, test mené à 6:00 : la phrase de fin, masquée avec la ligne d'en-tête, revient en tête du volet Arrêt. */
+@media (min-width:700px) and (orientation:landscape) and (max-height:500px){
+  /* Rail trop étroit pour le bandeau de retour au chronomètre : pastille sur une ligne, en haut à droite. */
+  .runbar{width:auto;position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));margin:0;padding:8px 14px;font-size:14px;line-height:1.2;white-space:nowrap;z-index:20;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .top.running .topin{padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+}
 @media (orientation:landscape) and (max-height:500px){
   .endsay{display:block;grid-column:1/-1;margin:0;padding:1px 0 1px 12px;border-left:4px solid var(--accent);color:var(--fg);font:400 17px/1.3 var(--f-body)}
 }
@@ -1145,7 +1154,7 @@ function renderSteps() {
     h += '<button type="button" class="' + cls + '" data-go="' + st.id + '"><span class="num">' + (STEPS.indexOf(st) + 1) + '</span><span class="lbl">' + st.label + '</span></button>';
   });
   $('steps').innerHTML = h;
-  $('runbar').className = 'runbar' + (S.running && S.step !== 'test' ? ' on' : ''); runbarTxt();
+  var rbOn = S.running && S.step !== 'test'; $('runbar').className = 'runbar' + (rbOn ? ' on' : ''); document.querySelector('.top').classList.toggle('running', rbOn); runbarTxt();
 }
 
 /* ---------- Accessibilité (VoiceOver) ---------- */

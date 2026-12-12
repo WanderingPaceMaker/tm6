@@ -2,6 +2,10 @@
 
 *English · [Français](NOTES-DE-VERSION.md)*
 
+## 12 December 2026 — back-to-the-timer banner
+
+On iPad and on iPhone in landscape, the "back to the timer" banner, shown when leaving the test screen while the test is running, sat below the bottom of the screen and could not be seen. It now appears at the foot of the step rail on iPad, and in the top right corner on iPhone in landscape.
+
 ## 11 December 2026 — reliability, accessibility, report
 
 **Reliability.** If the device clock changes during a test (manual setting, network correction), the timer stays right. The summary and sending the report now work on older iPads and iPhones: before iOS 13.4, they failed. A new version of the app is applied as soon as it arrives, never during a test or while a value is being entered. After an interrupted test is resumed, one tap on the screen turns the beeps back on, and the resume message says so.
